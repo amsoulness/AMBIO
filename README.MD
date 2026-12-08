@@ -1,4 +1,11 @@
 # Ambient Noise by Aslns
+## Download Android APK
+
+**[Download Ambient Noise by Aslns — Android APK (289 MB)](https://github.com/amsoulness/Ambient-Noise/releases/download/v0.1.0-preview.1/Ambient-Noise-by-Aslns-Android-preview.apk)**
+
+Android 8.0 or newer. This is a test preview; phone playback and watch-together synchronization still need device testing.
+
+[Release notes and SHA-256 checksum](https://github.com/amsoulness/Ambient-Noise/releases/tag/v0.1.0-preview.1)
 
 Android app combining the original Echo Music interface and the original Synkplay watch-together interface under one launcher.
 
