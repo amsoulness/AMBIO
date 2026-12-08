@@ -161,6 +161,7 @@ edit(root_build, lambda s: s if 'val ambientLint' in s else s.replace(
     '    configurations.all {\n        val ambientLint = name.contains("lint", ignoreCase = true)\n        resolutionStrategy {\n            if (!ambientLint) force("com.google.protobuf:protobuf-javalite:4.36.2")')
     .replace('        exclude(group = "com.google.protobuf", module = "protobuf-java")',
              '        if (!ambientLint) exclude(group = "com.google.protobuf", module = "protobuf-java")'))
+edit(echo / 'gradle.properties', lambda s: s.replace('-Xmx4g -XX:MaxMetaspaceSize=768m', '-Xmx6g -XX:MaxMetaspaceSize=1536m'))
 
 launchers = []
 for component in app:
