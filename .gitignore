@@ -94,3 +94,5 @@ artifacts/
 !integrations/original-apps/native-notification.py
 !integrations/original-apps/default-settings.py
 !integrations/original-apps/ambio-branding.py
+__pycache__/
+*.pyc
