@@ -80,3 +80,7 @@ iosApp/NioHandlerTests/.swiftpm/
 node_modules/
 .ambient-local/
 .ambient-build/
+
+# Combined Android build tooling.
+!integrations/original-apps/package-watch.py
+artifacts/
