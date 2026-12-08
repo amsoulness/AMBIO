@@ -100,3 +100,4 @@ __pycache__/
 !integrations/original-apps/reported-bugs.py
 !integrations/original-apps/watch-playback-fixes.py
 !integrations/original-apps/notification-controls.py
+!integrations/original-apps/direct-updater.py
