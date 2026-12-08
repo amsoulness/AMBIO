@@ -185,7 +185,7 @@ settings@wasmJs:
 plugins:
   app-config:
     enabled: true
-    appName: Ambient Noise by Aslns
+    appName: AMBIO by ASLNS
     # The app version for every platform. After a change, run `./kotlin do syncAppVersion`.
     version: 0.27.1
     rebuild: 1

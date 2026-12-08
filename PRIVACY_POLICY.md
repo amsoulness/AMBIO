@@ -1,6 +1,6 @@
-# Ambient Noise by Aslns — privacy information
+# AMBIO by ASLNS — privacy information
 
-Ambient Noise combines a music player and a Syncplay-compatible watch-together client. This Android preview uses the original projects' playback, catalog and room implementations. Third-party services process requests under their own policies.
+AMBIO combines a music player and a Syncplay-compatible watch-together client. This Android preview uses the original projects' playback, catalog and room implementations. Third-party services process requests under their own policies.
 
 Music searches, streaming, artwork, lyrics and optional account or cloud features connect to their respective service providers. Extension requests go to the endpoints configured in Music settings. A selected room server receives the identity and room/synchronization data required to join and coordinate playback. The bundled Music Together server is community-operated, not an Aslns-operated backend.
 

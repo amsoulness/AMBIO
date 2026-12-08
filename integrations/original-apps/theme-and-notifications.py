@@ -56,27 +56,27 @@ edit(service,lambda s:s.replace('setSmallIcon(R.drawable.ambient_logo)','setSmal
 provider=echo/'app/src/main/kotlin/com/music/echo/echomusic/updater/downloadmanager/EchoNotificationProvider.kt'
 edit(provider,lambda s:s if 'notification.visibility = Notification.VISIBILITY_PUBLIC' in s else s.replace('    val notification = mediaNotification.notification', '    val notification = mediaNotification.notification\n    notification.visibility = Notification.VISIBILITY_PUBLIC\n    notification.flags = notification.flags or Notification.FLAG_ONLY_ALERT_ONCE'))
 for path in (echo/'app/src/main/kotlin').rglob('*.kt'):
-    edit(path,lambda s:s.replace('Desktop Client is Out','Ambient Noise releases').replace('Ambient Noise for your desktop','Android builds by Aslns'))
+    edit(path,lambda s:s.replace('Desktop Client is Out','AMBIO releases').replace('AMBIO for your desktop','Android builds by ASLNS'))
     if path.name!='ListenTogetherServers.kt':
         def owned_links(s):
             for old, target in {
-                'https://github.com/EchoMusicApp/Echo-Music':'https://github.com/amsoulness/Ambient-Noise',
-                'https://github.com/EchoMusicApp/lossless-extension':'https://github.com/amsoulness/Ambient-Noise/blob/main/docs/EXTENSIONS.md',
-                'https://github.com/EchoMusicApp/320kbs-extension':'https://github.com/amsoulness/Ambient-Noise/blob/main/docs/EXTENSIONS.md',
-                'https://github.com/EchoMusicApp/saavn-extension':'https://github.com/amsoulness/Ambient-Noise/blob/main/docs/EXTENSIONS.md',
-                'https://github.com/EchoMusicApp/Desktop':'https://github.com/amsoulness/Ambient-Noise/releases',
+                'https://github.com/EchoMusicApp/Echo-Music':'https://github.com/amsoulness/AMBIO',
+                'https://github.com/EchoMusicApp/lossless-extension':'https://github.com/amsoulness/AMBIO/blob/main/docs/EXTENSIONS.md',
+                'https://github.com/EchoMusicApp/320kbs-extension':'https://github.com/amsoulness/AMBIO/blob/main/docs/EXTENSIONS.md',
+                'https://github.com/EchoMusicApp/saavn-extension':'https://github.com/amsoulness/AMBIO/blob/main/docs/EXTENSIONS.md',
+                'https://github.com/EchoMusicApp/Desktop':'https://github.com/amsoulness/AMBIO/releases',
                 'https://github.com/iad1tya':'https://github.com/amsoulness',
             }.items():s=s.replace(old,target)
-            return s.replace('https://github.com/amsoulness/Ambient-Noise/tree/main/upstream/320kbps-extension','https://github.com/amsoulness/Ambient-Noise/blob/main/docs/EXTENSIONS.md')
+            return s.replace('https://github.com/amsoulness/AMBIO/tree/main/upstream/320kbps-extension','https://github.com/amsoulness/AMBIO/blob/main/docs/EXTENSIONS.md')
         edit(path,owned_links)
 for path in (watch/'shared').rglob('*.kt'):
     if not path.parent.name.startswith('test'):
-        edit(path,lambda s:s.replace('https://www.github.com/yuroyami/syncplay-mobile','https://github.com/amsoulness/Ambient-Noise')
-            .replace('https://github.com/yuroyami/syncplay-mobile','https://github.com/amsoulness/Ambient-Noise')
-            .replace('https://yuroyami.github.io/syncplay-mobile','https://github.com/amsoulness/Ambient-Noise'))
+        edit(path,lambda s:s.replace('https://www.github.com/yuroyami/syncplay-mobile','https://github.com/amsoulness/AMBIO')
+            .replace('https://github.com/yuroyami/syncplay-mobile','https://github.com/amsoulness/AMBIO')
+            .replace('https://yuroyami.github.io/syncplay-mobile','https://github.com/amsoulness/AMBIO'))
 servers=echo/'app/src/main/kotlin/com/music/echo/listentogether/ListenTogetherServers.kt'
 edit(servers,lambda s:s.replace('https://raw.githubusercontent.com/EchoMusicApp/Echo-Music/refs/heads/main/app/server.json',
-    'https://raw.githubusercontent.com/amsoulness/Ambient-Noise/refs/heads/main/integrations/config/listen-together-server.json')
+    'https://raw.githubusercontent.com/amsoulness/AMBIO/refs/heads/main/integrations/config/listen-together-server.json')
     .replace('ListenTogetherServerStore(fetcher = { fetchServer() })',
         'ListenTogetherServerStore(fetcher = { ListenTogetherServer("Community music room", "wss://metroserverx.meowery.eu/ws", "Poland", "Community-hosted") })')
     .replace('name = "Metrolist Server"','name = "Community music room"').replace('operator = "Metrolist"','operator = "Community-hosted"'))

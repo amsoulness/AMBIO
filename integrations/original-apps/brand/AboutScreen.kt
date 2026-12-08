@@ -26,7 +26,7 @@ fun AboutScreen(navController: NavController, scrollBehavior: TopAppBarScrollBeh
   val context = LocalContext.current
   Scaffold(
     topBar = {
-      TopAppBar(title = { Text("About Ambient Noise") }, scrollBehavior = scrollBehavior,
+      TopAppBar(title = { Text("About AMBIO") }, scrollBehavior = scrollBehavior,
         navigationIcon = { TextButton(onClick = { onBack?.invoke() ?: navController.navigateUp() }) { Text("Back") } })
     },
   ) { padding ->
@@ -36,22 +36,22 @@ fun AboutScreen(navController: NavController, scrollBehavior: TopAppBarScrollBeh
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.spacedBy(16.dp)) {
       Image(painterResource(R.drawable.ambient_logo), null, Modifier.size(96.dp))
-      Text("Ambient Noise", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-      Text("by Aslns", style = MaterialTheme.typography.titleMedium)
+      Text("AMBIO", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+      Text("by ASLNS", style = MaterialTheme.typography.titleMedium)
       Text(BuildConfig.VERSION_NAME, style = MaterialTheme.typography.bodySmall)
       Text("Music and watch-together, together.")
-      Button(onClick = { uri.openUri("https://github.com/amsoulness/Ambient-Noise") }, modifier = Modifier.fillMaxWidth()) { Text("Ambient Noise on GitHub") }
+      Button(onClick = { uri.openUri("https://github.com/amsoulness/AMBIO") }, modifier = Modifier.fillMaxWidth()) { Text("AMBIO on GitHub") }
       OutlinedButton(onClick = { uri.openUri("https://github.com/amsoulness") }, modifier = Modifier.fillMaxWidth()) { Text("Aslns · GitHub profile") }
       OutlinedButton(onClick = {
         (context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager)
           .setPrimaryClip(android.content.ClipData.newPlainText("Discord contact", "amsoulness"))
         android.widget.Toast.makeText(context, "Discord handle copied", android.widget.Toast.LENGTH_SHORT).show()
       }, modifier = Modifier.fillMaxWidth()) { Text("Discord · @amsoulness · Copy") }
-      OutlinedButton(onClick = { uri.openUri("https://github.com/amsoulness/Ambient-Noise/releases") }, modifier = Modifier.fillMaxWidth()) { Text("Downloads and release notes") }
+      OutlinedButton(onClick = { uri.openUri("https://github.com/amsoulness/AMBIO/releases") }, modifier = Modifier.fillMaxWidth()) { Text("Downloads and release notes") }
       HorizontalDivider()
       Text("Open-source acknowledgements", style = MaterialTheme.typography.titleMedium)
-      Text("Ambient Noise combines Echo Music and Synkplay. Their original authors and contributors retain credit for their work. This edition and integration are by Aslns.", style = MaterialTheme.typography.bodyMedium)
-      TextButton(onClick = { uri.openUri("https://github.com/amsoulness/Ambient-Noise/tree/main/LICENSES") }) { Text("Licenses and source credits") }
+      Text("AMBIO combines Echo Music and Synkplay. Their original authors and contributors retain credit for their work. This edition and integration are by ASLNS.", style = MaterialTheme.typography.bodyMedium)
+      TextButton(onClick = { uri.openUri("https://github.com/amsoulness/AMBIO/tree/main/LICENSES") }) { Text("Licenses and source credits") }
       Spacer(Modifier.height(48.dp))
     }
   }

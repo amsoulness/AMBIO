@@ -1,4 +1,4 @@
-# Preview 5 — new Ambient Noise logo
+# Preview 5 — new AMBIO logo
 
 The approved yellow/red AN monogram with a negative-space play symbol replaces the previous logo in the Android launcher, adaptive and themed icons, startup, Music artwork and placeholders, Watch Together branding, and repository README.
 

@@ -10,6 +10,8 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
     dex = [apk.read(n) for n in names if n.endswith('.dex')]
     for name in (
         b'Lcom/aslns/ambientnoise/CombinedLauncherActivity;',
+        b'Lcom/aslns/ambientnoise/AmbientDefaultSettings;',
+        b'Lcom/aslns/ambientnoise/AmbientDefaultPreferences;',
         b'Lecho/music/iad1tya/MainActivity;',
         b'Lecho/music/iad1tya/ui/component/AmbientPlayShape;',
         b'Lecho/music/iad1tya/playback/AmbientPlaybackNotification;',
@@ -18,7 +20,7 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
     ):
         assert any(name in data for data in dex), f'Missing class: {name!r}'
     assert any('composeResources/syncplaymobile.shared.generated.resources/' in n for n in names)
-    master = (Path(__file__).resolve().parents[2] / 'assets/brand/ambient-noise-logo-v2.png').read_bytes()
+    master = (Path(__file__).resolve().parents[2] / 'assets/brand/ambio-logo.png').read_bytes()
     watch_logo = [n for n in names if 'composeResources/' in n and n.endswith('/ambient_logo_v2.png')]
     assert len(watch_logo) == 1 and apk.read(watch_logo[0]) == master, 'Watch logo differs from approved master'
     # AAPT optimizes resource filenames; check the actual approved bytes.

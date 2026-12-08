@@ -19,7 +19,7 @@ import kotlinx.serialization.json.jsonPrimitive
  */
 internal object GitHubReleases {
 
-    private const val LATEST = "https://api.github.com/repos/amsoulness/Ambient-Noise/releases/latest"
+    private const val LATEST = "https://api.github.com/repos/amsoulness/AMBIO/releases/latest"
 
     suspend fun latest(): UpdateCheck.Result = try {
         val body = httpClient.get(LATEST).bodyAsText()

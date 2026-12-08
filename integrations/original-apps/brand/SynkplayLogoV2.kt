@@ -12,7 +12,7 @@ import syncplaymobile.shared.generated.resources.ambient_logo_v2
 fun SynkplayLogo(modifier: Modifier) {
   Image(
     painter = painterResource(Res.drawable.ambient_logo_v2),
-    contentDescription = "Ambient Noise by Aslns",
+    contentDescription = "AMBIO by ASLNS",
     modifier = modifier,
     contentScale = ContentScale.Fit,
   )

@@ -17,10 +17,10 @@ fun WelcomeDialog(onDismissRequest: () -> Unit) {
   AlertDialog(
     onDismissRequest = onDismissRequest,
     icon = { Image(painterResource(R.drawable.ambient_logo), null, Modifier.size(72.dp)) },
-    title = { Text("Ambient Noise") },
+    title = { Text("AMBIO") },
     text = {
       Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("by Aslns", style = MaterialTheme.typography.titleMedium)
+        Text("by ASLNS", style = MaterialTheme.typography.titleMedium)
         Text("Discord: @amsoulness", style = MaterialTheme.typography.bodyMedium)
         Text("Your music and watch-together sessions, in one place.")
         Text("Choose Music or Watch Together from the app's home screen.")
@@ -28,7 +28,7 @@ fun WelcomeDialog(onDismissRequest: () -> Unit) {
     },
     confirmButton = { Button(onClick = onDismissRequest) { Text("Continue") } },
     dismissButton = {
-      TextButton(onClick = { uri.openUri("https://github.com/amsoulness/Ambient-Noise") }) { Text("Project") }
+      TextButton(onClick = { uri.openUri("https://github.com/amsoulness/AMBIO") }) { Text("Project") }
     },
   )
 }

@@ -50,7 +50,19 @@ with zipfile.ZipFile(aar) as archive:
             raise SystemExit(f'Incomplete watch library: missing {required}')
 target = root / '.ambient-build/maven/com/aslns/ambientnoise/synkplay-android/0.27.1'
 target.mkdir(parents=True, exist_ok=True)
-shutil.copy2(aar, target / 'synkplay-android-0.27.1.aar')
+# Brand artwork is a runtime resource: overlay the selected master without
+# changing compiled library classes or resource identifiers.
+master = root / 'assets/brand/ambio-logo.png'
+logo_names = {'ambient_logo_v2.png', 'synkplay_fg.png', 'synkplay_bg.png'}
+replaced = set()
+with zipfile.ZipFile(aar) as source, zipfile.ZipFile(target / 'synkplay-android-0.27.1.aar', 'w') as output:
+    for entry in source.infolist():
+        if '/composeResources/' in entry.filename and Path(entry.filename).name in logo_names:
+            output.writestr(entry, master.read_bytes())
+            replaced.add(Path(entry.filename).name)
+        else:
+            output.writestr(entry, source.read(entry.filename))
+assert replaced == logo_names, f'Missing watch logo resources: {logo_names - replaced}'
 project = ET.Element('project', xmlns='http://maven.apache.org/POM/4.0.0')
 for key, value in [('modelVersion', '4.0.0'), ('groupId', 'com.aslns.ambientnoise'), ('artifactId', 'synkplay-android'), ('version', '0.27.1'), ('packaging', 'aar')]:
     ET.SubElement(project, key).text = value

@@ -32,7 +32,7 @@ const servers = [
   serve({ fetch: saavn.fetch, port: saavnPort, hostname: host }),
   serve({ fetch: request => lossless.fetch(request), port: losslessPort, hostname: host })
 ]
-console.log(`Ambient Noise sources: 320 kbps http://${host}:${saavnPort} ; lossless http://${host}:${losslessPort}`)
+console.log(`AMBIO sources: 320 kbps http://${host}:${saavnPort} ; lossless http://${host}:${losslessPort}`)
 console.log('Add these URLs in Sources. For a phone or TV, set AMBIENT_SERVER_HOST and use the computer LAN address.')
 const close = () => { for (const server of servers) server.close() }
 process.on('SIGINT', close)

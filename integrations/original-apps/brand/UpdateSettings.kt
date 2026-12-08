@@ -14,13 +14,13 @@ import echo.music.iad1tya.BuildConfig
 fun UpdateSettings(navController: NavController, scrollBehavior: TopAppBarScrollBehavior, highlightKey: String? = null) {
   val uri = LocalUriHandler.current
   Scaffold(topBar = {
-    TopAppBar(title = { Text("Ambient Noise updates") }, scrollBehavior = scrollBehavior,
+    TopAppBar(title = { Text("AMBIO updates") }, scrollBehavior = scrollBehavior,
       navigationIcon = { TextButton(onClick = { navController.navigateUp() }) { Text("Back") } })
   }) { padding ->
     Column(Modifier.fillMaxSize().padding(padding).padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-      Text("Ambient Noise by Aslns", style = MaterialTheme.typography.titleLarge)
+      Text("AMBIO by ASLNS", style = MaterialTheme.typography.titleLarge)
       Text("Installed: " + BuildConfig.VERSION_NAME)
-      Button(onClick = { uri.openUri("https://github.com/amsoulness/Ambient-Noise/releases") }) { Text("Open downloads on GitHub") }
+      Button(onClick = { uri.openUri("https://github.com/amsoulness/AMBIO/releases") }) { Text("Open downloads on GitHub") }
     }
   }
 }

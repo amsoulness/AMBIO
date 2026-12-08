@@ -1,4 +1,4 @@
-"""Apply Ambient Noise identity and combined-app startup changes to generated sources."""
+"""Apply AMBIO identity and combined-app startup changes to generated sources."""
 from pathlib import Path
 import re
 import shutil
@@ -49,9 +49,9 @@ for path in (echo / 'app/src').rglob('*.kt'):
         continue  # Original authors' names belong in the acknowledgements.
     edit(path, lambda s: re.sub(r'R\.mipmap\.ic_launcher\w*', 'R.drawable.ambient_logo',
         re.sub(r'R\.drawable\.ic_launcher(?:_nobg|_foreground)?\b', 'R.drawable.ambient_logo',
-        s.replace('Echo Music', 'Ambient Noise').replace('Developed by Aditya', 'by Aslns')
+        s.replace('Echo Music', 'AMBIO').replace('Developed by Aditya', 'by ASLNS')
          .replace('Echo Brain', 'Ambient Brain').replace('Echo Connect', 'Ambient Connect')
-         .replace('Echo Wrapped', 'Ambient Wrapped').replace('"Echo"', '"Ambient Noise"'))))
+         .replace('Echo Wrapped', 'Ambient Wrapped').replace('"Echo"', '"AMBIO"'))))
     if '/ui/' in path.as_posix():
         edit(path, lambda s: re.sub(r'"([^"\n]*)"',
             lambda m: '"' + (re.sub(r'\bEcho\b', 'Ambient', m[1]) if '://' not in m[1] else m[1]) + '"', s))
@@ -60,7 +60,7 @@ for path in res.rglob('*.xml'):
         continue
     edit(path, lambda s: re.sub(r'@mipmap/ic_launcher\w*', '@mipmap/ambient_launcher',
         re.sub(r'(<string\b[^>]*>)(.*?)(</string>)',
-            lambda m: m[1] + re.sub(r'\bEcho\b', 'Ambient', m[2].replace('Echo Music', 'Ambient Noise')) + m[3],
+            lambda m: m[1] + re.sub(r'\bEcho\b', 'Ambient', m[2].replace('Echo Music', 'AMBIO')) + m[3],
             s, flags=re.S)))
 
 manifest = echo / 'app/src/main/AndroidManifest.xml'
@@ -89,7 +89,7 @@ tree.write(manifest, encoding='utf-8', xml_declaration=True)
 icon_utils = echo / 'app/src/main/kotlin/com/music/echo/utils/IconUtils.kt'
 edit(icon_utils, lambda s: s[:s.index('object IconUtils {')] + '''object IconUtils {
   fun setIcon(context: Context, iconType: AppIconType) {
-    // Ambient Noise has one launcher; section activities are opened from it.
+    // AMBIO has one launcher; section activities are opened from it.
   }
 }
 ''')
@@ -114,7 +114,7 @@ edit(activity, lambda s: s if 'AmbientWatchInitializer.initialize(application)' 
     'override fun onCreate(savedInstanceState: Bundle?) {',
     'override fun onCreate(savedInstanceState: Bundle?) {\n        AmbientWatchInitializer.initialize(application)'))
 
-# Old update clients must never offer the original app as an Ambient Noise update.
+# Old update clients must never offer the original app as an AMBIO update.
 updater = echo / 'app/src/main/kotlin/com/music/echo/echomusic/updater/echomusicupdater.kt'
 edit(updater, lambda s: re.sub(r'fun getAutoUpdateCheckSetting\(context: Context\): Boolean \{.*?\n\}',
     'fun getAutoUpdateCheckSetting(context: Context): Boolean = false', s, flags=re.S))
@@ -122,36 +122,36 @@ for path in (echo / 'app/src/main/kotlin').rglob('*.kt'):
     # Leave the upstream room server-list source alone: it is a service dependency.
     if path.name == 'ListenTogetherServers.kt':
         continue
-    edit(path, lambda s: s.replace('api.github.com/repos/EchoMusicApp/Echo-Music', 'api.github.com/repos/amsoulness/Ambient-Noise')
-        .replace('github.com/EchoMusicApp/Echo-Music', 'github.com/amsoulness/Ambient-Noise'))
+    edit(path, lambda s: s.replace('api.github.com/repos/EchoMusicApp/Echo-Music', 'api.github.com/repos/amsoulness/AMBIO')
+        .replace('github.com/EchoMusicApp/Echo-Music', 'github.com/amsoulness/AMBIO'))
 
 copy(brand / 'SynkplayLogo.kt', watch / 'shared/src/app/uicomponents/SynkplayLogo.kt')
-edit(watch / 'shared/module.yaml', lambda s: s.replace('appName: Synkplay', 'appName: Ambient Noise'))
+edit(watch / 'shared/module.yaml', lambda s: s.replace('appName: Synkplay', 'appName: AMBIO'))
 for path in (watch / 'shared/composeResources').rglob('*.xml'):
     def watch_text(s):
-        s = s.replace('Synkplay', 'Ambient Noise')
-        for key, value in {'about_author': 'by Aslns', 'about_website': 'github.com/amsoulness',
-            'about_blurb': 'Music and watch-together by Aslns. Play videos in sync with friends.',
+        s = s.replace('Synkplay', 'AMBIO')
+        for key, value in {'about_author': 'by ASLNS', 'about_website': 'github.com/amsoulness',
+            'about_blurb': 'Music and watch-together by ASLNS. Play videos in sync with friends.',
             'about_independent': 'Built with the open-source Echo Music and Synkplay projects. Original authors are credited in Licenses.'}.items():
             s = re.sub(r'(<string name="' + key + r'">).*?(</string>)', lambda m: m[1] + value + m[2], s, flags=re.S)
         return s
     edit(path, watch_text)
 popup = watch / 'shared/src/app/home/components/PopupAPropos.kt'
-edit(popup, lambda s: s.replace('https://www.github.com/yuroyami/syncplay-mobile', 'https://github.com/amsoulness/Ambient-Noise')
-    .replace('https://github.com/yuroyami/syncplay-mobile/issues/new', 'https://github.com/amsoulness/Ambient-Noise/issues/new')
-    .replace('https://github.com/yuroyami/syncplay-mobile/blob/master/PRIVACY_POLICY.md', 'https://github.com/amsoulness/Ambient-Noise/blob/main/PRIVACY_POLICY.md')
+edit(popup, lambda s: s.replace('https://www.github.com/yuroyami/syncplay-mobile', 'https://github.com/amsoulness/AMBIO')
+    .replace('https://github.com/yuroyami/syncplay-mobile/issues/new', 'https://github.com/amsoulness/AMBIO/issues/new')
+    .replace('https://github.com/yuroyami/syncplay-mobile/blob/master/PRIVACY_POLICY.md', 'https://github.com/amsoulness/AMBIO/blob/main/PRIVACY_POLICY.md')
     .replace('strings.aboutVersionValue(KiteBuildConfig.APP_VERSION)', 'strings.aboutVersionValue("0.1.0-preview.3")')
     .replace('0.1.0-preview.2', '0.1.0-preview.3'))
 header = watch / 'shared/src/app/home/components/HomeTopBar.kt'
 edit(header, lambda s: s.replace('Row {\n                    SyncplayishText', 'Column {\n                    SyncplayishText')
     .replace('size = 20f, modifier = Modifier.alignByBaseline()', 'size = 18f')
-    .replace('Text("v" + KiteBuildConfig.APP_VERSION,', 'Text("by Aslns",')
+    .replace('Text("v" + KiteBuildConfig.APP_VERSION,', 'Text("by ASLNS",')
     .replace(', modifier = Modifier.alignByBaseline()', '').replace('                Column {', '                Column(Modifier.weight(1f)) {').replace('.clip(Radius.controlShape)', '.weight(1f).clip(Radius.controlShape)') if '.weight(1f).clip' not in s else s)
 wordmark = watch / 'shared/src/app/uicomponents/Wordmark.kt'
 edit(wordmark, lambda s: s.replace('maxLines = 1,', 'maxLines = 1,\n        autoSize = app.uicomponents.controls.FontSizeRange(max = fontSize, min = 12.sp),')
     .replace('import androidx.compose.ui.unit.dp', 'import androidx.compose.ui.unit.dp\nimport androidx.compose.ui.unit.sp') if 'autoSize =' not in s else s)
 release_check = watch / 'shared/src@nonIos/app/home/components/GitHubReleases.kt'
-edit(release_check, lambda s: s.replace('api.github.com/repos/yuroyami/syncplay-mobile', 'api.github.com/repos/amsoulness/Ambient-Noise'))
+edit(release_check, lambda s: s.replace('api.github.com/repos/yuroyami/syncplay-mobile', 'api.github.com/repos/amsoulness/AMBIO'))
 # Lower the render target cost of optional glass effects, preserving the same controls.
 glass = echo / 'app/src/main/kotlin/com/music/echo/ui/component/GlassEffect.kt'
 edit(glass, lambda s: s.replace('MIN_GLASS_RESOLUTION_SCALE = 0.33f', 'MIN_GLASS_RESOLUTION_SCALE = 0.25f')
@@ -172,16 +172,16 @@ edit(root_build, lambda s: s if 'val ambientLint' in s else s.replace(
              '        if (!ambientLint) exclude(group = "com.google.protobuf", module = "protobuf-java")'))
 edit(echo / 'gradle.properties', lambda s: s.replace('-Xmx4g -XX:MaxMetaspaceSize=768m', '-Xmx6g -XX:MaxMetaspaceSize=1536m'))
 crash_handler = echo / 'app/src/main/kotlin/com/music/echo/utils/CrashHandler.kt'
-edit(crash_handler, lambda s: s.replace('echomusic Crash Report', 'Ambient Noise by Aslns Crash Report')
+edit(crash_handler, lambda s: s.replace('echomusic Crash Report', 'AMBIO by ASLNS Crash Report')
     .replace('      val crashLog = buildCrashLog(throwable)',
         '      val crashLog = buildCrashLog(throwable)\n      runCatching { java.io.File(applicationContext.filesDir, "ambient_last_crash.txt").writeText(crashLog) }')
     if 'ambient_last_crash.txt' not in s else s)
 for path in (echo / 'app/src/main/kotlin').rglob('*.kt'):
-    edit(path, lambda s: s.replace('https://desktop.echomusic.fun/', 'https://github.com/amsoulness/Ambient-Noise/releases')
-        .replace('https://echomusic.fun', 'https://github.com/amsoulness/Ambient-Noise')
+    edit(path, lambda s: s.replace('https://desktop.echomusic.fun/', 'https://github.com/amsoulness/AMBIO/releases')
+        .replace('https://echomusic.fun', 'https://github.com/amsoulness/AMBIO')
         .replace('https://share.echomusic.fun/', 'https://music.youtube.com/')
-        .replace('Visit 320kbps.echomusic.fun for setup guide', 'Open the Ambient Noise extension setup guide')
-        .replace('https://320kbps.echomusic.fun/', 'https://github.com/amsoulness/Ambient-Noise/tree/main/upstream/320kbps-extension')
+        .replace('Visit 320kbps.echomusic.fun for setup guide', 'Open the AMBIO extension setup guide')
+        .replace('https://320kbps.echomusic.fun/', 'https://github.com/amsoulness/AMBIO/tree/main/upstream/320kbps-extension')
         .replace('Saved to Pictures/echomusic', 'Image saved to Pictures'))
 
 launchers = []
@@ -190,4 +190,4 @@ for component in app:
         if any(c.get(f'{{{android}}}name') == 'android.intent.category.LAUNCHER' for c in intent.findall('category')):
             launchers.append(component.get(f'{{{android}}}name'))
 assert launchers == ['com.aslns.ambientnoise.CombinedLauncherActivity'], launchers
-print('Applied Ambient Noise branding, one launcher, deferred watch startup and lighter glass rendering.')
+print('Applied AMBIO branding, one launcher, deferred watch startup and lighter glass rendering.')

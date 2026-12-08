@@ -82,7 +82,7 @@ fun main(args: Array<String>) {
 
         Window(
             onCloseRequest = ::exitApplication,
-            title = "Ambient Noise by Aslns",
+            title = "AMBIO by ASLNS",
             state = windowState,
             // The arrow keys are handled before focus dispatch, or Compose uses them to move focus
             // and the room never sees them. All other keys are handled after dispatch, so a space

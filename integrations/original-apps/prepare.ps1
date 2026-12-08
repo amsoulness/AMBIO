@@ -133,13 +133,13 @@ foreach ($activity in @($application.activity)) {
 $launcher = $manifest.CreateElement('activity')
 $launcher.SetAttribute('name', $android, 'com.aslns.ambientnoise.CombinedLauncherActivity')
 $launcher.SetAttribute('exported', $android, 'true')
-$launcher.SetAttribute('label', $android, 'Ambient Noise by Aslns')
+$launcher.SetAttribute('label', $android, 'AMBIO by ASLNS')
 $filter = $manifest.CreateElement('intent-filter')
 $action = $manifest.CreateElement('action'); $action.SetAttribute('name', $android, 'android.intent.action.MAIN')
 $category = $manifest.CreateElement('category'); $category.SetAttribute('name', $android, 'android.intent.category.LAUNCHER')
 [void]$filter.AppendChild($action); [void]$filter.AppendChild($category)
 [void]$launcher.AppendChild($filter); [void]$application.AppendChild($launcher)
-$application.SetAttribute('label', $android, 'Ambient Noise by Aslns')
+$application.SetAttribute('label', $android, 'AMBIO by ASLNS')
 $toolsNs = 'http://schemas.android.com/tools'
 $existing = $application.GetAttribute('replace', $toolsNs)
 $merged = (@($existing.Split(',') | Where-Object { $_ }) + 'android:label' | Select-Object -Unique) -join ','

@@ -24,13 +24,13 @@ settings:
 plugins:
   desktop-package:
     enabled: true
-    packageName: AmbientNoise
+    packageName: AMBIO
     # Written by `./kotlin do syncAppVersion` from the app version in shared/module.yaml.
     packageVersion: "0.27.1"
-    description: Ambient Noise by Aslns, music and watch-together
-    vendor: Aslns
+    description: AMBIO by ASLNS, music and watch-together
+    vendor: ASLNS
     macBundleId: com.aslns.ambientnoise.desktop
-    windowsMenuGroup: Ambient Noise by Aslns
+    windowsMenuGroup: AMBIO by ASLNS
     # A fixed GUID, so an MSI upgrade replaces the previous install instead of adding a second one.
     windowsUpgradeUuid: 05C38158-A55E-428D-850A-BAC0B4D7E8F8
     windowsPerUserInstall: true

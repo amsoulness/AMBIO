@@ -5,7 +5,7 @@ root=Path(__file__).resolve().parents[2]
 here=Path(__file__).parent
 echo=root/'.ambient-build/echo'
 watch=root/'.ambient-build/synkplay'
-master=root/'assets/brand/ambient-noise-logo-v2.png'
+master=root/'assets/brand/ambio-logo.png'
 res=echo/'app/src/main/res'
 def copy(source,target):
     target.parent.mkdir(parents=True,exist_ok=True)
@@ -42,4 +42,4 @@ s=popup.read_text(encoding='utf-8-sig').replace('0.1.0-preview.3','0.1.0-preview
 popup.write_text(s,encoding='utf-8')
 assert (res/'drawable-nodpi/ambient_logo_v2.png').read_bytes()==master.read_bytes()
 assert (watch/'shared/composeResources/drawable/ambient_logo_v2.png').read_bytes()==master.read_bytes()
-print('New AN/play logo applied to launcher, adaptive/themed icon, Music and Watch Together.')
+print('Selected AMBIO logo applied to launcher, adaptive/themed icon, Music and Watch Together.')

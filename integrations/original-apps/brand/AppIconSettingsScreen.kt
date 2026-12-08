@@ -23,9 +23,9 @@ fun AppIconSettingsScreen(navController: NavController, activity: Activity, snac
     Column(Modifier.fillMaxSize().padding(padding).padding(24.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.spacedBy(16.dp)) {
-      Image(painterResource(R.drawable.ambient_logo), "Ambient Noise icon", Modifier.size(112.dp))
-      Text("Ambient Noise", style = MaterialTheme.typography.headlineSmall)
-      Text("by Aslns")
+      Image(painterResource(R.drawable.ambient_logo), "AMBIO icon", Modifier.size(112.dp))
+      Text("AMBIO", style = MaterialTheme.typography.headlineSmall)
+      Text("by ASLNS")
     }
   }
 }

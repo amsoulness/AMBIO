@@ -1,4 +1,4 @@
-# Ambient Noise design reference
+# AMBIO design reference
 
 Reference: [Apple Music UI Kit, Community](https://www.figma.com/design/kkEHkEQ1kEgfqmOpm2TcZM/Apple-Music-UI-Kit--Community-).
 Inspected nodes include `1:20527` (music home), `1:20602` (browse list), `1:107404` (track row)

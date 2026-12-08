@@ -92,3 +92,5 @@ artifacts/
 !integrations/original-apps/playback-notifications.py
 !integrations/original-apps/logo-assets.py
 !integrations/original-apps/native-notification.py
+!integrations/original-apps/default-settings.py
+!integrations/original-apps/ambio-branding.py

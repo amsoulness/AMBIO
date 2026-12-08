@@ -29,7 +29,7 @@ class CrashActivity : Activity() {
       setBackgroundColor(Color.rgb(12,11,11))
     }
     layout.addView(TextView(this).apply {
-      text = "Ambient Noise crash report"
+      text = "AMBIO crash report"
       textSize = 22f
       setTextColor(Color.WHITE)
     })
@@ -39,12 +39,12 @@ class CrashActivity : Activity() {
       setTextColor(Color.BLACK)
       setOnClickListener {
         (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
-          .setPrimaryClip(ClipData.newPlainText("Ambient Noise crash report", report))
+          .setPrimaryClip(ClipData.newPlainText("AMBIO crash report", report))
         Toast.makeText(this@CrashActivity, "Report copied", Toast.LENGTH_SHORT).show()
       }
     })
     layout.addView(Button(this).apply {
-      text = "Open Ambient Noise"
+      text = "Open AMBIO"
       backgroundTintList = android.content.res.ColorStateList.valueOf(Color.rgb(227,96,96))
       setTextColor(Color.BLACK)
       setOnClickListener {

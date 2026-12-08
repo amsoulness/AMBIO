@@ -19,6 +19,10 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Logo integration failed.' }
     & python (Join-Path $PSScriptRoot 'native-notification.py')
     if ($LASTEXITCODE -ne 0) { throw 'Native playback notification integration failed.' }
+    & python (Join-Path $PSScriptRoot 'default-settings.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Default settings integration failed.' }
+    & python (Join-Path $PSScriptRoot 'ambio-branding.py')
+    if ($LASTEXITCODE -ne 0) { throw 'AMBIO branding integration failed.' }
     & '.\.ambient-build\synkplay\kotlin.bat' build -m shared -p android -v release --project-dir '.ambient-build/synkplay'
     if ($LASTEXITCODE -ne 0) { throw 'Original Synkplay library build failed.' }
     & python (Join-Path $PSScriptRoot 'package-watch.py')
@@ -45,7 +49,7 @@ try {
     }
     if ($OutputDirectory) {
         New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
-        $destination = Join-Path $OutputDirectory 'Ambient-Noise-by-Aslns-Android-preview.apk'
+        $destination = Join-Path $OutputDirectory 'AMBIO-by-ASLNS-Android-preview.apk'
         Copy-Item -LiteralPath $apk.FullName -Destination $destination -Force
         (Get-FileHash $destination -Algorithm SHA256).Hash | Set-Content ($destination + '.sha256')
     }
