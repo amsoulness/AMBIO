@@ -50,7 +50,7 @@ class MusicViewmodel : ViewModel() {
             mutableState.value = mutableState.value.copy(busy = true, message = "")
             try {
                 val catalog = source?.let(::ExtensionCatalog) ?: platformMusicCatalog
-                    ?: error("YouTube search is available on Android and Windows.")
+                    ?: error("Default music search is available on Android and Windows.")
                 val tracks = catalog.search(query.trim())
                 mutableState.value = mutableState.value.copy(results = tracks, busy = false,
                     message = if (tracks.isEmpty()) "No tracks found. Try another title or source." else "")

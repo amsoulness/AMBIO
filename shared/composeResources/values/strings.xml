@@ -8,7 +8,7 @@
     <string name="ambient_search">Search</string>
     <string name="ambient_search_hint">Find a song or artist</string>
     <string name="ambient_searching">Searching...</string>
-    <string name="ambient_youtube">YouTube</string>
+    <string name="ambient_catalog">YouTube</string>
     <string name="ambient_empty_library">Save tracks from Music to find them here.</string>
     <string name="ambient_search_help">Search YouTube or choose one of your connected music sources.</string>
     <string name="ambient_unsave">Unsave</string>

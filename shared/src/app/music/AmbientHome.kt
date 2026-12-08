@@ -46,6 +46,7 @@ fun AmbientHome(home: HomeViewmodel) {
     val state by music.state.collectAsState()
     var tab by rememberSaveable { mutableStateOf(0) }
     val firstTab = remember { FocusRequester() }
+    val tabs = listOf(strings.ambientMusic, strings.ambientLibrary, strings.ambientWatch, strings.ambientSources)
 
     LaunchedEffect(Unit) {
         PendingJoin.waiting.collect { if (it != null) tab = 2 }
@@ -56,7 +57,7 @@ fun AmbientHome(home: HomeViewmodel) {
             Text(strings.ambientTitle, style = Type.display)
             Text(strings.ambientSubtitle)
             LazyRow(Modifier.fillMaxWidth().arrowEntersAt(firstTab), horizontalArrangement = Arrangement.spacedBy(Space.gap)) {
-                items(listOf(strings.ambientMusic, strings.ambientLibrary, strings.ambientWatch, strings.ambientSources).withIndex().toList()) { item ->
+                items(tabs.withIndex().toList()) { item ->
                     val modifier = if (item.index == 0) Modifier.focusRequester(firstTab) else Modifier
                     if (tab == item.index) AccentAction(item.value, { tab = item.index }, modifier)
                     else SecondaryAction(item.value, { tab = item.index }, modifier)
@@ -83,12 +84,12 @@ private fun MusicSearch(state: MusicState, music: MusicViewmodel, home: HomeView
         Field(query, { query = it }, placeholder = strings.ambientSearchHint, name = strings.ambientSearch,
             modifier = Modifier.fillMaxWidth(), onImeAction = { music.search(query, source) })
         LazyRow(horizontalArrangement = Arrangement.spacedBy(Space.gap)) {
-            item { SecondaryAction(strings.ambientYoutube, { sourceUrl = "" }) }
+            item { SecondaryAction(strings.ambientCatalog, { sourceUrl = "" }) }
             items(state.library.sources, key = { it.baseUrl }) { provider ->
                 SecondaryAction(provider.name, { sourceUrl = provider.baseUrl })
             }
         }
-        Text(source?.name ?: strings.ambientYoutube, style = Type.label)
+        Text(source?.name ?: strings.ambientCatalog, style = Type.label)
         AccentAction(if (state.busy) strings.ambientSearching else strings.ambientSearch,
             { music.search(query, source) }, Modifier.fillMaxWidth(), enabled = !state.busy && query.isNotBlank())
         Box(Modifier.weight(1f)) {
