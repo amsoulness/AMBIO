@@ -2,7 +2,7 @@
 
 Android app combining the original Echo Music interface and the original Synkplay watch-together interface under one launcher.
 
-**Work in progress:** the Synkplay Android library builds successfully. The merged Echo APK is undergoing dependency and build verification. No combined-app release has been verified on a physical phone yet.
+**Android test preview built:** the combined APK passed signature, archive, activity, service, resource and native ABI checks. Physical-phone playback and two-device synchronization have not been verified yet. Use the preview release for device testing.
 
 ## Build the combined original-app version
 

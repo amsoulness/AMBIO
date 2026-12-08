@@ -12,9 +12,9 @@ The active implementation is `integrations/original-apps/`. Echo and Synkplay ar
 
 ## In progress
 
-- Link the original Synkplay AAR and original direct dependencies into Echo.
-- Align Kotlin/AGP and resolve shared dependency compatibility.
-- Complete merged APK build, inspect manifest/package/signature and publish test artifact.
+- Completed: link the original Synkplay AAR and original direct dependencies into Echo.
+- Completed: compile both app sections with aligned Kotlin/AGP and compatibility patches.
+- Completed: merged APK build, manifest/package/signature and archive-content checks. Test artifact available in the preview release.
 
 ## Physical-device acceptance
 
@@ -29,3 +29,5 @@ Windows and Android TV are deferred. Echo Desktop remains pinned for that future
 EchoMusic.apk is Echo 1.4.11, matching the pinned music source. The supplied Synkplay full universal APK is 0.27.0; the integration uses the pinned 0.27.1 source. Both require API 26, contain four native ABIs, and passed apksigner verification. Neither has been installed in this environment.
 
 The apps bundle different FFmpeg builds under identical native library filenames. `isolate-mpv.py` renames mpv's FFmpeg and C++ runtime libraries and updates ELF SONAME/NEEDED entries to prevent Android linker collisions. Runtime mpv and Echo conversion checks are required on a device after this packaging change.
+
+Combined preview: 288,968,634 bytes; Android API 26+; arm64-v8a, armeabi-v7a and x86_64. This is a debug-signed device-test preview, not a production release. Extension hosts still require configuration through Echo settings.
