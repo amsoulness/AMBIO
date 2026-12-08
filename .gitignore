@@ -89,3 +89,4 @@ artifacts/
 !integrations/original-apps/branding.py
 !integrations/original-apps/align-ui.py
 !integrations/original-apps/theme-and-notifications.py
+!integrations/original-apps/playback-notifications.py

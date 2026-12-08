@@ -15,6 +15,8 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
     ):
         assert any(name in data for data in dex), f'Missing class: {name!r}'
     assert any('composeResources/syncplaymobile.shared.generated.resources/' in n for n in names)
+    for session in (b'ambient.music', b'ambient.watch'):
+        assert any(session in data for data in dex), f'Missing distinct media session ID: {session!r}'
     for abi in ('arm64-v8a', 'armeabi-v7a', 'x86_64'):
         for library in ('libmpv.so', 'libambient_avcodec.so', 'libavcodec.so', 'libkitecodec_jni.so'):
             candidates = [f'lib/{abi}/{library}']
