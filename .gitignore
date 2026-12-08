@@ -99,3 +99,4 @@ __pycache__/
 !integrations/original-apps/ringtone-fix.py
 !integrations/original-apps/reported-bugs.py
 !integrations/original-apps/watch-playback-fixes.py
+!integrations/original-apps/notification-controls.py

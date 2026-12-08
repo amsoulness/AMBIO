@@ -25,6 +25,7 @@ class AmbientPlaybackNotification(
   private val service: Service,
   private val notificationId: Int,
   private val bitmapLoader: BitmapLoader,
+  private val isLiked: () -> Boolean = { false },
 ) {
   private val manager = service.getSystemService(NotificationManager::class.java)
   private val handler = Handler(Looper.getMainLooper())
@@ -84,11 +85,11 @@ class AmbientPlaybackNotification(
       .setOnlyAlertOnce(true)
       .setOngoing(active)
       .setColor(0xFFF2C94C.toInt())
-      .addAction(action("Like", android.R.drawable.btn_star_big_off, MusicWidgetReceiver.ACTION_LIKE, 71))
+      .addAction(action(if (isLiked()) "Unlike" else "Like", if (isLiked()) R.drawable.ic_heart else R.drawable.ic_heart_outline, MusicWidgetReceiver.ACTION_LIKE, 71))
       .addAction(action("Previous", android.R.drawable.ic_media_previous, MusicWidgetReceiver.ACTION_PREVIOUS, 72))
       .addAction(action(if (player.playWhenReady) "Pause" else "Play", if (player.playWhenReady) android.R.drawable.ic_media_pause else android.R.drawable.ic_media_play, MusicWidgetReceiver.ACTION_PLAY_PAUSE, 73))
       .addAction(action("Next", android.R.drawable.ic_media_next, MusicWidgetReceiver.ACTION_NEXT, 74))
-      .addAction(action("Shuffle", android.R.drawable.ic_menu_rotate, MusicWidgetReceiver.ACTION_SHUFFLE, 75))
+      .addAction(action("Repeat", when (player.repeatMode) { Player.REPEAT_MODE_ONE -> R.drawable.repeat_one_on; Player.REPEAT_MODE_ALL -> R.drawable.repeat_on; else -> R.drawable.repeat }, MusicWidgetReceiver.ACTION_REPEAT, 75))
       .setStyle(Notification.MediaStyle().setMediaSession(session.platformToken).setShowActionsInCompactView(1, 2, 3))
       .build()
     try {

@@ -16,7 +16,10 @@ p.write_text(s,encoding='utf-8')
 # Picture-in-Picture controls use these resource names at runtime.
 for name in ('ic_play.xml','ic_pause.xml'):
  shutil.copyfile(watch/'androidApp/res/drawable'/name,echo/'app/src/main/res/drawable'/name)
+(echo/'app/src/main/res/drawable/ic_launcher_foreground.png').unlink(missing_ok=True)
 shutil.copyfile(echo/'app/src/main/res/drawable/ambient_monochrome.xml',echo/'app/src/main/res/drawable/ic_launcher_foreground.xml')
+cert=next(watch.rglob('cacert.pem'))
+assets=echo/'app/src/main/assets';assets.mkdir(parents=True,exist_ok=True);shutil.copyfile(cert,assets/'cacert.pem')
 # Keep the room setting's false value when protobuf uses its zero-byte default message.
 p=echo/'app/src/main/kotlin/com/music/echo/listentogether/MessageCodec.kt';s=p.read_text(encoding='utf-8-sig')
 s=s.replace('    if (payloadBytes.isEmpty()) return null','''    if (payloadBytes.isEmpty()) {

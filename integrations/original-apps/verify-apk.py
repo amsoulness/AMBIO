@@ -5,6 +5,7 @@ from pathlib import Path
 
 with zipfile.ZipFile(sys.argv[1]) as apk:
     names = apk.namelist()
+    assert 'assets/cacert.pem' in names and b'BEGIN CERTIFICATE' in apk.read('assets/cacert.pem'), 'Missing Watch HTTPS certificate bundle'
     assert len(names) == len(set(names)), 'Duplicate APK entries'
     assert apk.testzip() is None, 'Corrupt APK entry'
     dex = [apk.read(n) for n in names if n.endswith('.dex')]

@@ -4,7 +4,7 @@
 
 ## Download Android APK
 
-Preview 7 with AMBIO branding, your settings preset, the new opening screen and Discord profile is being packaged. The link below remains Preview 6 until the verified update is uploaded.
+Preview 7 with AMBIO branding, your settings preset, the new opening screen and Discord profile is being packaged. The link below remains Preview 6 until the verified update is uploaded. The update also includes ringtone/trim fixes, Watch PiP resources, HTTPS media certificates and notification controls.
 
 **[Download AMBIO by ASLNS — Android APK (264 MB)](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.6/Ambient-Noise-v0.1.0-preview.6.apk)**
 

@@ -29,6 +29,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Reported bug fixes failed.' }
     & python (Join-Path $PSScriptRoot 'watch-playback-fixes.py')
     if ($LASTEXITCODE -ne 0) { throw 'Watch playback integration failed.' }
+    & python (Join-Path $PSScriptRoot 'notification-controls.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Notification control integration failed.' }
     & '.\.ambient-build\synkplay\kotlin.bat' build -m shared -p android -v release --project-dir '.ambient-build/synkplay'
     if ($LASTEXITCODE -ne 0) { throw 'Original Synkplay library build failed.' }
     & python (Join-Path $PSScriptRoot 'package-watch.py')
