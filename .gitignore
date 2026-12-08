@@ -85,3 +85,4 @@ node_modules/
 !integrations/original-apps/package-watch.py
 artifacts/
 !integrations/original-apps/isolate-mpv.py
+!integrations/original-apps/verify-apk.py

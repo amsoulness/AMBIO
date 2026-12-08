@@ -1,0 +1,22 @@
+"""Check that the combined APK actually carries both applications and watch assets."""
+import sys
+import zipfile
+
+with zipfile.ZipFile(sys.argv[1]) as apk:
+    names = apk.namelist()
+    assert len(names) == len(set(names)), 'Duplicate APK entries'
+    assert apk.testzip() is None, 'Corrupt APK entry'
+    dex = [apk.read(n) for n in names if n.endswith('.dex')]
+    for name in (
+        b'Lcom/aslns/ambientnoise/CombinedLauncherActivity;',
+        b'Lecho/music/iad1tya/MainActivity;',
+        b'Lapp/SyncplayActivity;',
+        b'Lapp/AmbientWatchInitializer;',
+        b'Lapp/player/SyncplayMediaSessionService;',
+    ):
+        assert any(name in data for data in dex), f'Missing class: {name!r}'
+    assert any('composeResources/syncplaymobile.shared.generated.resources/' in n for n in names)
+    for abi in ('arm64-v8a', 'armeabi-v7a', 'x86_64'):
+        for library in ('libmpv.so', 'libambient_avcodec.so', 'libavcodec.so', 'libkitecodec_jni.so'):
+            assert f'lib/{abi}/{library}' in names, f'Missing native library: {abi}/{library}'
+    print('APK integrity, both original activities, watch services/resources, and three native ABIs verified.')

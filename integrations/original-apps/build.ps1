@@ -18,6 +18,8 @@ try {
     $apk = Get-ChildItem '.ambient-build/echo/app/build/outputs/apk' -Filter '*.apk' -Recurse |
         Where-Object FullName -Match 'universal.*foss.*debug' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (-not $apk) { throw 'Build returned success without the expected APK.' }
+    & python (Join-Path $PSScriptRoot 'verify-apk.py') $apk.FullName
+    if ($LASTEXITCODE -ne 0) { throw 'Combined APK content verification failed.' }
     if ($OutputDirectory) {
         New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
         $destination = Join-Path $OutputDirectory 'Ambient-Noise-by-Aslns-Android-preview.apk'
