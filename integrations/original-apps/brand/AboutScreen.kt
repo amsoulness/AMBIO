@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -22,6 +23,7 @@ import echo.music.iad1tya.LocalPlayerAwareWindowInsets
 fun AboutScreen(navController: NavController, scrollBehavior: TopAppBarScrollBehavior,
                 onBack: (() -> Unit)? = null, highlightKey: String? = null) {
   val uri = LocalUriHandler.current
+  val context = LocalContext.current
   Scaffold(
     topBar = {
       TopAppBar(title = { Text("About Ambient Noise") }, scrollBehavior = scrollBehavior,
@@ -40,6 +42,11 @@ fun AboutScreen(navController: NavController, scrollBehavior: TopAppBarScrollBeh
       Text("Music and watch-together, together.")
       Button(onClick = { uri.openUri("https://github.com/amsoulness/Ambient-Noise") }, modifier = Modifier.fillMaxWidth()) { Text("Ambient Noise on GitHub") }
       OutlinedButton(onClick = { uri.openUri("https://github.com/amsoulness") }, modifier = Modifier.fillMaxWidth()) { Text("Aslns · GitHub profile") }
+      OutlinedButton(onClick = {
+        (context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager)
+          .setPrimaryClip(android.content.ClipData.newPlainText("Discord contact", "amsoulness"))
+        android.widget.Toast.makeText(context, "Discord handle copied", android.widget.Toast.LENGTH_SHORT).show()
+      }, modifier = Modifier.fillMaxWidth()) { Text("Discord · @amsoulness · Copy") }
       OutlinedButton(onClick = { uri.openUri("https://github.com/amsoulness/Ambient-Noise/releases") }, modifier = Modifier.fillMaxWidth()) { Text("Downloads and release notes") }
       HorizontalDivider()
       Text("Open-source acknowledgements", style = MaterialTheme.typography.titleMedium)

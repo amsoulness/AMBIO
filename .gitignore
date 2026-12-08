@@ -87,3 +87,5 @@ artifacts/
 !integrations/original-apps/isolate-mpv.py
 !integrations/original-apps/verify-apk.py
 !integrations/original-apps/branding.py
+!integrations/original-apps/align-ui.py
+!integrations/original-apps/theme-and-notifications.py

@@ -21,6 +21,7 @@ fun WelcomeDialog(onDismissRequest: () -> Unit) {
     text = {
       Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("by Aslns", style = MaterialTheme.typography.titleMedium)
+        Text("Discord: @amsoulness", style = MaterialTheme.typography.bodyMedium)
         Text("Your music and watch-together sessions, in one place.")
         Text("Choose Music or Watch Together from the app's home screen.")
       }

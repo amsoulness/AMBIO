@@ -22,7 +22,7 @@ class CombinedLauncherActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(24), dp(24), dp(24), dp(24))
-            setBackgroundColor(Color.rgb(24, 20, 25))
+            setBackgroundColor(Color.rgb(12, 11, 11))
         }
         layout.addView(ImageView(this).apply {
             setImageResource(echo.music.iad1tya.R.drawable.ambient_logo)
@@ -47,7 +47,7 @@ class CombinedLauncherActivity : Activity() {
                 textSize = 18f
                 minHeight = dp(72)
                 backgroundTintList = ColorStateList.valueOf(
-                    if (label == "Music") Color.rgb(181, 160, 255) else Color.rgb(113, 227, 213))
+                    if (label == "Music") Color.rgb(242, 201, 76) else Color.rgb(227, 96, 96))
                 setTextColor(Color.rgb(23, 19, 34))
                 setOnClickListener {
                     if (label == "Watch Together") echo.music.iad1tya.playback.MusicService.pauseForAmbientWatch()
@@ -59,6 +59,26 @@ class CombinedLauncherActivity : Activity() {
         }
         section("Music", echo.music.iad1tya.MainActivity::class.java)
         section("Watch Together", app.SyncplayActivity::class.java)
+        layout.addView(Button(this).apply {
+            text = if (getSystemService(android.app.NotificationManager::class.java).areNotificationsEnabled())
+                "Notification settings" else "Enable music notifications"
+            isAllCaps = false
+            backgroundTintList = ColorStateList.valueOf(Color.rgb(40, 30, 29))
+            setTextColor(Color.LTGRAY)
+            setOnClickListener {
+                startActivity(Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName))
+            }
+        }, LinearLayout.LayoutParams(-1, -2))
+        if (java.io.File(filesDir, "ambient_last_crash.txt").exists()) {
+            layout.addView(Button(this).apply {
+                text = "Last crash report"
+                isAllCaps = false
+                setOnClickListener {
+                    startActivity(Intent(this@CombinedLauncherActivity, echo.music.iad1tya.ui.screens.CrashActivity::class.java))
+                }
+            }, LinearLayout.LayoutParams(-1, -2))
+        }
         setContentView(layout)
     }
 }

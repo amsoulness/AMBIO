@@ -28,6 +28,7 @@ copy(brand / 'WelcomeDialog.kt', screens / 'WelcomeDialog.kt')
 copy(brand / 'AboutScreen.kt', screens / 'settings/AboutScreen.kt')
 copy(brand / 'UpdateSettings.kt', screens / 'settings/UpdateSettings.kt')
 copy(brand / 'AppIconSettingsScreen.kt', screens / 'settings/AppIconSettingsScreen.kt')
+copy(brand / 'CrashActivity.kt', screens / 'CrashActivity.kt')
 copy(Path(__file__).with_name('CombinedLauncherActivity.kt'), echo / 'app/src/main/kotlin/com/aslns/ambientnoise/CombinedLauncherActivity.kt')
 res = echo / 'app/src/main/res'
 copy(brand / 'ambient_logo.xml', res / 'drawable/ambient_logo.xml')
@@ -44,11 +45,16 @@ mono = mono.replace('#B5A0FF', '#FFFFFF').replace('#71E3D5', '#FFFFFF')
 
 # User-facing text and imagery; keep package names and original license headers intact.
 for path in (echo / 'app/src').rglob('*.kt'):
+    if path.name == 'AboutScreen.kt':
+        continue  # Original authors' names belong in the acknowledgements.
     edit(path, lambda s: re.sub(r'R\.mipmap\.ic_launcher\w*', 'R.drawable.ambient_logo',
         re.sub(r'R\.drawable\.ic_launcher(?:_nobg|_foreground)?\b', 'R.drawable.ambient_logo',
         s.replace('Echo Music', 'Ambient Noise').replace('Developed by Aditya', 'by Aslns')
          .replace('Echo Brain', 'Ambient Brain').replace('Echo Connect', 'Ambient Connect')
          .replace('Echo Wrapped', 'Ambient Wrapped').replace('"Echo"', '"Ambient Noise"'))))
+    if '/ui/' in path.as_posix():
+        edit(path, lambda s: re.sub(r'"([^"\n]*)"',
+            lambda m: '"' + (re.sub(r'\bEcho\b', 'Ambient', m[1]) if '://' not in m[1] else m[1]) + '"', s))
 for path in res.rglob('*.xml'):
     if path.name in ('ambient_logo.xml', 'ambient_monochrome.xml', 'ambient_launcher.xml'):
         continue
@@ -89,8 +95,10 @@ edit(icon_utils, lambda s: s[:s.index('object IconUtils {')] + '''object IconUti
 ''')
 
 build = echo / 'app/build.gradle.kts'
-edit(build, lambda s: re.sub(r'versionName = "[^"]+"', 'versionName = "0.1.0-preview.2"',
-    re.sub(r'versionCode = \d+', 'versionCode = 173', s)))
+edit(build, lambda s: re.sub(r'versionName = "[^"]+"', 'versionName = "0.1.0-preview.3"',
+    re.sub(r'versionCode = \d+', 'versionCode = 174', s))
+    .replace('isMinifyEnabled = true', 'isMinifyEnabled = false')
+    .replace('isShrinkResources = true', 'isShrinkResources = false'))
 rules = echo / 'app/ambient-watch-proguard.pro'
 copy(watch / 'androidApp/proguard-rules.pro', rules)
 edit(build, lambda s: s if 'ambient-watch-proguard.pro' in s else s + '\nandroid.buildTypes.getByName("release").proguardFiles("ambient-watch-proguard.pro")\n')
@@ -132,7 +140,8 @@ popup = watch / 'shared/src/app/home/components/PopupAPropos.kt'
 edit(popup, lambda s: s.replace('https://www.github.com/yuroyami/syncplay-mobile', 'https://github.com/amsoulness/Ambient-Noise')
     .replace('https://github.com/yuroyami/syncplay-mobile/issues/new', 'https://github.com/amsoulness/Ambient-Noise/issues/new')
     .replace('https://github.com/yuroyami/syncplay-mobile/blob/master/PRIVACY_POLICY.md', 'https://github.com/amsoulness/Ambient-Noise/blob/main/PRIVACY_POLICY.md')
-    .replace('strings.aboutVersionValue(KiteBuildConfig.APP_VERSION)', 'strings.aboutVersionValue("0.1.0-preview.2")'))
+    .replace('strings.aboutVersionValue(KiteBuildConfig.APP_VERSION)', 'strings.aboutVersionValue("0.1.0-preview.3")')
+    .replace('0.1.0-preview.2', '0.1.0-preview.3'))
 header = watch / 'shared/src/app/home/components/HomeTopBar.kt'
 edit(header, lambda s: s.replace('Row {\n                    SyncplayishText', 'Column {\n                    SyncplayishText')
     .replace('size = 20f, modifier = Modifier.alignByBaseline()', 'size = 18f')
@@ -162,6 +171,18 @@ edit(root_build, lambda s: s if 'val ambientLint' in s else s.replace(
     .replace('        exclude(group = "com.google.protobuf", module = "protobuf-java")',
              '        if (!ambientLint) exclude(group = "com.google.protobuf", module = "protobuf-java")'))
 edit(echo / 'gradle.properties', lambda s: s.replace('-Xmx4g -XX:MaxMetaspaceSize=768m', '-Xmx6g -XX:MaxMetaspaceSize=1536m'))
+crash_handler = echo / 'app/src/main/kotlin/com/music/echo/utils/CrashHandler.kt'
+edit(crash_handler, lambda s: s.replace('echomusic Crash Report', 'Ambient Noise by Aslns Crash Report')
+    .replace('      val crashLog = buildCrashLog(throwable)',
+        '      val crashLog = buildCrashLog(throwable)\n      runCatching { java.io.File(applicationContext.filesDir, "ambient_last_crash.txt").writeText(crashLog) }')
+    if 'ambient_last_crash.txt' not in s else s)
+for path in (echo / 'app/src/main/kotlin').rglob('*.kt'):
+    edit(path, lambda s: s.replace('https://desktop.echomusic.fun/', 'https://github.com/amsoulness/Ambient-Noise/releases')
+        .replace('https://echomusic.fun', 'https://github.com/amsoulness/Ambient-Noise')
+        .replace('https://share.echomusic.fun/', 'https://music.youtube.com/')
+        .replace('Visit 320kbps.echomusic.fun for setup guide', 'Open the Ambient Noise extension setup guide')
+        .replace('https://320kbps.echomusic.fun/', 'https://github.com/amsoulness/Ambient-Noise/tree/main/upstream/320kbps-extension')
+        .replace('Saved to Pictures/echomusic', 'Image saved to Pictures'))
 
 launchers = []
 for component in app:

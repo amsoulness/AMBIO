@@ -9,13 +9,17 @@ Push-Location $root
 try {
     & python (Join-Path $PSScriptRoot 'branding.py')
     if ($LASTEXITCODE -ne 0) { throw 'Ambient branding failed.' }
+    & python (Join-Path $PSScriptRoot 'align-ui.py')
+    if ($LASTEXITCODE -ne 0) { throw 'UI library alignment failed.' }
+    & python (Join-Path $PSScriptRoot 'theme-and-notifications.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Theme and notification integration failed.' }
     & '.\.ambient-build\synkplay\kotlin.bat' build -m shared -p android -v release --project-dir '.ambient-build/synkplay'
     if ($LASTEXITCODE -ne 0) { throw 'Original Synkplay library build failed.' }
     & python (Join-Path $PSScriptRoot 'package-watch.py')
     if ($LASTEXITCODE -ne 0) { throw 'Watch library packaging failed.' }
     & python (Join-Path $PSScriptRoot 'isolate-mpv.py')
     if ($LASTEXITCODE -ne 0) { throw 'Native library isolation failed.' }
-    & '.\.ambient-build\echo\gradlew.bat' -p '.ambient-build/echo' :app:assembleUniversalFossRelease --console=plain
+    & '.\.ambient-build\echo\gradlew.bat' -p '.ambient-build/echo' :app:ambientVerifyUiCompatibility :app:assembleUniversalFossRelease --console=plain
     if ($LASTEXITCODE -ne 0) { throw 'Combined Android build failed.' }
     $apk = Get-ChildItem '.ambient-build/echo/app/build/outputs/apk' -Filter '*.apk' -Recurse |
         Where-Object FullName -Match 'universal.*foss.*release' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
