@@ -1,0 +1,40 @@
+product: jvm/app
+
+description: The Synkplay desktop app for macOS, Windows and Linux. The code and the UI are in the shared module.
+
+apply:
+  - ../common.module-template.yaml
+
+dependencies:
+  - //shared
+  # The Skia binary of this OS
+  - $compose.desktop.currentOs
+  # Registers Dispatchers.Main on the AWT event thread.
+  - $libs.kotlin.coroutines.swing
+  # Calls AppKit for the macOS title bar (MacTitleBar.kt).
+  - $libs.jna
+
+settings:
+  jvm:
+    mainClass: app.desktop.MainKt
+  compose:
+    enabled: true
+    version: 1.13.0
+
+plugins:
+  desktop-package:
+    enabled: true
+    packageName: AmbientNoise
+    # Written by `./kotlin do syncAppVersion` from the app version in shared/module.yaml.
+    packageVersion: "0.27.1"
+    description: Ambient Noise by Aslns, music and watch-together
+    vendor: Aslns
+    macBundleId: com.aslns.ambientnoise.desktop
+    windowsMenuGroup: Ambient Noise by Aslns
+    # A fixed GUID, so an MSI upgrade replaces the previous install instead of adding a second one.
+    windowsUpgradeUuid: 05C38158-A55E-428D-850A-BAC0B4D7E8F8
+    windowsPerUserInstall: true
+    # The installer icons come from the app logo. The mark fills 80% of each side.
+    logoForeground: ../shared/composeResources/drawable/synkplay_fg.png
+    logoBackground: ../shared/composeResources/drawable/synkplay_bg.png
+    logoPercent: 80

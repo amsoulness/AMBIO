@@ -1,0 +1,8 @@
+product: jvm/amper-plugin
+
+description: >-
+  Prepares the Android app build: it makes a change in res, assets, the manifest or the R8 rules
+  rebuild the APK, and stops a release build that would be signed with the wrong material.
+
+apply:
+  - ../../common.module-template.yaml

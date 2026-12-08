@@ -1,0 +1,11 @@
+Audio files can now be played, with a visualizer.
+
+Fixed the keyboard closing after one letter on Home.
+
+Android TV: every control now works with a remote, and the app lists your videos when no file picker is available.
+
+Invite links are now https links, clickable in any messenger.
+
+The room's side panels are merged into one. You can now set chat colours and reorder the playlist by dragging.
+
+Also fixes for tracks, seeking and keeping the screen on.

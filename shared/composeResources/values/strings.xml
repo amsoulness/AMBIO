@@ -1,0 +1,1011 @@
+<resources>
+    <string name="ambient_title">Ambient Noise by Aslns</string>
+    <string name="ambient_subtitle">Music for you. Watch together.</string>
+    <string name="ambient_music">Music</string>
+    <string name="ambient_library">Library</string>
+    <string name="ambient_watch">Watch together</string>
+    <string name="ambient_sources">Sources</string>
+    <string name="ambient_search">Search</string>
+    <string name="ambient_search_hint">Find a song or artist</string>
+    <string name="ambient_searching">Searching...</string>
+    <string name="ambient_youtube">YouTube</string>
+    <string name="ambient_empty_library">Save tracks from Music to find them here.</string>
+    <string name="ambient_search_help">Search YouTube or choose one of your connected music sources.</string>
+    <string name="ambient_unsave">Unsave</string>
+    <string name="ambient_source_name">Source name</string>
+    <string name="ambient_source_url">Server URL</string>
+    <string name="ambient_sources_help">Connect your deployed Echo-compatible 320 kbps or lossless server. Choose a source in Music to search it.</string>
+    <string name="ambient_lossless">Quality: Lossless</string>
+    <string name="ambient_high">Quality: High (up to 320 kbps)</string>
+    <string name="ambient_connect">Verify and connect</string>
+    <!-- Common -->
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="okay">OK</string>
+
+    <string name="cancel">Cancel</string>
+    <string name="done">Done</string>
+
+    <string name="edit">Edit</string>
+
+    <string name="play">Play</string>
+
+    <string name="delete">Delete</string>
+
+    <string name="save">Save</string>
+
+    <string name="undefined">Undefined</string>
+
+    <string name="reset_default">Reset Default</string>
+    <string name="color_hue">Hue</string>
+    <string name="color_saturation">Saturation</string>
+    <string name="color_brightness">Brightness</string>
+    <string name="color_opacity">Opacity</string>
+    <string name="room_tv_videos_title">Videos on this device</string>
+    <string name="room_tv_videos_loading">Reading the video library…</string>
+    <string name="room_tv_videos_empty">No videos on this device.</string>
+    <string name="room_tv_videos_permission">Synkplay needs permission to list the videos on this device.</string>
+    <string name="room_tv_videos_empty_hint">Copy a video onto this device, then open this list again.</string>
+    <string name="room_tv_videos_allow">Allow access</string>
+    <!-- Local network: Android 17 asks for a permission that it names "Nearby devices". -->
+    <string name="local_network_title">Local network access</string>
+    <string name="local_network_join">This server is on your local network. From Android 17, Synkplay needs the \u201CNearby devices\u201D permission to reach it.</string>
+    <string name="local_network_host">From Android 17, Synkplay needs the \u201CNearby devices\u201D permission so that people on the same network can join your server.</string>
+    <string name="local_network_media">This link is on your local network. From Android 17, Synkplay needs the \u201CNearby devices\u201D permission to open it.</string>
+    <string name="local_network_next">Android asks you next. Synkplay uses the permission for the local network only.</string>
+    <string name="local_network_continue">Continue</string>
+    <string name="local_network_refused">Android blocks the local network for Synkplay. To allow it, open the system settings of Synkplay, then Permissions, and allow \u201CNearby devices\u201D.</string>
+    <string name="local_network_open_settings">Open settings</string>
+
+    <!-- Home Screen -->
+    <string name="connect_username">Username</string>
+    <string name="connect_roomname">Room name</string>
+    <string name="connect_server">Server</string>
+    <string name="connect_server_pick_note">Choose where to connect.</string>
+    <string name="connect_server_pick_error">Pick a server first.</string>
+    <string name="connect_choose_video_engine">Video engine</string>
+    <string name="connect_username_tooltip">Any name you like. It is what others see.</string>
+    <string name="connect_roomname_tooltip">Friends who enter the same room name sync together.</string>
+    <string name="connect_button_join">Join room</string>
+    <string name="connect_button_saveshortcut">Save as home shortcut</string>
+    <string name="home_shortcut_explain">Save this setup as a home screen shortcut</string>
+    <string name="connect_username_empty_error">Username can't be empty</string>
+    <string name="connect_roomname_empty_error">Room name can't be empty</string>
+    <string name="connect_address_empty_error">Server address can't be empty</string>
+    <string name="connect_port_empty_error">Port can't be empty</string>
+    <string name="connect_port_range_error">The port must be between 1 and 65535.</string>
+
+    <string name="home_ip_address">IP Address</string>
+    <string name="home_port">Port</string>
+    <string name="home_password_if_any">Password (if any)</string>
+
+    <string name="home_engine_unavailable_error">This engine is not available here.</string>
+    <string name="home_engine_unavailable_flavor">This build has no such engine. The full APK has it.</string>
+    <string name="connect_engine_badge_default">Default</string>
+    <string name="connect_engine_badge_experimental">Experimental</string>
+    <string name="connect_engine_badge_system">System</string>
+    <string name="connect_engine_badge_unavailable">Unavailable</string>
+
+    <!-- Server hosting -->
+    <string name="server_host_port">Port</string>
+    <string name="server_host_password">Server Password (optional)</string>
+    <string name="server_host_motd">Message of the Day (optional)</string>
+    <string name="server_host_isolate_rooms">Isolate Rooms</string>
+    <string name="server_host_disable_chat">Disable Chat</string>
+    <string name="server_host_disable_ready">Disable Readiness</string>
+    <string name="server_host_start">Start Server</string>
+    <string name="server_host_stop">Stop Server</string>
+    <string name="server_host_status_stopped">Stopped</string>
+    <string name="server_host_status_starting">Starting…</string>
+    <string name="server_host_status_running">Running</string>
+    <string name="server_host_status_error">Error</string>
+    <!-- %1$s is the port number. -->
+    <string name="server_host_port_forward_hint">For friends outside your network, port %1$s must be forwarded on your router.</string>
+    <string name="server_host_server_log">Server Log</string>
+
+    <!-- String templates (with placeholders... that's why I named them dynamic) -->
+    <!-- %1$s is a file name. Shown over the video. -->
+    <string name="room_selected_vid">Selected video file: %1$s</string>
+    <!-- %1$s is a file name. Shown over the video. -->
+    <string name="room_selected_sub">Loaded subtitle file: %1$s</string>
+    <!-- %1$s is a server address, %2$s is its port. -->
+    <string name="room_attempting_connect">Attempting to connect to %1$s:%2$s</string>
+    <!-- %1$s is a server address, %2$s is the IP address that the app reached. -->
+    <string name="room_server_reached">Successfully reached %1$s (%2$s)</string>
+    <!-- %1$s is a user name. -->
+    <string name="room_guy_played">%1$s unpaused</string>
+    <!-- %1$s is a user name, %2$s is a time, such as 1:23:45. -->
+    <string name="room_guy_paused">%1$s paused at %2$s</string>
+    <!-- %1$s is the user who left, %2$s is the user who paused right after. -->
+    <string name="room_left_paused">%1$s left, %2$s paused</string>
+    <!-- %1$s is a user name, %2$s and %3$s are times, such as 1:23:45. -->
+    <string name="room_seeked">%1$s jumped from %2$s to %3$s</string>
+    <!-- %1$s is a user name. -->
+    <string name="room_rewinded">Rewound due to time difference with %1$s</string>
+    <!-- %1$s is a user name. -->
+    <string name="room_fastforwarded">Fast-forwarded due to time difference with %1$s</string>
+    <!-- %1$s is a user name. -->
+    <string name="room_guy_left">%1$s has left</string>
+    <!-- %1$s is a user name, %2$s is a room name. -->
+    <string name="room_guy_joined">%1$s has joined the room: '%2$s'</string>
+    <!-- %1$s is a user name, %2$s is a file name, %3$s is its length, such as 1:23:45. -->
+    <string name="room_isplayingfile">%1$s is playing '%2$s' (%3$s)</string>
+    <!-- %1$s is a user name, %2$s is a file name, %3$s is its length, such as 1:23:45, %4$s is a room name. -->
+    <string name="room_isplayingfile_in_room">%1$s is playing '%2$s' (%3$s) in room: '%4$s'</string>
+    <!-- %1$s is your user name, %2$s is a room name. -->
+    <string name="room_you_joined_room">%1$s has joined the room: '%2$s'</string>
+    <string name="room_share_invite">Share the room</string>
+    <string name="room_reconnect_now">Try again now</string>
+    <!-- %1$s is a website, such as example.com. A screen reader reads it. -->
+    <string name="room_chat_show_image">Show image from %1$s</string>
+    <!-- %1$s is a website, such as example.com. -->
+    <string name="room_chat_image_hidden">Image hidden. Tap to load it from %1$s.</string>
+    <string name="room_user_mute">Mute</string>
+    <string name="room_user_unmute">Unmute</string>
+    <string name="room_user_set_ready">Mark ready</string>
+    <string name="room_user_set_not_ready">Mark not ready</string>
+    <string name="setting_keep_sound_away_title">Keep the sound in the background</string>
+    <string name="setting_keep_sound_away_summary">When you lock the phone or leave the app, the room keeps playing its sound here. This phone then follows the room and never pauses or moves it. Video stops while you are away.</string>
+    <!-- %1$s is a room name. The invite link follows on the next line. -->
+    <string name="room_share_invite_message">Join me in %1$s on Synkplay:</string>
+    <!-- %1$s lists the words for name, size and duration, joined with commas. -->
+    <string name="room_file_mismatch_warning_core">Your file differs in the following way(s): %1$s</string>
+    <!-- %1$s is a user name. -->
+    <string name="room_shared_playlist_updated">%1$s updated the playlist</string>
+    <!-- %1$s is a user name. -->
+    <string name="room_shared_playlist_changed">%1$s changed the playlist selection</string>
+    <!-- %1$s is the lowest Syncplay version with shared playlists, such as 1.4.0, %2$s is the Syncplay version of the server. -->
+    <string name="room_shared_playlists_not_supported">The shared playlists feature may not be supported by the server. To ensure that it works correctly requires a server running Syncplay %1$s+, but the server is running Syncplay %2$s.</string>
+    <string name="room_shared_playlists_disabled">The shared playlist feature has been disabled in the server configuration. To use this feature you will need to connect to a different server.</string>
+    <!-- %1$s is a length of time, such as 1:30. -->
+    <string name="room_custom_skip_button">Skip %1$s</string>
+    <string name="media_directories_setting_summary">Folders searched for a playlist's files.</string>
+
+    <!-- %1$s and %3$s are the room name, %2$s is the operator password, %4$s is the name that operators join with. -->
+    <string name="room_on_newcontrolledroom">Created managed room '%1$s' with password '%2$s'. Please save this information for future reference!\n\nIn managed rooms everyone is kept in sync with the room operator(s) who are the only ones who can pause, unpause, seek, and change the playlist.\n\nYou should ask regular viewers to join the room '%3$s' but the room operators can join the room '%4$s' to automatically authenticate themselves. The name for operators is on your clipboard.</string>
+    <!-- %1$s is a user name. -->
+    <string name="room_on_controller_auth_success">%1$s authenticated as a room operator</string>
+    <!-- %1$s is a user name. -->
+    <string name="room_on_controller_auth_failed">%1$s failed to identify as a room operator</string>
+    <!-- %1$s is the operator password that the app sends. -->
+    <string name="room_identifying_as_operator">Identifying as room operator with password '%1$s'...</string>
+
+    <!-- Room Screen -->
+    <string name="room_selected_sub_error">This subtitle file could not be loaded. Try another file, such as SRT, ASS or VTT.</string>
+    <string name="room_sub_error_load_vid_first">Open a video first, then add the subtitle file.</string>
+    <string name="room_ready">Ready</string>
+    <string name="room_not_ready">Not Ready</string>
+    <string name="room_ping_disconnected">Disconnected</string>
+    <string name="room_connected_to_server">Successfully connected to server</string>
+    <!-- Shown before the message of the day of the server. Keep -temp as it is: a person types it at the end of a room name. -->
+    <string name="room_persistent_rooms_notice">NOTICE: This server uses persistent rooms, which means that the playlist information is stored between playback sessions. If you want to create a room where information is not saved then put -temp at the end of the room name.</string>
+    <string name="room_connection_failed">Connection with server failed</string>
+    <string name="room_connection_failed_name">Connection with server failed. The server name was not found.</string>
+    <string name="room_connection_failed_refused">Connection with server failed. The server refused the connection.</string>
+    <string name="room_connection_failed_timeout">Connection with server failed. The server did not answer in time.</string>
+    <string name="room_connection_failed_local_network">Connection with server failed. Android blocks the local network for Synkplay. Allow \u201CNearby devices\u201D for Synkplay in the system settings.</string>
+    <string name="room_status_failure_name">Name not found</string>
+    <string name="room_status_failure_refused">Refused</string>
+    <string name="room_status_failure_timeout">No answer</string>
+    <string name="room_status_failure_tls">Secure connection failed</string>
+    <string name="room_status_failure_local_network">Local network blocked</string>
+    <string name="room_server_timeout">Connection with server timed out</string>
+    <string name="room_attempting_reconnection">Connection with server lost, attempting to reconnect</string>
+    <!-- Shown once after the server refused the connection, for example on a wrong password. The app does not try again. -->
+    <string name="room_disconnected">Disconnected from server</string>
+    <string name="room_attempting_tls">Attempting secure connection</string>
+    <!-- %1$s is the TLS version, such as TLSv1.3. -->
+    <string name="room_tls_supported">Secure connection established (%1$s)</string>
+    <string name="room_tls_not_supported">This server does not support TLS</string>
+    <string name="room_scaling_fit_screen">Resize mode: fit to screen</string>
+    <string name="room_scaling_fixed_width">Resize mode: fixed width</string>
+    <string name="room_scaling_fixed_height">Resize mode: fixed height</string>
+    <string name="room_scaling_fill_screen">Resize mode: fill screen</string>
+    <string name="room_scaling_zoom">Resize mode: zoom</string>
+    <string name="room_sub_track_disable">Disable Subtitles</string>
+    <string name="room_sub_search_title">Search subtitles</string>
+    <string name="room_sub_search_hint">Search by movie or episode name…</string>
+    <string name="room_sub_search_no_results">No subtitles found</string>
+    <string name="room_sub_search_download_from_web">Search online</string>
+    <string name="room_sub_search_downloads">downloads</string>
+    <string name="room_file_mismatch_warning_name">name</string>
+    <string name="room_file_mismatch_warning_duration">duration</string>
+    <string name="room_file_mismatch_warning_size">size</string>
+    <string name="room_shared_playlist">Shared Playlist</string>
+    <string name="room_shared_playlist_no_directories">No media directories have been set. Add your media folders in Settings.</string>
+    <!-- %1$s is a file name. -->
+    <string name="room_shared_playlist_not_found">Could not find file %1$s in media directories for playlist switch!</string>
+    <string name="room_shared_playlist_missing">Not found on this device</string>
+    <string name="room_shared_playlist_missing_title">File not found</string>
+    <string name="room_shared_playlist_find_file">Find the file</string>
+    <string name="room_tls_trust_title">Trust this server?</string>
+    <!-- %1$s is the server address, such as 192.168.1.20. -->
+    <string name="room_tls_trust_body">%1$s uses its own certificate. Compare this fingerprint with the one in the host's hosting panel, and trust it only if they match.</string>
+    <string name="room_tls_changed_title">The certificate changed</string>
+    <!-- %1$s is the server address, such as 192.168.1.20. -->
+    <string name="room_tls_changed_body">%1$s shows a different certificate than before. Someone may be intercepting the connection. Trust it only if the host confirms this new fingerprint.</string>
+    <string name="room_tls_trust">Trust and join</string>
+    <string name="room_shared_playlist_button_add_file">Add file(s) to bottom of playlist</string>
+    <string name="room_shared_playlist_button_add_folder">Add folder to playlist (and media directories)</string>
+    <string name="room_shared_playlist_button_add_url">Add URL(s) to bottom of playlist</string>
+    <string name="room_shared_playlist_button_shuffle">Shuffle entire playlist</string>
+    <string name="room_shared_playlist_button_shuffle_rest">Shuffle remaining playlist</string>
+    <string name="room_shared_playlist_button_playlist_import">Load playlist from file</string>
+    <string name="room_shared_playlist_button_playlist_import_n_shuffle">Load and shuffle playlist from file</string>
+    <string name="room_shared_playlist_button_playlist_export">Save playlist to file</string>
+    <string name="room_shared_playlist_button_set_media_directories">Set media directories</string>
+    <string name="room_shared_playlist_clear_playlist">Clear the playlist</string>
+    <string name="room_shared_playlist_playlist_is_empty">The shared playlist is empty, so there is nothing to save.</string>
+    <string name="room_shared_playlist_add_url">Add URL to Shared Playlist</string>
+    <!-- %1$s is the app name, Synkplay. -->
+    <string name="room_shared_playlist_add_url_subtext">This line will be added as an entry to the shared playlist.\n%1$s Android supports only direct links for now.</string>
+    <string name="room_button_desc_audio_tracks">Audio Tracks</string>
+    <string name="room_button_desc_subtitle_tracks">Subtitle Tracks</string>
+    <string name="room_button_desc_subtitle_tracks_import_from_file">Load from file</string>
+    <string name="room_button_desc_add">Add Media</string>
+    <string name="room_addmedia_online_url">URL address</string>
+    <string name="room_overflow_create_managed_room">Create managed room</string>
+    <string name="room_overflow_identify_as_operator">Identify as room operator</string>
+    <string name="room_overflow_pip">Picture-in-Picture</string>
+    <string name="room_overflow_leave_room">Leave room</string>
+    <string name="room_card_title_user_info">User info</string>
+    <string name="room_card_title_in_room_prefs">In-room Preferences</string>
+    <string name="room_msg_problem_loading_file">There was a problem loading this file.</string>
+    <!-- %1$s is the engine's own error message, in English. -->
+    <string name="room_playback_error">Media player error: "%1$s"</string>
+    <string name="room_no_player_engine">No video engine is available on this device.</string>
+    <string name="room_msg_resolve_failed">Could not find a video in this link. Trying to play the link as it is.</string>
+    <!-- %1$s is a user name. -->
+    <string name="room_slowdown_notification">Slowing down due to time difference with %1$s</string>
+    <string name="room_slowdown_reverted">Reverting speed back to normal</string>
+    <!-- %1$s is the reason, in English. -->
+    <string name="room_tls_handshake_failed">Secure connection failed: %1$s.</string>
+    <string name="room_tls_required_downgrade">This server does not support TLS. Turn off Require encryption in Settings to join.</string>
+    <!-- %1$s is a user name, %2$s is a room name. -->
+    <string name="room_guy_joined_other_room">%1$s has joined the room: '%2$s'</string>
+    <!-- %1$s is a user name. -->
+    <string name="room_guy_left_other_room">%1$s has left</string>
+    <!-- %1$d is the length of the message, %2$d is the limit. -->
+    <string name="room_chat_too_long">This message has %1$d characters, and the limit is %2$d. Shorten it to send it.</string>
+    <string name="room_shared_playlist_clear_question">Clear the whole shared playlist for everyone in the room?</string>
+    <!-- %1$s is a file name. -->
+    <string name="room_shared_playlist_exported">Playlist saved as %1$s</string>
+    <string name="room_shared_playlist_export_failed">Could not save the playlist.</string>
+    <string name="room_aspect_original">Aspect: original</string>
+    <string name="room_aspect_fit">Aspect: fit</string>
+    <string name="room_aspect_fill">Aspect: fill (crop)</string>
+    <string name="room_aspect_stretch">Aspect: stretch</string>
+    <string name="room_aspect_panscan">Aspect: pan and scan</string>
+    <!-- %1$s is an aspect ratio, such as 16:9. -->
+    <string name="room_aspect_ratio_label">Aspect: %1$s</string>
+    <!-- %1$s is a user name. A screen reader reads it. -->
+    <string name="room_user_ready_label">%1$s, ready</string>
+    <!-- %1$s is a user name. A screen reader reads it. -->
+    <string name="room_user_not_ready_label">%1$s, not ready</string>
+    <string name="room_chat_copied">Copied</string>
+    <string name="room_chat_copy_link">Copy link</string>
+    <string name="room_gif_powered_by">Powered by Klipy</string>
+    <string name="modal_dismiss">Close</string>
+    <string name="about_privacy_button">Privacy policy</string>
+    <string name="room_managed_room_popup_create">Name of the managed room. See syncplay.pl/guide for how these rooms work.</string>
+    <string name="room_managed_room_popup_pw_identify_as_operator">Operator password for this room. See syncplay.pl/guide for how these rooms work.</string>
+    <string name="room_volume">Volume</string>
+    <string name="room_brightness">Brightness</string>
+    <string name="room_chapters_skip">Skipped to next chapter</string>
+    <!-- %1$s is a chapter name. -->
+    <string name="room_chapters_jump">Chapter: %1$s</string>
+    <string name="room_chapters">Chapters</string>
+    <string name="room_no_recent_seek">There is no recent seek in this room.</string>
+    <string name="room_seek_undone">Seek undone.</string>
+    <string name="room_undo_seek_title">Undo your last seek?</string>
+    <!-- %1$s is where you jumped to, %2$s is where you were before. Both are times, such as 1:23:45. -->
+    <string name="room_undo_seek_message">This will rewind everyone in the room back to where you were before your last seek (%1$s → %2$s).</string>
+    <string name="room_undo_seek_confirm">Undo seek</string>
+    <string name="room_undo_seek_cancel">Cancel</string>
+    <string name="room_undo_seek_always">Don't ask again</string>
+    <string name="room_seek_toposition_title">Seek to precise position</string>
+    <!-- %1$s is a time, such as 1:23:45. -->
+    <string name="room_seek_toposition_success">Seeking to %1$s</string>
+
+    <!-- GIF Panel -->
+    <string name="room_gif_tab_gifs">GIFs</string>
+    <string name="room_gif_tab_stickers">Stickers</string>
+    <string name="room_gif_tab_trending">Trending</string>
+    <string name="room_gif_tab_recents">Recents</string>
+    <string name="room_gif_tab_favorites">Favorites</string>
+    <string name="room_gif_action_send">Send</string>
+    <string name="room_gif_action_favorite">Favorite</string>
+    <string name="room_gif_action_unfavorite">Unfavorite</string>
+    <string name="room_gif_no_results">No results found</string>
+
+    <!-- Haptics -->
+    <string name="uisetting_categ_haptics">Haptics</string>
+    <string name="uisetting_haptic_on_joined_title">Someone joined</string>
+    <string name="uisetting_haptic_on_joined_summary">Vibrate when someone joins the room.</string>
+    <string name="uisetting_haptic_on_left_title">Someone left</string>
+    <string name="uisetting_haptic_on_left_summary">Vibrate when someone leaves the room.</string>
+    <string name="uisetting_haptic_on_chat_title">Chat message received</string>
+    <string name="uisetting_haptic_on_chat_summary">Vibrate when a chat message is received.</string>
+    <string name="uisetting_haptic_on_paused_title">Someone paused</string>
+    <string name="uisetting_haptic_on_paused_summary">Vibrate when someone pauses playback.</string>
+    <string name="uisetting_haptic_on_played_title">Someone unpaused</string>
+    <string name="uisetting_haptic_on_played_summary">Vibrate when someone resumes playback.</string>
+    <string name="uisetting_haptic_on_seeked_title">Someone seeked</string>
+    <string name="uisetting_haptic_on_seeked_summary">Vibrate when someone seeks in the video.</string>
+    <string name="uisetting_haptic_on_playlist_title">Playlist updated</string>
+    <string name="uisetting_haptic_on_playlist_summary">Vibrate when the shared playlist is updated.</string>
+    <string name="uisetting_haptic_on_connection_title">Connection event</string>
+    <string name="uisetting_haptic_on_connection_summary">Vibrate on connection failure or disconnection.</string>
+
+    <!-- Settings Categories -->
+    <string name="settings_categ_general">General</string>
+    <string name="settings_categ_language">Language</string>
+    <string name="settings_categ_syncing">Syncing</string>
+    <string name="settings_categ_network">Network</string>
+    <string name="settings_categ_advanced">Advanced</string>
+
+    <!-- Settings -->
+    <string name="setting_remember_join_info_title">Remember joining info</string>
+    <string name="setting_remember_join_info_summary">Keeps your last used name, room and server.</string>
+    <string name="setting_never_show_tips_title">Never show tips</string>
+    <string name="setting_never_show_tips_summary">No tips at launch.</string>
+    <string name="setting_erase_shortcuts_title">Erase all home shortcuts</string>
+    <string name="setting_erase_shortcuts_summary">Removes every home screen shortcut.</string>
+    <string name="setting_erase_shortcuts_dialog">Do you really wish to erase all existing shortcuts ?</string>
+    <string name="setting_display_language_title">Display language</string>
+    <string name="setting_display_language_system">System language</string>
+    <!-- %1$s is the app name, Synkplay. -->
+    <string name="setting_display_language_summry">Select your language of choice with which %1$s is displayed.</string>
+    <string name="setting_language_no_preference">No preference</string>
+    <string name="setting_audio_default_language_title">Preferred audio language</string>
+    <string name="setting_audio_default_language_summry">Automatically choose an audio track in this language when the video contains one. A track you select manually takes priority.</string>
+    <string name="setting_cc_default_language_title">Preferred subtitle language</string>
+    <string name="setting_cc_default_language_summry">Automatically choose a subtitle track in this language when the video contains one. A track you select manually takes priority.</string>
+    <string name="setting_max_buffer_title">Custom max buffer size</string>
+    <string name="setting_max_buffer_summary">Largest buffer before playback starts.</string>
+    <string name="setting_min_buffer_title">Custom min buffer size</string>
+    <string name="setting_min_buffer_summary">Smallest buffer before playback starts.</string>
+    <string name="setting_playback_buffer_title">Seek buffer</string>
+    <string name="setting_playback_buffer_summary">Buffer used after a seek or an unpause.</string>
+    <string name="setting_ready_firsthand_title">Ready when joining a room</string>
+    <string name="setting_ready_firsthand_summary">Mark yourself as ready automatically when you enter a room. Turn this off if you want to mark yourself ready after choosing a video.</string>
+    <string name="setting_autoplay_title">Autoplay when everyone is ready</string>
+    <string name="setting_autoplay_summary">Start a countdown when you and the other viewers with a video loaded are all ready, then begin playback together.</string>
+    <!-- %1$s is a user name. One line in the status bar. -->
+    <string name="room_waiting_for_one">Waiting for %1$s</string>
+    <!-- %1$d is a number of people. One line in the status bar. -->
+    <string name="room_waiting_for_many">Waiting for %1$d people</string>
+    <!-- %1$d is a number of people. One line in the status bar. -->
+    <string name="room_everyone_ready">Everyone is ready (%1$d)</string>
+    <!-- %1$d is a number of seconds. One line in the status bar. -->
+    <string name="room_starting_in">Starting in %1$d</string>
+    <string name="setting_resume_title">Continue watching</string>
+    <string name="setting_resume_summary">Pick a file up where you left it.</string>
+    <string name="room_resume_title">Continue watching?</string>
+    <!-- %1$s is a file name, %2$s is a time, such as 1:23:45. -->
+    <string name="room_resume_body">You left %1$s at %2$s.</string>
+    <string name="room_resume_continue">Continue</string>
+    <string name="room_resume_restart">Start over</string>
+    <string name="setting_unpause_action_title">When the Play button can start playback</string>
+    <string name="setting_unpause_action_summary">Choose whose readiness to check when you press Play. If the condition is not met, pressing Play marks you as ready instead.</string>
+    <string name="setting_unpause_action_if_ready">Unpause if already set as ready</string>
+    <string name="setting_unpause_action_if_others_ready">Unpause if others are ready</string>
+    <string name="setting_unpause_action_if_min_users_ready">Unpause if others ready + min users</string>
+    <string name="setting_unpause_action_always">Always unpause</string>
+    <string name="room_set_as_ready">You are now set as ready - unpause again to unpause</string>
+    <string name="room_you_are_ready">You are now set as ready</string>
+    <string name="room_you_are_not_ready">You are now set as not ready</string>
+    <string name="setting_tls_title">Secure connection (TLS)</string>
+    <string name="setting_tls_summary">Encrypted when the server supports it.</string>
+    <string name="setting_tls_required_title">Require encryption</string>
+    <string name="setting_tls_required_summary">Refuse servers that cannot encrypt.</string>
+    <string name="setting_tls_required_detail">Off: a server without TLS is joined in plain text, with a notice. On: the connection is dropped instead.</string>
+    <string name="setting_resetdefault_title">Reset default settings</string>
+    <string name="setting_resetdefault_summary">Everything back to its default.</string>
+    <string name="setting_resetdefault_dialog">Reset every setting in Settings to its default? Your themes, saved rooms and shortcuts are not touched.</string>
+    <string name="setting_pause_if_someone_left_title">Pause if someone leaves</string>
+    <string name="setting_pause_if_someone_left_summary">Pauses when someone leaves the room.</string>
+    <string name="setting_warn_file_mismatch_title">File mismatch warning</string>
+    <string name="setting_warn_file_mismatch_summary">Warns when your file differs from others'.</string>
+    <string name="setting_fileinfo_behaviour_name_title">Share file name as</string>
+    <string name="setting_fileinfo_behaviour_name_summary">How others see your file's name.</string>
+    <string name="setting_fileinfo_behaviour_size_title">Share file size as</string>
+    <string name="setting_fileinfo_behaviour_size_summary">How others see your file's size.</string>
+    <string name="setting_fileinfo_behavior_a">Send raw</string>
+    <string name="setting_fileinfo_behavior_b">Send hashed</string>
+    <string name="setting_fileinfo_behavior_c">Don't send</string>
+    <string name="setting_network_engine_title">Network engine</string>
+    <string name="setting_network_engine_summary">Which network stack carries the connection.</string>
+    <string name="setting_network_engine_netty">Netty (recommended)</string>
+    <string name="setting_network_engine_swift_nio">SwiftNIO (recommended)</string>
+    <string name="setting_network_engine_ktor">Ktor (experimental)</string>
+    <string name="setting_export_settings_title">Export settings</string>
+    <string name="setting_export_settings_summary">Save every setting to a file.</string>
+    <string name="setting_import_settings_title">Import settings</string>
+    <string name="setting_import_settings_summary">Read settings back from a file.</string>
+    <string name="setting_export_log_title">Export logs</string>
+    <string name="setting_export_log_summary">Saves the log of the last seven days as a text file. Names, rooms, files and addresses show as placeholders.</string>
+    <string name="setting_clear_logs_title">Clear logs</string>
+    <string name="setting_clear_logs_summary">Delete all stored log files</string>
+    <string name="setting_clear_logs_dialog">Are you sure you want to delete all log files? This cannot be undone.</string>
+
+    <!-- Sync Mechanism Settings -->
+    <string name="uisetting_categ_sync_mechanisms">Sync</string>
+    <string name="uisetting_sync_fastforward_title">Fast-forward to catch up</string>
+    <string name="uisetting_sync_fastforward_summary">Jump your video forward when you fall behind the room. Used when following a managed room's controller or when "Don't wait for my device" is enabled.</string>
+    <string name="uisetting_sync_slowdown_title">Slow playback when ahead</string>
+    <string name="uisetting_sync_slowdown_summary">Temporarily reduce your playback speed when you are ahead of the room. Normal speed resumes once the others catch up.</string>
+    <string name="uisetting_sync_rewind_threshold_title">Rewind threshold</string>
+    <string name="uisetting_sync_rewind_threshold_summary">How many seconds ahead of the room your video can be before it jumps back to match. Default: 4.0 seconds.</string>
+    <string name="uisetting_sync_slowdown_threshold_title">Slowdown threshold</string>
+    <string name="uisetting_sync_slowdown_threshold_summary">How many seconds ahead of the room your video can be before playback slows down. Default: 1.5 seconds.</string>
+    <string name="uisetting_sync_fastforward_threshold_title">Catch-up threshold</string>
+    <string name="uisetting_sync_fastforward_threshold_summary">How many seconds behind the room your video must be before it jumps forward to catch up. Default: 5.0 seconds.</string>
+    <string name="uisetting_user_offset_title">Playback time offset</string>
+    <string name="uisetting_user_offset_summary">Align a different cut of the video with the room. Use +10.0 s if your file has a 10-second extra intro; use -10.0 s if that intro is missing from your file. 0.0 s means no offset. Only your playback position changes.</string>
+    <string name="uisetting_sync_rewind_title">Rewind when ahead</string>
+    <string name="uisetting_sync_rewind_summary">Jump your video back when you are farther ahead of the room than the rewind threshold.</string>
+    <string name="uisetting_sync_dont_slow_with_me_title">Don't wait for my device</string>
+    <string name="uisetting_sync_dont_slow_with_me_summary">Let other viewers keep playing if your device falls behind. Your video tries to catch up locally instead of making the room wait.</string>
+
+    <!-- UI Settings Categories -->
+    <string name="uisetting_categ_chat_colors">Chat colors</string>
+    <string name="uisetting_categ_player_settings">Player</string>
+    <string name="uisetting_categ_chat_properties">Chat</string>
+    <string name="uisetting_categ_notices">Notices</string>
+
+    <!-- UI Settings -->
+    <string name="uisetting_timestamp_summary">Shows the time next to each message.</string>
+    <string name="uisetting_msgoutline_title">Chat message outline</string>
+    <string name="uisetting_msgoutline_summary">Thickness of the black outline around chat text, to help it stand out against the video. 0 removes the outline.</string>
+    <string name="uisetting_msgshadow_title">Chat message shadow</string>
+    <string name="uisetting_msgshadow_summary">A shadow keeps text readable over video.</string>
+    <string name="uisetting_msgboxaction_title">Enter sends the message</string>
+    <string name="uisetting_msgboxaction_summary">Off makes Enter add a new line instead.</string>
+    <string name="uisetting_messagery_alpha_title">Chat background opacity</string>
+    <string name="uisetting_messagery_alpha_summary">How dark the black shape behind each chat message is over video. 0 draws no shape; 255 is solid black.</string>
+    <string name="uisetting_msgsize_title">Message font size</string>
+    <string name="uisetting_msgsize_summary">Size of chat message text, from 5 to 24. Default: 10.</string>
+    <string name="uisetting_msgcount_title">Messages shown over video</string>
+    <string name="uisetting_msgcount_summary">Maximum number of recent chat messages visible over the video while the room controls are hidden.</string>
+    <string name="uisetting_msglife_title">Chat message display time</string>
+    <string name="uisetting_msglife_summary">How many seconds recent chat messages stay visible over the video before fading out while the controls are hidden.</string>
+    <string name="uisetting_timestamp_color_title">Timestamp text color</string>
+    <string name="uisetting_self_color_title">Self tag color</string>
+    <string name="uisetting_self_color_summary">Your own name.</string>
+    <string name="uisetting_friend_color_title">Friend tag text color</string>
+    <string name="uisetting_friend_color_summary">Other people's names.</string>
+    <string name="uisetting_system_color_title">System message color</string>
+    <string name="uisetting_system_color_summary">Room events.</string>
+    <string name="uisetting_human_color_title">User message text color</string>
+    <string name="uisetting_human_color_summary">What people write.</string>
+    <string name="uisetting_error_color_title">Error message text color</string>
+    <string name="uisetting_error_color_summary">Errors.</string>
+    <string name="uisetting_subtitle_size_title">Subtitle size</string>
+    <string name="uisetting_subtitle_size_summary">Size of subtitles loaded from a file.</string>
+    <string name="uisetting_subtitle_delay_title">Subtitle delay</string>
+    <string name="uisetting_subtitle_delay_summary">Shift subtitle timing without moving the video. Negative values show subtitles earlier; positive values show them later.</string>
+    <string name="uisetting_audio_delay_title">Audio delay</string>
+    <string name="uisetting_audio_delay_summary">Shift audio timing relative to the video. Negative values play the sound earlier; positive values play it later.</string>
+    <string name="uisetting_seek_forward_jump_title">Forward seek duration</string>
+    <string name="uisetting_seek_forward_jump_summary">How many seconds the forward button skips each time you press it.</string>
+    <string name="uisetting_seek_backward_jump_title">Backward seek duration</string>
+    <string name="uisetting_seek_backward_jump_summary">How many seconds the rewind button moves back each time you press it.</string>
+    <string name="uisetting_reconnect_interval_title">Reconnection interval</string>
+    <string name="uisetting_reconnect_interval_summary">Wait between reconnection attempts.</string>
+    <string name="uisetting_resetdefault_title">Reset default settings</string>
+    <string name="uisetting_resetdefault_summary">Reset the settings on this screen.</string>
+    <string name="uisetting_categ_kite">KitePlayer</string>
+    <string name="uisetting_kite_audio_viz_title">Audio visualizer</string>
+    <string name="uisetting_kite_audio_viz_summary">Show animated visuals while audio plays and no video track is selected.</string>
+    <string name="uisetting_kite_compose_renderer_title">Compose renderer</string>
+    <string name="uisetting_kite_compose_renderer_summary">Draws video as Compose content. Switches live.</string>
+    <string name="uisetting_kite_hw_title">Hardware acceleration</string>
+    <string name="uisetting_kite_hw_summary">Uses the hardware decoder when it can. Takes effect the next time you enter a room.</string>
+    <string name="uisetting_kite_sub_autoselect_title">Auto-select subtitles</string>
+    <string name="uisetting_kite_sub_autoselect_summary">Shows the default subtitle track on open. Takes effect the next time you enter a room.</string>
+    <string name="uisetting_kite_sub_delay_title">Subtitle delay (ms)</string>
+    <string name="uisetting_kite_sub_delay_summary">Shift subtitle timing in milliseconds. Positive values show subtitles later; negative values show them earlier. 1000 ms is one second.</string>
+    <string name="uisetting_kite_audio_delay_title">Audio delay (ms)</string>
+    <string name="uisetting_kite_audio_delay_summary">Adjust picture timing to compensate for audio delay. Positive values show the picture earlier; negative values show it later. 1000 ms is one second.</string>
+    <string name="uisetting_video_bg_color_title">Video background color</string>
+    <string name="uisetting_video_bg_color_summary">The letterbox bars around the picture.</string>
+    <string name="uisetting_kite_preserve_pitch_title">Keep pitch at speed</string>
+    <string name="uisetting_kite_preserve_pitch_summary">Voices keep their pitch at other speeds.</string>
+    <string name="uisetting_kite_sub_pos_title">Subtitle position (%)</string>
+    <string name="uisetting_kite_sub_pos_summary">100 is the bottom edge; lower lifts them.</string>
+    <string name="uisetting_kite_eq_brightness_title">Video brightness</string>
+    <string name="uisetting_kite_eq_brightness_summary">-100 to 100, 0 is neutral.</string>
+    <string name="uisetting_kite_eq_contrast_title">Video contrast (%)</string>
+    <string name="uisetting_kite_eq_contrast_summary">0 to 200 percent, 100 is neutral.</string>
+    <string name="uisetting_kite_eq_saturation_title">Video saturation (%)</string>
+    <string name="uisetting_kite_eq_saturation_summary">0 to 200 percent, 0 is black and white.</string>
+    <string name="uisetting_kite_eq_hue_title">Video hue (degrees)</string>
+    <string name="uisetting_kite_eq_hue_summary">-180 to 180 degrees, 0 is neutral.</string>
+    <string name="uisetting_kite_debug_stats_title">Engine statistics log</string>
+    <string name="uisetting_kite_debug_stats_summary">One log line per statistics tick.</string>
+    <string name="uisetting_mpv_hardware_acceleration_title">Hardware acceleration</string>
+    <string name="uisetting_mpv_hardware_acceleration_summary">Off means software decoding.</string>
+    <string name="uisetting_mpv_gpunext_title">Use gpu-next</string>
+    <string name="uisetting_mpv_gpunext_summary">The newer renderer, based on libplacebo.</string>
+    <string name="ui_setting_mpv_debug_title">Enable debugging</string>
+    <string name="ui_setting_mpv_debug_summary">Statistics about the current backend.</string>
+    <string name="ui_setting_mpv_interpolation_title">Framerate interpolation</string>
+    <string name="ui_setting_mpv_interpolation_summary">Smoother motion; needs a display sync mode.</string>
+    <string name="ui_setting_mpv_vidsync_title">Video sync mode</string>
+    <string name="ui_setting_mpv_vidsync_summary">Sync to audio, or to the display.</string>
+    <string name="ui_setting_mpv_profile_title">Rendering preset</string>
+    <string name="ui_setting_mpv_profile_summary">A built-in preset; fast suits phones.</string>
+    <string name="uisetting_custom_seek_front_title">Custom skip button</string>
+    <string name="uisetting_custom_seek_front_summary">Adds a skip button next to rewind and forward.</string>
+    <string name="uisetting_custom_seek_amount_title">Custom skip duration</string>
+    <string name="uisetting_custom_seek_amount_summary">How far the custom skip button jumps.</string>
+
+    <string name="uisetting_doubletap_seek_title">Double-tap to seek</string>
+    <string name="uisetting_doubletap_seek_summary">Double tap a side of the screen to jump.</string>
+
+    <string name="uisetting_swipe_gestures_title">Brightness/volume swipe</string>
+    <string name="uisetting_swipe_gestures_summary">Left side brightness, right side volume.</string>
+
+    <string name="setting_trusted_domains_title">Trusted domains</string>
+    <string name="setting_trusted_domains_summary">Only links from these hosts auto-load.</string>
+    <!-- %1$s is a website, such as example.com. -->
+    <string name="room_untrusted_ask_title">Play from %1$s?</string>
+    <!-- %1$s is a website, such as example.com. -->
+    <string name="room_untrusted_ask_body">Someone in the room added a link from %1$s. Nothing plays from a host you have not allowed.</string>
+    <string name="room_untrusted_ask_once">Play once</string>
+    <!-- %1$s is a website, such as example.com. -->
+    <string name="room_untrusted_ask_always">Always allow %1$s</string>
+    <!-- %1$s is a file name or a link. -->
+    <string name="room_untrusted_domain_warning">Could not automatically load %1$s because it is not on a trusted domain. You can play it from the prompt, or add its domain to Trusted domains in Settings.</string>
+    <!-- %1$d is the most entries, %2$d is the most characters. -->
+    <string name="room_shared_playlist_limit">The shared playlist holds at most %1$d entries and %2$d characters. Remove some first.</string>
+    <!-- %1$s is the user whose state changed, %2$s is the user who changed it. -->
+    <string name="room_ready_set_by">%1$s was set as ready by %2$s</string>
+    <!-- %1$s is the user whose state changed, %2$s is the user who changed it. -->
+    <string name="room_not_ready_set_by">%1$s was set as not ready by %2$s</string>
+    <!-- %1$d is the number of downloads left today. -->
+    <string name="room_subs_downloaded_remaining">Subtitle loaded. %1$d subtitle downloads left today (searching is unlimited).</string>
+    <!-- %1$s is the time until the reset, as the subtitle service writes it, in English. -->
+    <string name="room_subs_quota_reached">Daily subtitle download limit reached. Resets in %1$s.</string>
+    <string name="room_subs_download_failed">Subtitle download failed. Check your connection and try again.</string>
+
+    <string name="setting_disable_glass_title">Disable frosted glass</string>
+    <string name="setting_disable_glass_summary">Solid panels, video on the efficient path.</string>
+    <string name="setting_media_resolver_title">Resolve streaming URLs</string>
+    <string name="setting_media_resolver_summary">Plays page links from supported sites.</string>
+    <string name="room_msg_resolving_url">Finding the video in this link…</string>
+    <!-- %1$s is a video title, or a link when the title is unknown. -->
+    <string name="room_msg_resolved_url">Found the video: %1$s</string>
+
+    <string name="uisetting_osd_duration_title">Room notice display time</string>
+    <string name="uisetting_osd_duration_summary">How many seconds room notices stay on screen. At 0, only warnings show.</string>
+
+    <!-- OSD message control settings (mirrors Syncplay PC's "Messages" tab toggles) -->
+    <string name="uisetting_osd_sameroom_title">Events from your room</string>
+    <string name="uisetting_osd_sameroom_summary">Pauses, plays, seeks, joins and leaves.</string>
+    <string name="uisetting_osd_nonoperator_title">Events from viewers without control</string>
+    <string name="uisetting_osd_nonoperator_summary">In a managed room, also show notices about viewers who do not have permission to control playback.</string>
+    <string name="uisetting_osd_otherroom_title">Events from other rooms</string>
+    <string name="uisetting_osd_otherroom_summary">Activity in other rooms.</string>
+    <string name="uisetting_osd_slowdown_title">Sync notices</string>
+    <string name="uisetting_osd_slowdown_summary">When playback slows or rewinds to sync.</string>
+    <string name="uisetting_osd_warnings_title">Warnings shown in red</string>
+    <string name="uisetting_osd_warnings_summary">File mismatch, alone in the room, errors.</string>
+
+    <!-- mpv.conf import/export (Android-only; mpv on iOS doesn't read a user config file) -->
+    <string name="uisetting_mpv_import_conf_title">Import mpv.conf</string>
+    <string name="uisetting_mpv_import_conf_summary">Replaces mpv.conf with a file you pick.</string>
+    <string name="uisetting_mpv_export_conf_title">Export mpv.conf</string>
+    <string name="uisetting_mpv_export_conf_summary">Saves the current mpv.conf.</string>
+
+    <!-- VLC custom flags (appended to LibVLC init args on iOS) -->
+    <string name="uisetting_vlc_custom_flags_title">Custom VLC flags</string>
+    <string name="uisetting_vlc_custom_flags_summary">Extra LibVLC flags, separated by spaces.</string>
+
+    <string name="uisetting_show_chapter_dots_title">Show chapter markers</string>
+    <string name="uisetting_show_chapter_dots_summary">Marks chapters on the seekbar.</string>
+    <string name="uisetting_chapter_dots_clickable_title">Tap chapter marks</string>
+    <string name="uisetting_chapter_dots_clickable_summary">Tap a chapter dot to jump to that position.</string>
+
+    <string name="theme_popup_select_a_theme">Select a Theme</string>
+    <string name="theme_popup_custom_themes">Custom themes</string>
+    <string name="theme_popup_customize_button">Customize</string>
+
+    <string name="theme_customize_title">Theme customization</string>
+    <string name="theme_customize_already_exists_warning">Theme already exists!</string>
+    <string name="theme_customize_name">Theme name</string>
+    <string name="theme_customize_primary_color">Primary color</string>
+    <string name="theme_customize_secondary_color">Secondary color</string>
+    <string name="theme_customize_tertiary_color">Tertiary color</string>
+    <string name="theme_customize_neutral_color">Neutral color</string>
+    <string name="theme_customize_neutral_variant_color">Neutral Variant color</string>
+    <string name="theme_customize_is_amoled">is an AMOLED theme</string>
+    <string name="theme_customize_contrast">Contrast</string>
+    <string name="theme_customize_palette_style">Palette Style</string>
+
+    <!-- Media Directories -->
+    <string name="media_directories">Media Directories for Shared Playlist</string>
+    <string name="media_directories_clear_all">Clear all</string>
+    <string name="media_directories_clear_all_confirm">Are you sure you want to clear the list ?</string>
+    <string name="media_directories_add_folder">Add folder</string>
+    <string name="media_directories_delete">Remove from list</string>
+
+    <!-- %1$s is a platform name, such as Android or iOS. -->
+    <string name="about_tagline">a Syncplay client for %1$s</string>
+    <string name="about_source_button">Source code</string>
+    <string name="about_report_button">Report a bug</string>
+    <!-- %1$s is a version number, such as 0.25.0. -->
+    <string name="about_version_value">Version %1$s</string>
+    <string name="about_author">Built by yuroyami</string>
+    <string name="about_blurb">Watch anything in sync with friends, wherever they are. Synkplay keeps everyone\u2019s playback lined up to the moment, so a pause here is a pause there.</string>
+    <string name="about_independent">An independent client for the Syncplay protocol, with thanks to the maintainers who made it open.</string>
+    <string name="about_website">syncplay.pl</string>
+
+    <string name="tips_dontshowmetips">No more tips</string>
+    <string name="tips_did_ya_know">Did ya know?</string>
+
+    <string name="room_gestures_panel_title">Gestures</string>
+    <string name="uisetting_chat_colors_entry_summary">Set the color of each part of chat messages</string>
+    <!-- Settings console (design overhaul) -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_value_on">On</string>
+    <string name="settings_value_off">Off</string>
+    <string name="settings_value_none">None</string>
+    <string name="settings_search_hint">Search settings</string>
+    <string name="settings_search_no_results">Nothing matches</string>
+    <string name="settings_show_descriptions_title">Show setting descriptions</string>
+    <string name="settings_show_descriptions_summary">Explain every setting under its row.</string>
+    <string name="settings_haptics_controls_title">Haptics on controls</string>
+    <string name="settings_haptics_controls_summary">A pulse when a switch flips or a seek lands.</string>
+    <string name="settings_group_connection">Connection</string>
+    <string name="settings_group_links">Links</string>
+    <string name="settings_group_messages">Messages</string>
+    <string name="settings_group_seeking">Seeking</string>
+    <string name="settings_group_subtitles">Audio and subtitles</string>
+    <string name="settings_group_chapters">Chapters</string>
+    <string name="settings_group_picture">Picture</string>
+    <string name="settings_group_privacy">Privacy</string>
+    <string name="settings_group_readiness">Readiness</string>
+    <string name="settings_group_logs">Logs</string>
+    <!-- Transport (design overhaul) -->
+    <string name="room_play">Play</string>
+    <string name="room_buffering">Buffering</string>
+    <string name="room_pause">Pause</string>
+    <string name="room_seekbar_name">Position</string>
+    <!-- %1$d is a number of seconds. A screen reader reads it. -->
+    <string name="room_jump_back">Back %1$d seconds</string>
+    <!-- %1$d is a number of seconds. A screen reader reads it. -->
+    <string name="room_jump_forward">Forward %1$d seconds</string>
+    <!-- Control panel (design overhaul) -->
+    <string name="room_control_panel">Controls</string>
+    <string name="room_aspect_ratio">Aspect ratio</string>
+    <string name="room_seek_to">Seek to</string>
+    <string name="room_undo_seek">Undo seek</string>
+    <string name="room_tracks">Audio and subtitles</string>
+    <string name="room_tracks_none">No tracks</string>
+    <string name="room_user_you">You</string>
+    <string name="room_user_details_shown">Expanded</string>
+    <string name="room_user_details_hidden">Collapsed</string>
+    <string name="room_user_controller">Room operator</string>
+    <!-- %1$s is a length, such as 1:23:45. -->
+    <string name="room_roster_duration">Duration: %1$s</string>
+    <!-- %1$s is a file size, such as 1.4 GB. -->
+    <string name="room_roster_size">Size: %1$s</string>
+    <string name="room_roster_view_compact">Compact</string>
+    <string name="room_roster_view_standard">Expanded</string>
+    <string name="room_rail_more">More</string>
+    <string name="room_seek_toposition_hint">Type a time, for example 1:23:45 or 12:30.</string>
+    <!-- %1$s is the name of an audio track, as the file names it. -->
+    <string name="room_audio_track_selected">Audio: %1$s</string>
+    <!-- %1$s is the name of a subtitle track, as the file names it. -->
+    <string name="room_subtitle_track_selected">Subtitles: %1$s</string>
+    <string name="room_sub_search_language">Language</string>
+    <!-- Room shell (design overhaul) -->
+    <string name="room_hud_auto_hide_title">Auto-hide controls</string>
+    <string name="room_hud_auto_hide_summary">Hide the room controls after this many seconds without interaction while video is playing. Pausing or loading stops the timer. 0 keeps the controls visible. Open panels and unfinished chat messages keep them visible too.</string>
+    <string name="room_leave_question">Leave the room?</string>
+    <string name="room_managed_room">Managed room</string>
+    <string name="room_lock">Lock the screen</string>
+    <string name="room_locked_hint">Screen locked. Tap anywhere to show the unlock key.</string>
+    <string name="room_locked_surface">Locked screen. Activate to show the unlock key.</string>
+    <string name="room_controls_hidden">Controls hidden. Activate to show them.</string>
+    <string name="room_connection_encrypted">Encrypted connection</string>
+    <string name="room_connection_plaintext">Unencrypted connection</string>
+    <!-- %1$s is a list of commands, such as /help, /room. -->
+    <string name="room_command_help">Commands: %1$s</string>
+    <!-- %1$s is the command that was typed, without its slash. -->
+    <string name="room_command_unknown">There is no /%1$s. Type /help for the list.</string>
+    <!-- %1$s is a command name, without its slash. %2$s is one of the room_command_arg strings. -->
+    <string name="room_command_bad_argument">/%1$s needs %2$s.</string>
+    <!-- %1$s is a list of user names, joined with commas. -->
+    <string name="room_command_users">In the room: %1$s</string>
+    <string name="room_command_needs_media">Open a file first.</string>
+    <string name="room_connecting">Connecting</string>
+    <string name="room_reconnecting">Reconnecting</string>
+    <string name="room_alone">Nobody else is here yet.</string>
+    <string name="room_file_same">Same file</string>
+    <string name="room_file_different">Different file</string>
+    <string name="room_file_none">No file</string>
+    <string name="room_file_has">Has a file</string>
+    <!-- Chat (design overhaul) -->
+    <string name="room_gif_open">GIFs and stickers</string>
+    <string name="room_send">Send</string>
+    <string name="room_gif_failed">Could not load. Check the connection.</string>
+    <string name="room_gif_retry">Retry</string>
+    <string name="room_chat_input">Message</string>
+    <string name="room_chat_new_messages">New messages</string>
+    <string name="room_gif_search_gifs">Search GIFs</string>
+    <string name="room_gif_search_stickers">Search stickers</string>
+    <!-- The full-screen key of the room. On a phone, Full screen turns the room to landscape, and Exit full screen turns it to portrait. -->
+    <string name="room_full_screen">Full screen</string>
+    <string name="room_full_screen_exit">Exit full screen</string>
+    <!-- Media intake (design overhaul) -->
+    <string name="room_route_device">From this device</string>
+    <string name="room_route_device_note">Pick a video or audio file</string>
+    <string name="room_route_link">From a link</string>
+    <string name="room_route_share">From a network share</string>
+    <string name="room_route_share_note">SMB, cloud and other providers</string>
+    <string name="room_route_playlist">Import a playlist</string>
+    <string name="room_route_playlist_note">m3u or txt, into the shared playlist</string>
+    <string name="room_link_sites_full">A direct link, or a link from a media site</string>
+    <string name="room_link_direct">A direct media link. It will play as it is.</string>
+    <string name="room_link_resolving">Looking it up</string>
+    <string name="room_link_failed">Could not resolve this link. You can still try it as it is.</string>
+    <string name="room_link_resolver_off">This link needs the link resolver, which is off in Settings.</string>
+    <string name="room_link_unknown">Not a direct media link. Playback may fail.</string>
+    <string name="room_link_play_anyway">Play anyway</string>
+    <string name="room_link_paste">Paste</string>
+    <string name="media_folders">Media folders</string>
+    <!-- %1$s is the app name, Synkplay. -->
+    <string name="media_folders_brief">%1$s looks in these folders for a file a shared playlist names. Small folders are faster.</string>
+    <string name="media_folders_empty">No folders yet.</string>
+    <string name="media_folder_counting">Counting files…</string>
+    <string name="media_folder_lost">Cannot open this folder. It was moved, or the app lost access to it.</string>
+    <string name="media_folder_grant">Grant access</string>
+    <!-- %1$d is the number of media files found in one media folder. -->
+    <string name="media_folder_files_zero">%1$d media files</string>
+    <!-- %1$d is the number of media files found in one media folder. -->
+    <string name="media_folder_files_one">%1$d media file</string>
+    <!-- %1$d is the number of media files found in one media folder. -->
+    <string name="media_folder_files_two">%1$d media files</string>
+    <!-- %1$d is the number of media files found in one media folder. -->
+    <string name="media_folder_files_few">%1$d media files</string>
+    <!-- %1$d is the number of media files found in one media folder. -->
+    <string name="media_folder_files_many">%1$d media files</string>
+    <!-- %1$d is the number of media files found in one media folder. -->
+    <string name="media_folder_files_other">%1$d media files</string>
+    <!-- Server host (design overhaul) -->
+    <string name="server_host_on_network">On this network</string>
+    <string name="server_host_no_address">No network address found. Connect to Wi-Fi or another network, then start the server again.</string>
+    <string name="server_host_tls">Encrypt connections</string>
+    <string name="server_host_tls_summary">While this is on, only people who use this app can join. Syncplay for PC refuses the server's own certificate.</string>
+    <string name="server_host_tls_fingerprint">Certificate fingerprint</string>
+    <string name="server_host_tls_fingerprint_hint">People who join see this fingerprint once. Ask them to join only if it matches.</string>
+    <string name="server_host_over_internet">Over the internet</string>
+    <string name="server_host_copy">Copy</string>
+    <string name="server_host_share">Share</string>
+    <!-- %1$d is a port number. -->
+    <string name="server_host_port_taken">Port %1$d is taken</string>
+    <string name="server_host_log_errors_only">Errors only</string>
+    <string name="server_host_ios_paused">Hosting pauses while the app is in the background.</string>
+    <string name="server_host_local_network_blocked">Android blocks the local network for Synkplay, so people on the same network cannot join. Allow \u201CNearby devices\u201D for Synkplay in the system settings.</string>
+    <string name="server_host_config">Configuration</string>
+    <string name="server_host_password_detail">Stored as typed, like the join password.</string>
+    <!-- Home (design overhaul) -->
+    <string name="connect_watch_alone">Watch alone</string>
+    <string name="connect_official">Official</string>
+    <string name="connect_custom">Custom</string>
+    <!-- %1$s is a room name. -->
+    <string name="home_shortcut_saved">Shortcut saved: %1$s</string>
+    <string name="home_recent_title">Recent rooms</string>
+    <!-- %1$s is a room name. %2$s is a server address with its port. -->
+    <string name="home_recent_join">Join %1$s on %2$s</string>
+    <!-- %1$s is a room name. -->
+    <string name="home_recent_forget">Remove %1$s from recent rooms</string>
+    <string name="home_recent_password">This server needs its password. Type it, then join.</string>
+    <string name="tips_next">Next</string>
+    <!-- Theming (design overhaul) -->
+    <string name="theme_delete_question">Delete this theme?</string>
+    <string name="theme_save_as_new">Save as new</string>
+    <string name="theme_value_dark">dark</string>
+    <string name="theme_value_light">light</string>
+    <string name="theme_value_amoled">amoled</string>
+    <string name="theme_auto">Auto</string>
+    <string name="theme_customize_dark">Dark</string>
+    <!-- Popups (design overhaul) -->
+    <string name="trusted_domains_add_hint">example.com</string>
+    <string name="trusted_domains_add">Add</string>
+    <string name="trusted_domains_clear">Clear</string>
+    <string name="trusted_domains_remove">Remove</string>
+    <string name="trusted_domains_empty">No domains yet. Nothing another user pushes will auto-load.</string>
+    <string name="room_shared_playlist_undo">Undo the last playlist change</string>
+    <string name="room_shared_playlist_move_up">Move up</string>
+    <string name="room_shared_playlist_move_down">Move down</string>
+    <string name="room_shared_playlist_restore_title">Restore the playlist?</string>
+    <string name="room_shared_playlist_restore_body">The connection dropped, and the room came back with an empty playlist.</string>
+    <string name="room_shared_playlist_restore">Restore</string>
+    <string name="room_shared_playlist_empty">The playlist is empty.</string>
+    <string name="room_shared_playlist_add">Add</string>
+    <string name="room_shared_playlist_more">More</string>
+    <string name="room_shared_playlist_urls">URLs, one per line</string>
+    <string name="room_unlock">Unlock</string>
+    <!-- Motion and back (design overhaul) -->
+    <string name="setting_reduce_motion_title">Reduce motion</string>
+    <string name="setting_reduce_motion_summary">Every transition becomes a crossfade.</string>
+    <!-- Copy pass: editor details and shared actions -->
+    <string name="setting_tls_detail">Mainly TLS 1.3, older versions as a fallback. Ignored when the network engine cannot do TLS.</string>
+    <string name="setting_trusted_domains_detail">Matches the exact host, its www variant, *.wildcards and an optional path prefix such as example.com/videos. Comma-separated. When empty, nothing another user pushes auto-loads.</string>
+    <string name="setting_disable_glass_detail">Turns off the blurred surfaces everywhere and puts video back on the efficient hardware path. Use it if playback stutters, drains the battery, or you want HDR passthrough. Applies the next time you enter a room.</string>
+    <string name="setting_media_resolver_detail">YT, SoundCloud, PeerTube, Bandcamp and media.ccc.de. Resolved on the device, nothing else installed.</string>
+    <string name="ui_setting_mpv_interpolation_detail">Only applies when video sync is set to a display mode; otherwise it is ignored. It can misbehave on some devices.</string>
+    <string name="ui_setting_mpv_vidsync_detail">Anything but audio can cause problems on displays above 60 Hz. Lower the device's refresh rate if it does.</string>
+    <string name="ui_setting_mpv_profile_detail">Fast is the phone-friendly default. Low-latency helps when streaming from a live source.</string>
+    <string name="uisetting_vlc_custom_flags_detail">For example --file-caching=5000 --network-caching=3000. Applies the next time the VLC engine starts.</string>
+    <string name="uisetting_doubletap_seek_detail">Off removes the short delay a single tap has while the app waits for a second tap.</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="stepper_previous">Previous</string>
+    <string name="stepper_next">Next</string>
+    <string name="home_settings_were_reset">Settings could not be read and were reset.</string>
+    <!-- %1$d is the number of settings applied, %2$d is the number skipped. -->
+    <string name="settings_import_done">%1$d settings applied, %2$d skipped.</string>
+    <!-- %1$s is the reason, in English, such as "not a settings file". -->
+    <string name="settings_import_refused">Not imported: %1$s</string>
+    <string name="settings_export_done">Settings saved.</string>
+    <string name="settings_file_error">The file could not be read or written.</string>
+    <string name="room_gif_untitled">GIF</string>
+    <string name="room_subs_all_languages">All languages</string>
+    <string name="room_subs_media_changed">The file changed while the subtitle was downloading. Search again.</string>
+    <string name="action_clear">Clear</string>
+    <!-- Engine picker (design overhaul) -->
+    <!-- Home revisions -->
+    <string name="help_tip">Help</string>
+    <string name="connect_host_mine">Host mine</string>
+    <!-- %1$s is a local address with its port, such as 127.0.0.1:8999. -->
+    <string name="connect_host_join_note">Join lands on your own server at %1$s.</string>
+    <string name="connect_custom_tip">The address and port the host gave you. Official servers are syncplay.pl on ports 8995 to 8999; a friend hosting from this app shares an address like 192.168.1.20:8999. Add the password only if the host set one.</string>
+    <string name="engine_desc_exoplayer">Google's Media3 player, part of Android. Video is decoded by the device's own hardware. Comes with a tiny audio-only FFmpeg enhancer to play all types of audio files.</string>
+    <string name="engine_desc_mpv">libmpv (the engine inside desktop mpv) powered by the full FFmpeg engine with dav1d and libass. Uses the device's hardware decoder when it can and software when it must. The pick for anime and MKV rips and probably everything else.</string>
+    <string name="engine_desc_kiteplayer">Written by Synkplay's own developer on the full FFmpeg, with dav1d and libass. Designed to match mpv in terms of features and performance. Still experimental: if something looks off, switch engine.</string>
+    <string name="engine_desc_avplayer">Apple's own player, decoding on the device's chips. Very light on the battery, but it plays only what iOS itself plays: MP4, MOV and HLS.</string>
+    <string name="engine_desc_vlckit">VideoLAN's libVLC 4: FFmpeg decoders, VideoToolbox hardware, dav1d and libass. Plays almost anything. The iOS default.</string>
+    <string name="engine_can_chapters">Chapters</string>
+    <string name="engine_can_styled_subs">Styled subtitles (ASS)</string>
+    <string name="engine_can_subtitle_files">Subtitle files</string>
+    <string name="engine_can_subtitle_files_both">Internal/External Subtitle files</string>
+    <string name="engine_can_mkv">MKV</string>
+    <string name="engine_can_av1_device">AV1, if the device's chip decodes it</string>
+    <string name="engine_can_pip">Picture in picture</string>
+    <string name="engine_can_device">depends on the device</string>
+    <string name="engine_can_all_audio">All audio formats supported (including FLAC).</string>
+    <string name="engine_can_video_device">Video format support depends on the phone.</string>
+    <string name="engine_can_all_media">MKV, AV1, FLAC and possibly all other media formats.</string>
+    <string name="engine_can_interpolation">Has a frame-rate interpolator.</string>
+    <string name="engine_can_visualizer">Audio-visualizer for music.</string>
+    <string name="room_track_tab_audio">Audio</string>
+    <string name="room_track_tab_subtitles">Subtitles</string>
+    <string name="room_track_tab_video">Video</string>
+    <string name="room_video_off">Disable Video</string>
+    <string name="room_track_unknown_language">Unspecified language</string>
+    <string name="room_track_import">Import</string>
+    <string name="room_track_search">Search</string>
+    <string name="room_seek_go">Go</string>
+    <string name="room_seek_show_button">Show in player</string>
+    <string name="room_track_trait_accessibility">Accessibility</string>
+    <string name="room_track_trait_forced">Forced</string>
+    <string name="setting_gif_recents_title">Remember recent GIFs</string>
+    <string name="setting_gif_recents_summary">One ID kept with the GIF service</string>
+    <!-- %1$s is a user name, %2$s is a room name. -->
+    <string name="server_log_joined">%1$s joined the room %2$s</string>
+    <!-- %1$s is a user name. -->
+    <string name="server_log_disconnected">%1$s disconnected</string>
+    <!-- %1$s is a user name, %2$d is a number of seconds. -->
+    <string name="server_log_timed_out">%1$s timed out after %2$d seconds of silence</string>
+    <!-- %1$s is a user name, %2$d is the number of wrong passwords. -->
+    <string name="server_log_bad_passwords">%1$s dropped after %2$d wrong operator passwords</string>
+    <string name="server_log_shutting_down">Server shutting down</string>
+    <!-- %1$d is a port number. -->
+    <string name="server_log_started">Server started on port %1$d</string>
+    <string name="server_log_stopped">Server stopped</string>
+    <!-- %1$s is what was typed as the port. -->
+    <string name="server_log_invalid_port">That is not a usable port: %1$s</string>
+    <!-- %1$s is the reason, in English. -->
+    <string name="server_log_start_failed">Could not start: %1$s</string>
+    <!-- %1$s is the reason, in English. -->
+    <string name="server_log_stop_failed">Could not stop: %1$s</string>
+    <!-- %1$s is the app name, Synkplay. -->
+    <string name="server_notification_title">%1$s server</string>
+    <string name="server_notification_channel_description">Shows while you are hosting a server</string>
+    <string name="room_volume_label">Volume</string>
+    <string name="room_brightness_label">Brightness</string>
+    <string name="about_licences_button">Open source licences</string>
+    <string name="about_licences_title">Built with</string>
+    <string name="about_licences_note">This app is free software under the AGPL 3.0. The pieces it is built from carry their own licences. Tap an entry to read its licence.</string>
+    <string name="about_update_button">Check for updates</string>
+    <string name="about_update_checking">Checking…</string>
+    <string name="about_update_current">You are on the newest release</string>
+    <!-- %1$s is a version number, such as 0.26.0. -->
+    <string name="about_update_available">Version %1$s is out</string>
+    <string name="about_update_failed">Could not check for updates. Try again</string>
+    <!-- %1$s is a user name. A screen reader reads it. -->
+    <string name="room_chat_image_from">Image sent by %1$s</string>
+
+    <!-- Counted lines. One key per plural form, because a language decides which form a
+         number takes: English needs two, Russian and Polish need four, Arabic six.
+         Fill the forms your language actually uses; the rest fall back to _other. -->
+    <!-- %1$d is the number of people in the room. One line in the status bar. -->
+    <string name="room_user_count_zero">%1$d users</string>
+    <!-- %1$d is the number of people in the room. One line in the status bar. -->
+    <string name="room_user_count_one">%1$d user</string>
+    <!-- %1$d is the number of people in the room. One line in the status bar. -->
+    <string name="room_user_count_two">%1$d users</string>
+    <!-- %1$d is the number of people in the room. One line in the status bar. -->
+    <string name="room_user_count_few">%1$d users</string>
+    <!-- %1$d is the number of people in the room. One line in the status bar. -->
+    <string name="room_user_count_many">%1$d users</string>
+    <!-- %1$d is the number of people in the room. One line in the status bar. -->
+    <string name="room_user_count_other">%1$d users</string>
+
+    <!-- %1$d is the number of people connected. -->
+    <string name="server_host_clients_zero">%1$d people connected</string>
+    <!-- %1$d is the number of people connected. -->
+    <string name="server_host_clients_one">%1$d person connected</string>
+    <!-- %1$d is the number of people connected. -->
+    <string name="server_host_clients_two">%1$d people connected</string>
+    <!-- %1$d is the number of people connected. -->
+    <string name="server_host_clients_few">%1$d people connected</string>
+    <!-- %1$d is the number of people connected. -->
+    <string name="server_host_clients_many">%1$d people connected</string>
+    <!-- %1$d is the number of people connected. -->
+    <string name="server_host_clients_other">%1$d people connected</string>
+
+    <!-- %1$d is a port number, %2$d is the number of people connected. -->
+    <string name="server_notification_text_zero">Running on port %1$d, %2$d people connected</string>
+    <!-- %1$d is a port number, %2$d is the number of people connected. -->
+    <string name="server_notification_text_one">Running on port %1$d, %2$d person connected</string>
+    <!-- %1$d is a port number, %2$d is the number of people connected. -->
+    <string name="server_notification_text_two">Running on port %1$d, %2$d people connected</string>
+    <!-- %1$d is a port number, %2$d is the number of people connected. -->
+    <string name="server_notification_text_few">Running on port %1$d, %2$d people connected</string>
+    <!-- %1$d is a port number, %2$d is the number of people connected. -->
+    <string name="server_notification_text_many">Running on port %1$d, %2$d people connected</string>
+    <!-- %1$d is a port number, %2$d is the number of people connected. -->
+    <string name="server_notification_text_other">Running on port %1$d, %2$d people connected</string>
+    <string name="room_visualizer_summary">Draws the sound in place of the picture</string>
+    <string name="room_visualizer_director">Director</string>
+    <string name="room_visualizer_director_summary">Changes the pattern with the music</string>
+    <string name="room_visualizer_pattern">Pattern</string>
+    <string name="room_visualizer_notice_title">Flashing light warning</string>
+    <string name="room_visualizer_notice_text">The audio visualizer shows fast changes of light and moving patterns. These can cause seizures in people with photosensitive epilepsy. If you or someone watching with you is sensitive to flashing light, turn on Reduce motion in Settings first, or do not use the visualizer.</string>
+    <string name="room_visualizer_notice_turn_on">Turn on</string>
+    <!-- %1$s is a file name. -->
+    <string name="room_drop_play_file">Drop to play %1$s</string>
+    <string name="room_drop_play_link">Drop to play this link</string>
+    <!-- %1$s is a file name. -->
+    <string name="home_drop_watch_alone_file">Drop to watch %1$s alone</string>
+    <string name="home_drop_watch_alone_link">Drop to watch this link alone</string>
+    <string name="media_drop_hint">Drop a video file or a link</string>
+    <string name="media_drop_not_media">This file type cannot be played.</string>
+    <string name="media_drop_folder">A folder cannot be played. Drop one video file.</string>
+    <string name="media_drop_unsupported">Only a video file or a link can be dropped here.</string>
+    <!-- %1$s lists the words for name, size and duration, joined with commas. -->
+    <string name="room_file_mismatch_warning_room">File differences: %1$s</string>
+    <string name="room_shared_playlist_folder_empty">No media files were found in this folder.</string>
+    <string name="room_track_change_refused">This track cannot be selected.</string>
+    <string name="room_command_arg_room">a room name</string>
+    <string name="room_command_arg_operator">a password shaped like AB-123-456</string>
+    <string name="room_command_arg_seek">a time like 1:23:45, or +30</string>
+    <string-array name="tips">
+        <!-- %1$s is the app name, Synkplay. -->
+        <item>For shared playlists to work, %1$s needs to know where your media files are stored. Add your media folders in 'Settings > General > Media Directories for Shared Playlist'.</item>
+        <!-- %1$s is the app name, Synkplay. -->
+        <item>Want to use the video player solo? Select a player, tap the %1$s logo above, then choose 'Offline Mode'.</item>
+        <item>You can always reset settings to their default states by going to 'Settings -> Advanced -> Reset to Default'</item>
+        <item>Joining the same room repeatedly? Save it as a shortcut on your device for one-tap access by clicking the small button next to 'Join Room'.</item>
+        <item>Each player has different strengths. If one doesn't work well with your video format, try another.</item>
+        <!-- %1$s is the app name, Synkplay. -->
+        <item>%1$s plays direct links and, on Android, YT and a few other sites. Paste the link under Add Media.</item>
+        <item>If you want to minimize the room temporarily without leaving, you can go into "Picture-in-Picture" mode where the screen is a small floating screen above other apps.</item>
+    </string-array>
+</resources>

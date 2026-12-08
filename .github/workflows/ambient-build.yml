@@ -1,0 +1,51 @@
+name: Ambient Noise builds
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Test shared code
+        run: ./kotlin test -m shared -p jvm
+      - name: Check project rules
+        run: ./kotlin do qualityGates
+      - name: Check Kotlin style
+        run: ./kotlin do detekt
+      - name: Compile common code for browser
+        run: ./kotlin build -m shared -p wasmJs
+
+  android:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Build phone and TV debug APK
+        run: ./kotlin build -m androidApp -p android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ambient-Noise-Android-TV-debug
+          path: build/tasks/_androidApp_buildAndroidDebug/*.apk
+          if-no-files-found: error
+
+  windows:
+    needs: verify
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install Windows packaging tools
+        run: choco install wixtoolset --no-progress -y
+      - name: Build Windows app
+        run: .\kotlin.bat build -m desktopApp
+      - name: Package Windows installer
+        run: .\kotlin.bat do packageDesktop -m desktopApp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ambient-Noise-Windows
+          path: build/desktop/desktopApp/**
+          if-no-files-found: error

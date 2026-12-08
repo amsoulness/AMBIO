@@ -1,0 +1,28 @@
+package app.theme
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import SyncplayMobile.shared.KiteBuildConfig
+import app.LocalTheme
+
+object Theming {
+
+    /** The three seed colors of the active theme, as stored, in order. A missing seed falls back
+     * to the brand color. Only the logo draws the raw seeds, to match its artwork. Every other
+     * brand shape draws [Palette.brandField], the ramp that [buildBrandRamp] builds from them.
+     * These are not scheme colors: MaterialKolor mutes seeds into softer scheme colors. */
+    val flexibleGradient: List<Color>
+        @Composable get() = LocalTheme.current.let {
+            listOf(
+                Color(it.primaryColor),
+                it.secondaryColor?.let(::Color) ?: NeoSP2,
+                it.tertiaryColor?.let(::Color) ?: NeoSP3,
+            )
+        }
+
+    /* The brand gradient. trinityColors of the app-config plugin in shared/module.yaml sets these three colors. */
+    val NeoSP1 = Color(KiteBuildConfig.TRINITY_COLOR_1)
+    val NeoSP2 = Color(KiteBuildConfig.TRINITY_COLOR_2)
+    val NeoSP3 = Color(KiteBuildConfig.TRINITY_COLOR_3)
+    val SP_GRADIENT = listOf(NeoSP1, NeoSP2, NeoSP3)
+}

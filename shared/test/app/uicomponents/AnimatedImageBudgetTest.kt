@@ -1,0 +1,56 @@
+package app.uicomponents
+
+import app.uicomponents.AnimatedImageBudget.MAX_DECODED_BYTES
+import app.uicomponents.AnimatedImageBudget.MAX_FULL_DECODE_BYTES
+import app.uicomponents.AnimatedImageBudget.MIN_EDGE_PX
+import app.uicomponents.AnimatedImageBudget.Plan
+import app.uicomponents.AnimatedImageBudget.plan
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+class AnimatedImageBudgetTest {
+    @Test
+    fun aSmallAnimationKeepsItsSizeAndEveryFrame() {
+        assertEquals(Plan(200, 150, 30), plan(200, 150, frameCount = 30))
+    }
+
+    @Test
+    fun aLargeImageShrinksToTheTileEdgeOnItsShortSide() {
+        assertEquals(Plan(384, 256, 1), plan(1200, 800, frameCount = 1))
+    }
+
+    @Test
+    fun aLongAnimationShrinksUntilItsFramesFitTheBudget() {
+        val plan = plan(480, 480, frameCount = 50)!!
+        assertEquals(50, plan.frames)
+        // Rounding to whole pixels may pass the budget by a hair.
+        assertTrue(plan.frames.toLong() * plan.width * plan.height * 4 <= MAX_DECODED_BYTES * 101 / 100)
+        assertTrue(plan.width < 256)
+    }
+
+    /** A long GIF of the small size of the GIF service keeps the smallest edge and drops its last frames. */
+    @Test
+    fun aVeryLongAnimationKeepsTheSmallestEdgeAndDecodesFewerFrames() {
+        val plan = plan(220, 165, frameCount = 400)!!
+        assertEquals(MIN_EDGE_PX, plan.height)
+        assertTrue(plan.frames in 150 until 400, "frames: ${plan.frames}")
+        assertTrue(plan.frames.toLong() * plan.width * plan.height * 4 <= MAX_DECODED_BYTES)
+    }
+
+    /** ImageKodec holds every frame at full size before it scales them, so the frame count bounds that. */
+    @Test
+    fun theFullSizeFramesOfOneDecodeStayUnderTheirBudget() {
+        val plan = plan(1500, 1500, frameCount = 100)!!
+        assertTrue(plan.frames.toLong() * 1500 * 1500 * 4 <= MAX_FULL_DECODE_BYTES, "frames: ${plan.frames}")
+        assertTrue(plan.frames >= 1)
+    }
+
+    @Test
+    fun overTheLimitsIsRefused() {
+        assertNull(plan(4000, 4000, frameCount = 1), "too many pixels in one frame")
+        assertNull(plan(0, 100, frameCount = 1), "no size")
+        assertNull(plan(100, 100, frameCount = 0), "no frame")
+    }
+}
