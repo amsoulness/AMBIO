@@ -24,6 +24,34 @@ if 'Ambient: keep system playback controls' not in s:
     }
 ''')
 service.write_text(s,encoding='utf-8')
+import shutil
+shape_file=echo/'app/src/main/kotlin/com/music/echo/ui/component/AmbientPlayShape.kt'
+shutil.copyfile(Path(__file__).with_name('brand')/'AmbientPlayShape.kt',shape_file)
+player_file=echo/'app/src/main/kotlin/com/music/echo/ui/player/Player.kt'
+s=player_file.read_text(encoding='utf-8-sig')
+s=s.replace('if (wavyPlayPause && cookieIndent > 0f) WavyShape(9, cookieIndent, rotation)\n                  else mainButtonSquircle',
+    'echo.music.iad1tya.ui.component.AmbientPlayShape(if (effectiveIsPlaying) rotation else 0f)')
+if 'import androidx.compose.ui.draw.drawBehind' not in s:
+    s=s.replace('\nimport ', '\nimport androidx.compose.ui.draw.drawBehind\nimport ', 1)
+glow='''Modifier.size(mainButtonSize).drawBehind {
+                    val glowRadius = size.minDimension * 0.75f
+                    drawCircle(
+                      brush = androidx.compose.ui.graphics.Brush.radialGradient(
+                        colors = listOf(androidx.compose.ui.graphics.Color(0xFFF2C94C).copy(alpha = 0.28f),
+                          androidx.compose.ui.graphics.Color(0xFFE36060).copy(alpha = 0.10f),
+                          androidx.compose.ui.graphics.Color.Transparent),
+                        center = center, radius = glowRadius),
+                      radius = glowRadius, center = center)
+                  }.graphicsLayer {'''
+if 'val glowRadius =' not in s:
+    s=s.replace('Modifier.size(mainButtonSize).graphicsLayer {',glow,1)
+player_file.write_text(s,encoding='utf-8')
+preview=echo/'app/src/main/kotlin/com/music/echo/ui/component/AppearancePreviewCard.kt'
+s=preview.read_text(encoding='utf-8-sig')
+s=re.sub(r'  val playPauseShape =\n    if \(wavyPlayPause\) \{.*?\n    \} else \{.*?\n    \}',
+    '  val playPauseShape = AmbientPlayShape(0f)',s,flags=re.S)
+s=s.replace('AmbientPlayShape(0f) else {\n      CircleShape\n    }','AmbientPlayShape(0f)')
+preview.write_text(s,encoding='utf-8')
 watch=root/'.ambient-build/synkplay/shared/src@android/app/AndroidPlatformCallback.kt'
 s=watch.read_text(encoding='utf-8-sig')
 s=s.replace('MediaSession.Builder(appContext, player).setSessionActivity(openRoom)',

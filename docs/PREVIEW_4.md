@@ -7,6 +7,7 @@ Changes:
 - Register Music's session explicitly with its MediaLibraryService immediately after construction. It no longer depends on an incidental controller connection to enable notification monitoring.
 - Request a Media3 notification update on playback, queue, metadata and available-command changes.
 - Verify the final APK includes both distinct session ID strings along with the original activity/service/native payload checks.
+- Replace the rotating flower/cookie control with a rotating hexagon and add a static yellow/red radial glow around the main play/pause control. The glyph remains upright, and rotation stops when paused.
 - Keep preview 3's UI compatibility fix, scrolling improvements, black/yellow/red palette and identity changes.
 
 Notification registration is a targeted correction; actual Samsung notification/Now Bar presentation still requires phone testing. No physical device is connected here. Preview 4 does not claim the notification symptom has been reproduced or fully validated on-device.
