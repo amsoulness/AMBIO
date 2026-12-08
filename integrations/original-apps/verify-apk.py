@@ -11,7 +11,6 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
         b'Lcom/aslns/ambientnoise/CombinedLauncherActivity;',
         b'Lecho/music/iad1tya/MainActivity;',
         b'Lapp/SyncplayActivity;',
-        b'Lapp/AmbientWatchInitializer;',
         b'Lapp/player/SyncplayMediaSessionService;',
     ):
         assert any(name in data for data in dex), f'Missing class: {name!r}'

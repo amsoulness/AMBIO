@@ -1,0 +1,51 @@
+package echo.music.iad1tya.ui.screens.settings
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import echo.music.iad1tya.R
+import echo.music.iad1tya.BuildConfig
+import echo.music.iad1tya.LocalPlayerAwareWindowInsets
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AboutScreen(navController: NavController, scrollBehavior: TopAppBarScrollBehavior,
+                onBack: (() -> Unit)? = null, highlightKey: String? = null) {
+  val uri = LocalUriHandler.current
+  Scaffold(
+    topBar = {
+      TopAppBar(title = { Text("About Ambient Noise") }, scrollBehavior = scrollBehavior,
+        navigationIcon = { TextButton(onClick = { onBack?.invoke() ?: navController.navigateUp() }) { Text("Back") } })
+    },
+  ) { padding ->
+    Column(Modifier.fillMaxSize().padding(padding)
+      .windowInsetsPadding(LocalPlayerAwareWindowInsets.current.only(WindowInsetsSides.Horizontal))
+      .verticalScroll(rememberScrollState()).padding(24.dp),
+      horizontalAlignment = Alignment.CenterHorizontally,
+      verticalArrangement = Arrangement.spacedBy(16.dp)) {
+      Image(painterResource(R.drawable.ambient_logo), null, Modifier.size(96.dp))
+      Text("Ambient Noise", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+      Text("by Aslns", style = MaterialTheme.typography.titleMedium)
+      Text(BuildConfig.VERSION_NAME, style = MaterialTheme.typography.bodySmall)
+      Text("Music and watch-together, together.")
+      Button(onClick = { uri.openUri("https://github.com/amsoulness/Ambient-Noise") }, modifier = Modifier.fillMaxWidth()) { Text("Ambient Noise on GitHub") }
+      OutlinedButton(onClick = { uri.openUri("https://github.com/amsoulness") }, modifier = Modifier.fillMaxWidth()) { Text("Aslns · GitHub profile") }
+      OutlinedButton(onClick = { uri.openUri("https://github.com/amsoulness/Ambient-Noise/releases") }, modifier = Modifier.fillMaxWidth()) { Text("Downloads and release notes") }
+      HorizontalDivider()
+      Text("Open-source acknowledgements", style = MaterialTheme.typography.titleMedium)
+      Text("Ambient Noise combines Echo Music and Synkplay. Their original authors and contributors retain credit for their work. This edition and integration are by Aslns.", style = MaterialTheme.typography.bodyMedium)
+      TextButton(onClick = { uri.openUri("https://github.com/amsoulness/Ambient-Noise/tree/main/LICENSES") }) { Text("Licenses and source credits") }
+      Spacer(Modifier.height(48.dp))
+    }
+  }
+}

@@ -86,3 +86,4 @@ node_modules/
 artifacts/
 !integrations/original-apps/isolate-mpv.py
 !integrations/original-apps/verify-apk.py
+!integrations/original-apps/branding.py

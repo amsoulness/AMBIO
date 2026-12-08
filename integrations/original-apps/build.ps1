@@ -7,19 +7,31 @@ $env:ANDROID_HOME = [IO.Path]::GetFullPath($AndroidSdk)
 if ($LASTEXITCODE -ne 0) { throw 'Source preparation failed.' }
 Push-Location $root
 try {
-    & '.\.ambient-build\synkplay\kotlin.bat' build -m shared -p android --project-dir '.ambient-build/synkplay'
+    & python (Join-Path $PSScriptRoot 'branding.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Ambient branding failed.' }
+    & '.\.ambient-build\synkplay\kotlin.bat' build -m shared -p android -v release --project-dir '.ambient-build/synkplay'
     if ($LASTEXITCODE -ne 0) { throw 'Original Synkplay library build failed.' }
     & python (Join-Path $PSScriptRoot 'package-watch.py')
     if ($LASTEXITCODE -ne 0) { throw 'Watch library packaging failed.' }
     & python (Join-Path $PSScriptRoot 'isolate-mpv.py')
     if ($LASTEXITCODE -ne 0) { throw 'Native library isolation failed.' }
-    & '.\.ambient-build\echo\gradlew.bat' -p '.ambient-build/echo' :app:assembleUniversalFossDebug --console=plain
+    & '.\.ambient-build\echo\gradlew.bat' -p '.ambient-build/echo' :app:assembleUniversalFossRelease --console=plain
     if ($LASTEXITCODE -ne 0) { throw 'Combined Android build failed.' }
     $apk = Get-ChildItem '.ambient-build/echo/app/build/outputs/apk' -Filter '*.apk' -Recurse |
-        Where-Object FullName -Match 'universal.*foss.*debug' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        Where-Object FullName -Match 'universal.*foss.*release' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (-not $apk) { throw 'Build returned success without the expected APK.' }
     & python (Join-Path $PSScriptRoot 'verify-apk.py') $apk.FullName
     if ($LASTEXITCODE -ne 0) { throw 'Combined APK content verification failed.' }
+    $buildTools = Get-ChildItem (Join-Path $env:ANDROID_HOME 'build-tools') -Directory |
+        Sort-Object Name -Descending | Select-Object -First 1
+    & (Join-Path $buildTools.FullName 'apksigner.bat') verify $apk.FullName
+    if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed.' }
+    $metadata = (& (Join-Path $buildTools.FullName 'aapt2.exe') dump badging $apk.FullName) -join "`n"
+    if ($metadata.Contains('application-debuggable')) { throw 'Expected a non-debuggable release APK.' }
+    $manifestTree = (& (Join-Path $buildTools.FullName 'aapt2.exe') dump xmltree --file AndroidManifest.xml $apk.FullName) -join "`n"
+    if ([regex]::Matches($manifestTree, 'android.intent.category.LAUNCHER').Count -ne 1) {
+        throw 'The APK must have exactly one phone launcher.'
+    }
     if ($OutputDirectory) {
         New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
         $destination = Join-Path $OutputDirectory 'Ambient-Noise-by-Aslns-Android-preview.apk'
