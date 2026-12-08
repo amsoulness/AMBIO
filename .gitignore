@@ -91,3 +91,4 @@ artifacts/
 !integrations/original-apps/theme-and-notifications.py
 !integrations/original-apps/playback-notifications.py
 !integrations/original-apps/logo-assets.py
+!integrations/original-apps/native-notification.py
