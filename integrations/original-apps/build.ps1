@@ -29,7 +29,8 @@ try {
     $metadata = (& (Join-Path $buildTools.FullName 'aapt2.exe') dump badging $apk.FullName) -join "`n"
     if ($metadata.Contains('application-debuggable')) { throw 'Expected a non-debuggable release APK.' }
     $manifestTree = (& (Join-Path $buildTools.FullName 'aapt2.exe') dump xmltree --file AndroidManifest.xml $apk.FullName) -join "`n"
-    if ([regex]::Matches($manifestTree, 'android.intent.category.LAUNCHER').Count -ne 1) {
+    $launcherCount = @($manifestTree -split "`n" | Where-Object { $_ -match 'android.intent.category.LAUNCHER' }).Count
+    if ($launcherCount -ne 1) {
         throw 'The APK must have exactly one phone launcher.'
     }
     if ($OutputDirectory) {

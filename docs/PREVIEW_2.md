@@ -10,6 +10,6 @@
 - Pause Music when opening Watch Together from the shared launcher.
 - Build a non-debuggable, R8-optimized release using the same testing signing key as preview 1.
 
-Validation: the branded Synkplay Android release library and Android test sources compile. The combined APK must additionally pass signature, package, single-launcher, non-debuggable and payload checks before publishing.
+Validation: the branded Synkplay Android release library and Android test sources compile. The combined release build and vital lint passed. APK signature (matching preview 1), package/version, single-launcher, non-debuggable and payload checks passed. The APK is 212,870,466 bytes, about 26% smaller than preview 1.
 
 No physical-device frame-time benchmark has been performed. The user reported lag specifically while scrolling in Music and will retest the update.
