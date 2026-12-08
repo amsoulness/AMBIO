@@ -1,6 +1,7 @@
 """Check that the combined APK actually carries both applications and watch assets."""
 import sys
 import zipfile
+from pathlib import Path
 
 with zipfile.ZipFile(sys.argv[1]) as apk:
     names = apk.namelist()
@@ -16,6 +17,11 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
     ):
         assert any(name in data for data in dex), f'Missing class: {name!r}'
     assert any('composeResources/syncplaymobile.shared.generated.resources/' in n for n in names)
+    master = (Path(__file__).resolve().parents[2] / 'assets/brand/ambient-noise-logo-v2.png').read_bytes()
+    watch_logo = [n for n in names if 'composeResources/' in n and n.endswith('/ambient_logo_v2.png')]
+    assert len(watch_logo) == 1 and apk.read(watch_logo[0]) == master, 'Watch logo differs from approved master'
+    # AAPT optimizes resource filenames; check the actual approved bytes.
+    assert any(apk.read(n) == master for n in names if n.startswith('res/') and n.endswith('.png') and apk.getinfo(n).file_size == len(master)), 'Missing Music logo'
     for session in (b'ambient.music', b'ambient.watch'):
         assert any(session in data for data in dex), f'Missing distinct media session ID: {session!r}'
     for abi in ('arm64-v8a', 'armeabi-v7a', 'x86_64'):

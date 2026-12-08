@@ -1,16 +1,18 @@
 # Ambient Noise by Aslns
 
+<img src="assets/brand/ambient-noise-logo-v2.png" width="160" alt="Ambient Noise AN/play logo"/>
+
 ## Download Android APK
 
-**[Download Ambient Noise by Aslns — Android APK (260 MB)](https://github.com/amsoulness/Ambient-Noise/releases/download/v0.1.0-preview.4/Ambient-Noise-v0.1.0-preview.4.apk)**
+**[Download Ambient Noise by Aslns — Android APK (264 MB)](https://github.com/amsoulness/Ambient-Noise/releases/download/v0.1.0-preview.5/Ambient-Noise-v0.1.0-preview.5.apk)**
 
 Android 8.0 or newer. This is a test preview; phone playback and watch-together synchronization still need device testing.
 
-[Release notes and SHA-256 checksum](https://github.com/amsoulness/Ambient-Noise/releases/tag/v0.1.0-preview.4)
+[Release notes and SHA-256 checksum](https://github.com/amsoulness/Ambient-Noise/releases/tag/v0.1.0-preview.5)
 
 Android app combining the original Echo Music interface and the original Synkplay watch-together interface under one launcher.
 
-**Preview 4:** [media-session fixes, playback notification registration, and the hexagon/glow player](docs/PREVIEW_4.md). Install over preview 3. Black/yellow/red theme; Discord @amsoulness; the scrolling and UI compatibility fixes are retained.
+**Preview 5:** New AN/play logo across the Android launcher, startup, Music and Watch Together. Install over preview 4. Retains [media-session fixes, playback notification registration, and the hexagon/glow player](docs/PREVIEW_4.md). Black/yellow/red theme; Discord @amsoulness; the scrolling and UI compatibility fixes are retained.
 
 **Android test preview built:** the combined APK passed signature, archive, activity, service, resource and native ABI checks. Physical-phone playback and two-device synchronization have not been verified yet. Use the preview release for device testing.
 

@@ -4,4 +4,4 @@ Generated using the built-in image_gen tool.
 Prompt:
 Create an original app-icon logo for Ambient Noise by Aslns, combining music and watch-together. A bold geometric AN-inspired soundwave monogram with a right-facing play triangle in negative space. Warm golden yellow #F2C94C, red #E36060 and near-black #0C0B0B. Compact, distinctive silhouette, precise thick shapes and angular character, legible as a small app icon. One centered emblem, generous adaptive-icon safe margins, no lettering, no mockup, no musical-note or headphones cliché, no copied music-brand identity. Flat vector-like finish.
 
-This PNG is a logo design asset. Preview 4 APK has not been changed by this logo-only update. An Android adaptive foreground should be prepared with appropriate crop-safe spacing before integrating it into a future APK.
+Integrated in Preview 5 through integrations/original-apps/logo-assets.py. The exact master PNG is used in Music and Watch Together. Adaptive launcher icons include safe insets; themed icons and notification artwork use a matching monochrome vector.

@@ -15,6 +15,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Theme and notification integration failed.' }
     & python (Join-Path $PSScriptRoot 'playback-notifications.py')
     if ($LASTEXITCODE -ne 0) { throw 'Playback notification integration failed.' }
+    & python (Join-Path $PSScriptRoot 'logo-assets.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Logo integration failed.' }
     & '.\.ambient-build\synkplay\kotlin.bat' build -m shared -p android -v release --project-dir '.ambient-build/synkplay'
     if ($LASTEXITCODE -ne 0) { throw 'Original Synkplay library build failed.' }
     & python (Join-Path $PSScriptRoot 'package-watch.py')

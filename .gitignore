@@ -90,3 +90,4 @@ artifacts/
 !integrations/original-apps/align-ui.py
 !integrations/original-apps/theme-and-notifications.py
 !integrations/original-apps/playback-notifications.py
+!integrations/original-apps/logo-assets.py
