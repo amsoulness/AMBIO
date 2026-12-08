@@ -31,3 +31,5 @@ EchoMusic.apk is Echo 1.4.11, matching the pinned music source. The supplied Syn
 The apps bundle different FFmpeg builds under identical native library filenames. `isolate-mpv.py` renames mpv's FFmpeg and C++ runtime libraries and updates ELF SONAME/NEEDED entries to prevent Android linker collisions. Runtime mpv and Echo conversion checks are required on a device after this packaging change.
 
 Combined preview: 288,968,634 bytes; Android API 26+; arm64-v8a, armeabi-v7a and x86_64. This is a debug-signed device-test preview, not a production release. Extension hosts still require configuration through Echo settings.
+
+Current download: Preview 2 (0.1.0-preview.2, version code 173), 212,870,466 bytes. It is a non-debuggable R8-optimized release with Ambient Noise branding, a single phone launcher, the same signing key as preview 1, and Music-scrolling changes. The GitHub release has exactly one APK asset. See PREVIEW_2.md for changes and validation. Physical-device scrolling remains to be retested.

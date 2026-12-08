@@ -1,13 +1,16 @@
 # Ambient Noise by Aslns
+
 ## Download Android APK
 
-**[Download Ambient Noise by Aslns — Android APK (289 MB)](https://github.com/amsoulness/Ambient-Noise/releases/download/v0.1.0-preview.1/Ambient-Noise-by-Aslns-Android-preview.apk)**
+**[Download Ambient Noise by Aslns — Android APK (213 MB)](https://github.com/amsoulness/Ambient-Noise/releases/download/v0.1.0-preview.2/Ambient-Noise-v0.1.0-preview.2.apk)**
 
 Android 8.0 or newer. This is a test preview; phone playback and watch-together synchronization still need device testing.
 
-[Release notes and SHA-256 checksum](https://github.com/amsoulness/Ambient-Noise/releases/tag/v0.1.0-preview.1)
+[Release notes and SHA-256 checksum](https://github.com/amsoulness/Ambient-Noise/releases/tag/v0.1.0-preview.2)
 
 Android app combining the original Echo Music interface and the original Synkplay watch-together interface under one launcher.
+
+**Preview 2:** [branding and Music scrolling changes](docs/PREVIEW_2.md). Install over preview 1. The updated APK has one launcher icon and no upstream update downloads.
 
 **Android test preview built:** the combined APK passed signature, archive, activity, service, resource and native ABI checks. Physical-phone playback and two-device synchronization have not been verified yet. Use the preview release for device testing.
 
@@ -22,7 +25,7 @@ $env:ANDROID_HOME = 'path/to/android-sdk'
 ./integrations/original-apps/build.ps1 -OutputDirectory ./artifacts
 ```
 
-The build exports pinned upstream sources into ignored `.ambient-build/`, adds a shared launcher and initializes both apps, builds the original Synkplay Android library, then links it into the original Echo Android app. Original repositories remain unchanged. Debug APKs are for testing.
+The build exports pinned upstream sources into ignored `.ambient-build/`, applies Ambient Noise branding, builds the Synkplay Android release library, then links it into Echo with one shared launcher. Original repositories remain unchanged. Preview 2 is a non-debuggable, R8-optimized release signed with the same testing key as preview 1.
 
 The root Kotlin app is an earlier integration experiment and is **not** the requested combined-original-app release. Use the build command above.
 
