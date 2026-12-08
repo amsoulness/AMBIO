@@ -96,3 +96,6 @@ artifacts/
 !integrations/original-apps/ambio-branding.py
 __pycache__/
 *.pyc
+!integrations/original-apps/ringtone-fix.py
+!integrations/original-apps/reported-bugs.py
+!integrations/original-apps/watch-playback-fixes.py

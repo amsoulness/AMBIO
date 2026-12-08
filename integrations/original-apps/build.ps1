@@ -23,6 +23,12 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Default settings integration failed.' }
     & python (Join-Path $PSScriptRoot 'ambio-branding.py')
     if ($LASTEXITCODE -ne 0) { throw 'AMBIO branding integration failed.' }
+    & python (Join-Path $PSScriptRoot 'ringtone-fix.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Ringtone integration failed.' }
+    & python (Join-Path $PSScriptRoot 'reported-bugs.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Reported bug fixes failed.' }
+    & python (Join-Path $PSScriptRoot 'watch-playback-fixes.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Watch playback integration failed.' }
     & '.\.ambient-build\synkplay\kotlin.bat' build -m shared -p android -v release --project-dir '.ambient-build/synkplay'
     if ($LASTEXITCODE -ne 0) { throw 'Original Synkplay library build failed.' }
     & python (Join-Path $PSScriptRoot 'package-watch.py')

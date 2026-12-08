@@ -12,6 +12,7 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
         b'Lcom/aslns/ambientnoise/CombinedLauncherActivity;',
         b'Lcom/aslns/ambientnoise/AmbientDefaultSettings;',
         b'Lcom/aslns/ambientnoise/AmbientDefaultPreferences;',
+        b'Lcom/aslns/ambientnoise/ApplyRingtoneActivity;',
         b'Lecho/music/iad1tya/MainActivity;',
         b'Lecho/music/iad1tya/ui/component/AmbientPlayShape;',
         b'Lecho/music/iad1tya/playback/AmbientPlaybackNotification;',
