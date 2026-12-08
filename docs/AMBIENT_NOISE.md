@@ -23,3 +23,9 @@ No phone is connected. Required checks after building: install and cold start; o
 The lossless and 320kbps services are independent upstream servers. Keeping their sources in this repository does not mean they run inside Android. Echo's existing extension configuration remains the route to compatible deployed services. No working embedded extension integration is claimed yet.
 
 Windows and Android TV are deferred. Echo Desktop remains pinned for that future work.
+
+## Supplied APK reference check
+
+EchoMusic.apk is Echo 1.4.11, matching the pinned music source. The supplied Synkplay full universal APK is 0.27.0; the integration uses the pinned 0.27.1 source. Both require API 26, contain four native ABIs, and passed apksigner verification. Neither has been installed in this environment.
+
+The apps bundle different FFmpeg builds under identical native library filenames. `isolate-mpv.py` renames mpv's FFmpeg and C++ runtime libraries and updates ELF SONAME/NEEDED entries to prevent Android linker collisions. Runtime mpv and Echo conversion checks are required on a device after this packaging change.

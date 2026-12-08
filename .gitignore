@@ -84,3 +84,4 @@ node_modules/
 # Combined Android build tooling.
 !integrations/original-apps/package-watch.py
 artifacts/
+!integrations/original-apps/isolate-mpv.py

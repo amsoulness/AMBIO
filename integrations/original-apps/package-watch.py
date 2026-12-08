@@ -4,6 +4,8 @@ import re
 import shutil
 import tomllib
 import xml.etree.ElementTree as ET
+import io
+import zipfile
 
 root = Path(__file__).resolve().parents[2]
 watch = root / '.ambient-build/synkplay'
@@ -36,6 +38,16 @@ aars = [p for p in aars if 'shared' in str(p)]
 if not aars:
     raise SystemExit('Build the original Synkplay shared Android library first; no AAR found.')
 aar = max(aars, key=lambda p: p.stat().st_mtime)
+with zipfile.ZipFile(aar) as archive:
+    classes = set()
+    for name in archive.namelist():
+        if name.endswith('.jar'):
+            with zipfile.ZipFile(io.BytesIO(archive.read(name))) as jar:
+                classes.update(jar.namelist())
+    for required in ('app/SyncplayActivity.class', 'app/AmbientWatchInitializer.class',
+                     'app/server/SyncplayServerService.class', 'app/player/SyncplayMediaSessionService.class'):
+        if required not in classes:
+            raise SystemExit(f'Incomplete watch library: missing {required}')
 target = root / '.ambient-build/maven/com/aslns/ambientnoise/synkplay-android/0.27.1'
 target.mkdir(parents=True, exist_ok=True)
 shutil.copy2(aar, target / 'synkplay-android-0.27.1.aar')

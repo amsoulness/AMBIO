@@ -7,7 +7,7 @@ $utf8 = [Text.UTF8Encoding]::new($false)
 New-Item -ItemType Directory -Path $generated -Force | Out-Null
 function Write-Utf8([string]$path, [string]$content) { [IO.File]::WriteAllText($path, $content, $utf8) }
 function Replace-Exactly([string]$path, [string]$before, [string]$after) {
-    $content = [IO.File]::ReadAllText($path)
+    $content = [IO.File]::ReadAllText($path).Replace("`r`n", "`n")
     if ($content.Contains($after)) { return }
     if (-not $content.Contains($before)) { throw "Integration patch no longer matches: $path" }
     Write-Utf8 $path ($content.Replace($before, $after))
@@ -43,11 +43,21 @@ Replace-Exactly $settingsFile '        google()' $repositories
 $appBuild = Join-Path $echoRoot 'app/build.gradle.kts'
 Replace-Exactly $appBuild 'applicationId = vivoIslandPackage ?: "echo.music.iad1tya"' 'applicationId = "com.aslns.ambientnoise"'
 Replace-Exactly $appBuild 'applicationIdSuffix = if (vivoIslandPackage == null) ".debug" else null' 'applicationIdSuffix = null'
+Replace-Exactly $appBuild 'val hasGoogleServicesConfig = file("google-services.json").exists() && vivoIslandPackage == null' 'val hasGoogleServicesConfig = false // Ambient FOSS builds do not use the upstream Firebase project.'
+Replace-Exactly $appBuild ('create("universal") {' + $nl) ('create("universal") {' + $nl + '      ndk { abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a", "x86_64")) }' + $nl)
+Replace-Exactly $appBuild '  compileSdk = 37' ('  compileSdk = 37' + $nl + '  compileSdkMinor = 2')
 $content = [IO.File]::ReadAllText($appBuild)
 if (-not $content.Contains('com.aslns.ambientnoise:synkplay-android')) {
     $content += $nl + 'dependencies {' + $nl + '  implementation("com.aslns.ambientnoise:synkplay-android:0.27.1")' + $nl + '}' + $nl
 }
 Write-Utf8 $appBuild $content
+$compatibility = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'compatibility.gradle.kts'))
+Add-Content -LiteralPath $appBuild -Value $compatibility
+$paintFile = Join-Path $echoRoot 'app/src/main/kotlin/com/music/echo/ui/component/backdrop/internal/Paint.kt'
+Replace-Exactly $paintFile 'import androidx.compose.ui.graphics.Paint' ('import androidx.compose.ui.graphics.Paint' + $nl + 'import androidx.compose.ui.graphics.nativePaint')
+Replace-Exactly $paintFile '.asFrameworkPaint()' '.nativePaint'
+$notificationFile = Join-Path $echoRoot 'app/src/main/kotlin/com/music/echo/echomusic/updater/downloadmanager/EchoNotificationProvider.kt'
+Replace-Exactly $notificationFile '  override fun createNotification(' ('  override fun getNotificationChannelInfo(): MediaNotification.Provider.NotificationChannelInfo =' + $nl + '    defaultProvider.getNotificationChannelInfo()' + $nl + $nl + '  override fun createNotification(')
 $appFile = Join-Path $echoRoot 'app/src/main/kotlin/com/music/echo/App.kt'
 Replace-Exactly $appFile '    AppContextHolder.initialize(this)' ('    app.AmbientWatchInitializer.initialize(this)' + $nl + '    AppContextHolder.initialize(this)')
 $launcherDirectory = Join-Path $echoRoot 'app/src/main/kotlin/com/aslns/ambientnoise'
@@ -130,6 +140,10 @@ $category = $manifest.CreateElement('category'); $category.SetAttribute('name', 
 [void]$filter.AppendChild($action); [void]$filter.AppendChild($category)
 [void]$launcher.AppendChild($filter); [void]$application.AppendChild($launcher)
 $application.SetAttribute('label', $android, 'Ambient Noise by Aslns')
+$toolsNs = 'http://schemas.android.com/tools'
+$existing = $application.GetAttribute('replace', $toolsNs)
+$merged = (@($existing.Split(',') | Where-Object { $_ }) + 'android:label' | Select-Object -Unique) -join ','
+[void]$application.SetAttribute('replace', $toolsNs, $merged)
 $manifest.Save($manifestPath)
 if ($AndroidSdk) {
     $sdkPath = [IO.Path]::GetFullPath($AndroidSdk).Replace('\', '/')

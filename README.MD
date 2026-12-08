@@ -6,7 +6,7 @@ Android app combining the original Echo Music interface and the original Synkpla
 
 ## Build the combined original-app version
 
-Requirements: Windows, JDK 21, Python 3.11+, Git, Android SDK with accepted licenses. The upstream toolchain downloads its additional tools.
+Requirements: Windows, JDK 21, Python 3.11+ with `lief` (`python -m pip install lief==1.0.0`), Git, Android SDK with accepted licenses. The upstream toolchain downloads its additional tools.
 
 ```powershell
 git submodule update --init upstream/echo-android upstream/synkplay

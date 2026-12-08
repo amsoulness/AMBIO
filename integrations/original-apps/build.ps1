@@ -11,6 +11,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Original Synkplay library build failed.' }
     & python (Join-Path $PSScriptRoot 'package-watch.py')
     if ($LASTEXITCODE -ne 0) { throw 'Watch library packaging failed.' }
+    & python (Join-Path $PSScriptRoot 'isolate-mpv.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Native library isolation failed.' }
     & '.\.ambient-build\echo\gradlew.bat' -p '.ambient-build/echo' :app:assembleUniversalFossDebug --console=plain
     if ($LASTEXITCODE -ne 0) { throw 'Combined Android build failed.' }
     $apk = Get-ChildItem '.ambient-build/echo/app/build/outputs/apk' -Filter '*.apk' -Recurse |
