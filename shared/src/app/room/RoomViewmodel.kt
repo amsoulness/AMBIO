@@ -85,6 +85,7 @@ class RoomViewmodel(
     private val engineOverride: PlayerEngine? = null,
     private val transportOverride: ((RoomViewmodel) -> NetworkManager)? = null,
     val sessionTap: SessionTap? = null,
+    val musicMode: Boolean = false,
 ) : ViewModel() {
 
     /************ Managers ***************/

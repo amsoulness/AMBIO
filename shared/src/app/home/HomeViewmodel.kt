@@ -4,6 +4,7 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.Screen
+import app.music.MusicTrack
 import app.home.components.UpdateCheckController
 import app.home.components.latestRelease
 import app.protocol.resolveServerEndpoint
@@ -28,11 +29,11 @@ class HomeViewmodel(val backStack: SnapshotStateList<Screen>) : ViewModel() {
      * The room goes on the back stack first, so the home screen already knows it is leaving when
      * the saved join reaches its recent rooms.
      */
-    suspend fun joinRoom(joinConfig: JoinConfig?, startMedia: DroppedMedia? = null) {
+    suspend fun joinRoom(joinConfig: JoinConfig?, startMedia: DroppedMedia? = null, music: MusicTrack? = null, musicQueue: List<MusicTrack> = emptyList()) {
         // Asked here, before the room covers the screen. A refusal does not stop the join: the
         // room says why its connection fails.
         joinConfig?.let { LocalNetworkAccess.ensure(LocalNetworkAccess.Purpose.Join, resolveServerEndpoint(it.ip).dialHost) }
-        withContext(Dispatchers.Main) { backStack.add(Screen.Room(joinConfig, startMedia)) }
+        withContext(Dispatchers.Main) { backStack.add(Screen.Room(joinConfig, startMedia, music, musicQueue)) }
         withContext(ioDispatcher) { joinConfig?.save() }
     }
 

@@ -2,6 +2,7 @@ package app
 
 import androidx.navigation3.runtime.NavKey
 import app.home.JoinConfig
+import app.music.MusicTrack
 import app.theme.SaveableTheme
 import app.uicomponents.DroppedMedia
 import kotlinx.serialization.Serializable
@@ -26,7 +27,7 @@ sealed interface Screen : NavKey {
      *   home screen.
      */
     @Serializable
-    data class Room(val joinConfig: JoinConfig?, val startMedia: DroppedMedia? = null) : Screen
+    data class Room(val joinConfig: JoinConfig?, val startMedia: DroppedMedia? = null, val music: MusicTrack? = null, val musicQueue: List<MusicTrack> = emptyList()) : Screen
 
     /**
      * The theme editor. [themeToEdit] is the custom theme to edit, or null to start a new theme

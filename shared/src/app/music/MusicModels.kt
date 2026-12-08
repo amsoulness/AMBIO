@@ -12,6 +12,7 @@ data class MusicTrack(
     val artworkURL: String = "",
     val sourceUrl: String = "",
     val pageUrl: String = "",
+    val sourceQuality: String = "HIGH",
 )
 
 @Serializable

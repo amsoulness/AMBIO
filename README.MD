@@ -1,37 +1,35 @@
 # Ambient Noise by Aslns
 
-One application for music and synchronized watch-together on Android, Android TV and Windows.
+Android app combining the original Echo Music interface and the original Synkplay watch-together interface under one launcher.
 
-This repository contains an early implementation based on Synkplay. It adds a Music tab,
-a saved-track Library, and connections to Echo-compatible 320 kbps and lossless servers.
-Watch together retains the upstream Syncplay rooms, chat, shared playlists and native players.
+**Work in progress:** the Synkplay Android library builds successfully. The merged Echo APK is undergoing dependency and build verification. No combined-app release has been verified on a physical phone yet.
 
-**Status: in development. This is not a complete port of Echo Music.** There are no verified
-Ambient Noise installers yet. Dedicated music queues, lyrics, offline music downloads, Echo
-Connect and account integrations remain to be built. See [implementation status and build
-instructions](docs/AMBIENT_NOISE.md) for the exact scope.
+## Build the combined original-app version
 
-## Development
-
-On Windows:
+Requirements: Windows, JDK 21, Python 3.11+, Git, Android SDK with accepted licenses. The upstream toolchain downloads its additional tools.
 
 ```powershell
-.\kotlin.bat run -m desktopApp
-.\kotlin.bat test -m shared -p jvm
-.\kotlin.bat build -m androidApp -p android
+git submodule update --init upstream/echo-android upstream/synkplay
+$env:JAVA_HOME = 'path/to/jdk-21'
+$env:ANDROID_HOME = 'path/to/android-sdk'
+./integrations/original-apps/build.ps1 -OutputDirectory ./artifacts
 ```
 
-On Linux use `./kotlin`. The wrapper downloads the required JDK and toolchain.
-The same Android APK targets both phones and Android TV.
-The manual **Ambient Noise builds** workflow checks the code and builds Android and Windows packages.
+The build exports pinned upstream sources into ignored `.ambient-build/`, adds a shared launcher and initializes both apps, builds the original Synkplay Android library, then links it into the original Echo Android app. Original repositories remain unchanged. Debug APKs are for testing.
 
-## Credits and license
+The root Kotlin app is an earlier integration experiment and is **not** the requested combined-original-app release. Use the build command above.
 
-Based on [Synkplay](https://github.com/yuroyami/syncplay-mobile) by yuroyami and contributors.
-Licensed under [AGPL-3.0](LICENSE) with the retained [app-store exception](APP_STORE_EXCEPTION.md).
-Original copyright notices and the [upstream README](docs/SYNKPLAY_README.md) are preserved.
+## Sources and extensions
 
-Music features are inspired by [Echo Music](https://github.com/EchoMusicApp/Echo-Music).
-The extension client follows the public [320 kbps](https://github.com/EchoMusicApp/320kbs-extension)
-and [lossless](https://github.com/EchoMusicApp/lossless-extension) server protocols.
-This is an independent project and is not an official Echo Music or Synkplay release.
+All five requested repositories are pinned in `upstream/`: Echo Android, Echo Desktop, Synkplay, 320kbps extension and lossless extension. Echo Desktop is retained as a reference for the deferred Windows version; desktop code is not embedded in the Android APK. The extension repositories are separate source services, not Android libraries. Run their existing tests and development adapters with:
+
+```powershell
+npm install
+npm run sources:test:320
+npm run sources:test:lossless
+npm run sources:dev
+```
+
+See `integrations/servers` for the local service adapters. Their endpoints must be reachable from the phone for extension playback; `127.0.0.1` on a computer is not the phone.
+
+Upstream licenses and attribution remain in their repositories and `LICENSES/`. No ownership of upstream code or artwork is claimed. Android TV and Windows are deferred.

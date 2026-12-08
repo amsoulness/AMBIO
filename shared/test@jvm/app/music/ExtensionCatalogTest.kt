@@ -9,6 +9,25 @@ import kotlin.test.assertFailsWith
 
 class ExtensionCatalogTest {
     @Test
+    fun `the original 320 kbps server can be recognized without a manifest`() = runBlocking {
+        val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
+        server.createContext("/manifest.json") { exchange ->
+            exchange.sendResponseHeaders(404, -1)
+            exchange.close()
+        }
+        server.createContext("/swagger") { exchange ->
+            val body = """{"info":{"title":"JioSaavn API"}}""".toByteArray()
+            exchange.sendResponseHeaders(200, body.size.toLong())
+            exchange.responseBody.use { it.write(body) }
+        }
+        server.start()
+        try {
+            val catalog = ExtensionCatalog(MusicSource("Saavn", "http://127.0.0.1:${server.address.port}"))
+            assertEquals("JioSaavn 320 kbps", catalog.verify())
+        } finally { server.stop(0) }
+    }
+
+    @Test
     fun `extension manifest search and playback use the provider prefix`() = runBlocking {
         val requests = mutableListOf<String>()
         val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
@@ -42,7 +61,7 @@ class ExtensionCatalogTest {
     }
 
     @Test
-    fun `a non-addon server is not accepted`() = runBlocking {
+    fun `a non-addon server is not accepted`(): Unit = runBlocking {
         val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
         server.createContext("/manifest.json") { exchange ->
             val body = """{"name":"Not an addon","resources":[]}""".toByteArray()

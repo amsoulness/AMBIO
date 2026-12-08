@@ -38,6 +38,10 @@ import app.uicomponents.controls.Field
 import app.uicomponents.controls.SecondaryAction
 import app.uicomponents.controls.Text
 import app.utils.ExitRoomMode
+import androidx.compose.runtime.CompositionLocalProvider
+import app.theme.LocalPalette
+import app.theme.LocalSurfacePalette
+import app.theme.LocalType
 
 @Composable
 fun AmbientHome(home: HomeViewmodel) {
@@ -45,33 +49,24 @@ fun AmbientHome(home: HomeViewmodel) {
     val music = viewModel { MusicViewmodel() }
     val state by music.state.collectAsState()
     var tab by rememberSaveable { mutableStateOf(0) }
-    val firstTab = remember { FocusRequester() }
-    val tabs = listOf(strings.ambientMusic, strings.ambientLibrary, strings.ambientWatch, strings.ambientSources)
+    val watchPalette = LocalPalette.current
+    val watchType = LocalType.current
 
     LaunchedEffect(Unit) {
         PendingJoin.waiting.collect { if (it != null) tab = 2 }
     }
 
-    Column(Modifier.fillMaxSize().windowInsetsPadding(LocalWindowControls.current)) {
-        Column(Modifier.fillMaxWidth().padding(Space.gutter), verticalArrangement = Arrangement.spacedBy(Space.gap)) {
-            Text(strings.ambientTitle, style = Type.display)
-            Text(strings.ambientSubtitle)
-            LazyRow(Modifier.fillMaxWidth().arrowEntersAt(firstTab), horizontalArrangement = Arrangement.spacedBy(Space.gap)) {
-                items(tabs.withIndex().toList()) { item ->
-                    val modifier = if (item.index == 0) Modifier.focusRequester(firstTab) else Modifier
-                    if (tab == item.index) AccentAction(item.value, { tab = item.index }, modifier)
-                    else SecondaryAction(item.value, { tab = item.index }, modifier)
-                }
-            }
-        }
-        Box(Modifier.weight(1f)) {
+    EchoMusicSurface {
+    AmbientShell(tab, { tab = it }) {
             when (tab) {
                 0 -> MusicSearch(state, music, home)
                 1 -> MusicTracks(state.library.favorites, state, music, home, strings.ambientEmptyLibrary)
-                2 -> HomeScreenUI(home)
+                2 -> CompositionLocalProvider(LocalPalette provides watchPalette, LocalSurfacePalette provides watchPalette, LocalType provides watchType) {
+                    HomeScreenUI(home)
+                }
                 3 -> MusicSources(state, music)
             }
-        }
+    }
     }
 }
 
@@ -104,18 +99,9 @@ private fun MusicTracks(tracks: List<MusicTrack>, state: MusicState, music: Musi
         if (state.message.isNotBlank()) item { Text(state.message) }
         if (tracks.isEmpty()) item { Text(empty, Modifier.padding(vertical = 18.dp)) }
         items(tracks, key = { "${it.sourceUrl}|${it.id}" }) { track ->
-            Column(Modifier.fillMaxWidth().padding(vertical = Space.gapTight), verticalArrangement = Arrangement.spacedBy(Space.gapTight)) {
-                Text(track.title, style = Type.label, maxLines = 2)
-                Text(listOf(track.artist, track.album).filter { it.isNotBlank() }.joinToString(" / "), maxLines = 2)
-                Row(horizontalArrangement = Arrangement.spacedBy(Space.gap)) {
-                    AccentAction(strings.play, {
-                        music.play(track) { home.joinRoom(null, DroppedMedia.Link(it)) }
-                    }, Modifier.weight(1f))
-                    val saved = state.library.favorites.any { sameTrack(it, track) }
-                    SecondaryAction(if (saved) strings.ambientUnsave else strings.save,
-                        { music.toggleFavorite(track) }, Modifier.weight(1f), enabled = state.ready)
-                }
-            }
+            AmbientTrackRow(track, state.library.favorites.any { sameTrack(it, track) },
+                onPlay = { music.play(track) { home.joinRoom(null, DroppedMedia.Link(it), track, tracks) } },
+                onSave = { if (state.ready) music.toggleFavorite(track) })
         }
     }
 }

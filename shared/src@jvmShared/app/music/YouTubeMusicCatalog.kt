@@ -6,6 +6,7 @@ import kotlinx.coroutines.withContext
 import org.schabi.newpipe.extractor.ServiceList
 import org.schabi.newpipe.extractor.stream.StreamInfo
 import org.schabi.newpipe.extractor.stream.StreamInfoItem
+import com.music.echo.metadata.cleaner.ApiText
 
 actual val platformMusicCatalog: MusicCatalog? = YouTubeMusicCatalog
 
@@ -15,8 +16,9 @@ internal object YouTubeMusicCatalog : MusicCatalog {
         val search = ServiceList.YouTube.getSearchExtractor("$query music")
         search.fetchPage()
         search.initialPage.items.filterIsInstance<StreamInfoItem>().map {
-            MusicTrack(id = it.url, title = it.name, artist = it.uploaderName.orEmpty(),
-                duration = it.duration.coerceAtLeast(0), pageUrl = it.url)
+            MusicTrack(id = it.url, title = ApiText.clean(it.name), artist = ApiText.clean(it.uploaderName.orEmpty()),
+                duration = it.duration.coerceAtLeast(0), pageUrl = it.url,
+                artworkURL = it.thumbnails.lastOrNull()?.url.orEmpty())
         }
     }
 

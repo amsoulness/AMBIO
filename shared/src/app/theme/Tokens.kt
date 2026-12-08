@@ -65,6 +65,40 @@ object Radius {
     val panelShape = RoundedCornerShape(panel)
 }
 
+object AmbientShape {
+    val cover = RoundedCornerShape(24.dp)
+    val pill = RoundedCornerShape(28.dp)
+}
+
+/** Echo-inspired music type roles, independent of the watch-together controls. */
+object AmbientType {
+    val title = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Bold)
+    val section = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
+    val track = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 20.sp, lineHeight = 24.sp)
+    val body = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 17.sp, lineHeight = 22.sp)
+    val footnote = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 13.sp, lineHeight = 16.sp)
+    val caption = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = 11.sp, lineHeight = 14.sp, fontWeight = FontWeight.Medium)
+}
+
+fun Palette.ambient(): Palette {
+    val background = if (isDark) Color(0xFF171312) else Color(0xFFFFF8F6)
+    val foreground = if (isDark) Color(0xFFF5DEDA) else Color(0xFF3C302F)
+    val pink = if (isDark) Color(0xFFFFB4A8) else Color(0xFF97534A)
+    return copy(
+        ground = background,
+        panel = if (isDark) Color(0xFF302321) else Color(0xFFFBE7E3),
+        ink = foreground,
+        inkDim = if (isDark) Color(0xFFCCB9B4) else Color(0xFF746461),
+        inkFaint = foreground.copy(alpha = 0.42f),
+        rule = if (isDark) Color(0xFF5C4641) else Color(0xFFE4CECA),
+        accent = pink,
+        accentSeed = pink,
+        brandField = listOf(pink, pink, pink),
+        videoField = listOf(pink, pink, pink),
+        trackOff = foreground.copy(alpha = 0.18f),
+    )
+}
+
 /** Animation timing: three durations, one easing curve and one spring. */
 object Motion {
     const val quickMs = 120

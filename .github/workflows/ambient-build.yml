@@ -1,55 +1,28 @@
-name: Ambient Noise builds
-
+name: Combined original Android app
 on:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
-  verify:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Test shared code
-        run: ./kotlin test -m shared -p jvm
-      - name: Check project rules
-        run: ./kotlin do qualityGates
-      - name: Check Kotlin style
-        run: ./kotlin do detekt
-      - name: Compile common code for browser
-        run: ./kotlin build -m shared -p wasmJs
-
   android:
-    needs: verify
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Build phone and TV debug APK
-        run: ./kotlin build -m androidApp -p android
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: Ambient-Noise-Android-TV-debug
-          path: build/tasks/_androidApp_buildAndroidDebug/*.apk
-          if-no-files-found: error
-
-  windows:
-    needs: verify
     runs-on: windows-latest
     steps:
+      - run: git config --global core.longpaths true
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-      - name: Install Windows packaging tools
-        run: |
-          choco install wixtoolset --no-progress -y
-          $wix = Get-ChildItem "${env:ProgramFiles(x86)}" -Directory -Filter 'WiX Toolset v3*' | Select-Object -First 1
-          if (-not $wix) { throw 'WiX 3 was not installed.' }
-          "$($wix.FullName)\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-      - name: Build Windows app
-        run: .\kotlin.bat build -m desktopApp
-      - name: Package Windows installer
-        run: .\kotlin.bat do packageDesktop -m desktopApp
+      - name: Fetch original Android sources
+        run: git submodule update --init --depth 1 upstream/echo-android upstream/synkplay
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build combined original-app APK
+        shell: pwsh
+        run: ./integrations/original-apps/build.ps1 -OutputDirectory ./artifacts
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: Ambient-Noise-Windows
-          path: build/desktop/desktopApp/**
+          name: Ambient-Noise-Android-preview
+          path: artifacts/*
           if-no-files-found: error

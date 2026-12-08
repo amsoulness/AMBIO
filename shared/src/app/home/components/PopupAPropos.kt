@@ -132,7 +132,7 @@ object PopupAPropos {
         if (head == StoryHead.Beside) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Space.gap)) {
                 SynkplayLogo(modifier = Modifier.size(52.dp))
-                Column {
+                Column(Modifier.weight(1f)) {
                     SyncplayishText(string = appName, size = 24f)
                     Text(text = tagline, style = Type.value, color = platform.color)
                 }

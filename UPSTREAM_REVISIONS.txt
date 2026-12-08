@@ -1,8 +1,5 @@
-syncplay-mobile (source foundation): 2898aa0a14f404a7c73fed2fe2f399deab3f3a07
-https://github.com/yuroyami/syncplay-mobile
-
-Echo repositories are protocol and feature references, not embedded source dependencies:
-https://github.com/EchoMusicApp/Echo-Music
-https://github.com/EchoMusicApp/320kbs-extension
-https://github.com/EchoMusicApp/lossless-extension
-https://github.com/EchoMusicApp/Desktop
+ f45eff0e6c5c2e22396d20a9fedc6ae6b0e8ee0b upstream/320kbps-extension (heads/main)
+ 1be767ce012f9d166781c2588d337c43dc2604d8 upstream/echo-android (heads/main)
+ 6e76cc51b32236dcf4bcfd0d47debe6cb63211db upstream/echo-desktop (v1.1.0)
+ 475fbd5dab2cab14b407487d5a7c101af132fb2c upstream/lossless-extension (heads/main)
+ 2898aa0a14f404a7c73fed2fe2f399deab3f3a07 upstream/synkplay (heads/master)

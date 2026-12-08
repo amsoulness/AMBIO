@@ -369,7 +369,7 @@ class RoomUiStateManager(val viewmodel: RoomViewmodel) : AbstractManager(viewmod
     }
 
     private fun keepsSound(): Boolean = keepsSoundAway(
-        settingOn = Preferences.KEEP_SOUND_AWAY.value(),
+        settingOn = Preferences.KEEP_SOUND_AWAY.value() || viewmodel.musicMode,
         platformSupports = supportsBackgroundSound,
         hasMedia = viewmodel.media != null,
         playerReady = viewmodel.playerManager.isPlayerReady.value,
@@ -474,7 +474,7 @@ class RoomUiStateManager(val viewmodel: RoomViewmodel) : AbstractManager(viewmod
                 connected,
                 visibleState,
             ) { on, media, ready, online, shown ->
-                shown && keepsSoundAway(on, true, media != null, ready, online)
+                shown && keepsSoundAway(on || viewmodel.musicMode, true, media != null, ready, online)
             }.distinctUntilChanged().collect { platformCallback.backgroundSoundReady(it) }
         }
     }

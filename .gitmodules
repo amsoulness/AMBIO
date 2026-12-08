@@ -1,0 +1,15 @@
+[submodule "upstream/echo-android"]
+	path = upstream/echo-android
+	url = https://github.com/EchoMusicApp/Echo-Music.git
+[submodule "upstream/echo-desktop"]
+	path = upstream/echo-desktop
+	url = https://github.com/EchoMusicApp/Desktop.git
+[submodule "upstream/320kbps-extension"]
+	path = upstream/320kbps-extension
+	url = https://github.com/EchoMusicApp/320kbs-extension.git
+[submodule "upstream/lossless-extension"]
+	path = upstream/lossless-extension
+	url = https://github.com/EchoMusicApp/lossless-extension.git
+[submodule "upstream/synkplay"]
+	path = upstream/synkplay
+	url = https://github.com/yuroyami/syncplay-mobile.git

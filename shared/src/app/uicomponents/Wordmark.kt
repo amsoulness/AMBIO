@@ -12,6 +12,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.theme.palette
+import app.theme.AutoSize
+import app.uicomponents.controls.FontSizeRange
 
 /**
  * The wordmark: the brand name in the brand font, in ink. The logo beside it carries the colour.
@@ -28,12 +30,13 @@ fun SyncplayishText(
 ) {
     val ink = palette.ink
     val fontSize = with(LocalDensity.current) { size.dp.toSp() }
-    val base = TextStyle(fontFamily = FontFamily(syncplayFont), fontSize = fontSize, letterSpacing = fontSize * 0.02f)
+    val base = TextStyle(fontFamily = FontFamily.SansSerif, fontSize = fontSize, letterSpacing = fontSize * 0.02f)
     Text(
         modifier = modifier.wrapContentWidth(),
         text = string,
         textAlign = textAlign,
         maxLines = 1,
+        autoSize = FontSizeRange(fontSize, AutoSize.readableFloor),
         style = if (colorStops == null) base.copy(color = ink) else base.copy(brush = Brush.horizontalGradient(colorStops)),
     )
 }

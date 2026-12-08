@@ -1,0 +1,15 @@
+{
+  "name": "ambient-noise-by-aslns",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": ["upstream/320kbps-extension", "upstream/lossless-extension"],
+  "scripts": {
+    "sources:dev": "tsx --tsconfig integrations/servers/tsconfig.json integrations/servers/run.ts",
+    "sources:test:320": "npm run test:echo --workspace saavn-extension",
+    "sources:test:lossless": "npm test --workspace lossless-extension"
+  },
+  "dependencies": { "@hono/node-server": "^1.14.0" },
+  "devDependencies": { "tsx": "^4.23.15", "@types/node": "^22.20.5" },
+  "engines": { "node": ">=22.12" }
+}

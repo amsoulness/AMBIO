@@ -75,3 +75,8 @@ docs/superpowers/
 # The iOS handler tests (swift test)
 iosApp/NioHandlerTests/.build/
 iosApp/NioHandlerTests/.swiftpm/
+
+# Ambient Noise local servers and dependencies.
+node_modules/
+.ambient-local/
+.ambient-build/

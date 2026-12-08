@@ -178,10 +178,11 @@ val LocalRoomRailFocus = compositionLocalOf<FocusRequester?> { null }
  * the video, the HUD on the [RoomFrame] docks (the areas that hold the controls), and the notices.
  */
 @Composable
-fun RoomScreenUI(viewmodel: RoomViewmodel) {
+fun RoomScreenUI(viewmodel: RoomViewmodel, music: app.music.MusicTrack? = null, musicQueue: List<app.music.MusicTrack> = emptyList()) {
     // The room opens in the stored view, and the full-screen key turns it (#249).
     // The layout follows the window shape, so a portrait window gets the tall layout.
-    EnterRoomMode(RoomOrientation.of(ROOM_ORIENTATION.watchPref().value).rotation)
+    if (music == null) EnterRoomMode(RoomOrientation.of(ROOM_ORIENTATION.watchPref().value).rotation)
+    else app.utils.ExitRoomMode()
 
     val soloMode = remember { viewmodel.isSoloMode }
     val hasVideo by viewmodel.playerManager.hasVideo.collectAsState(initial = false)
@@ -296,6 +297,7 @@ fun RoomScreenUI(viewmodel: RoomViewmodel) {
                         Box(Modifier.align(Alignment.BottomStart).padding(Space.gapTight)) { FadingMessageLayout() }
                     }
                     lockedMode -> RoomUnlockableLayout()
+                    music != null -> app.music.MusicPlayerPanel(viewmodel, music, musicQueue)
                     else -> RoomHud(viewmodel, soloMode, hasVideo, tall, railHorizontal, portrait, initialFocusRequester, mainBoxTop)
                 }
 

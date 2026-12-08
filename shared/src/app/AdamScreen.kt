@@ -45,6 +45,7 @@ import app.theme.Palette
 import app.theme.SaveableTheme
 import app.theme.ThemeCreatorScreenUI
 import app.theme.TypeRoles
+import app.theme.ambient
 import androidx.compose.foundation.background
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.Box
@@ -193,7 +194,7 @@ fun AdamScreen(onGlobalViewmodel: (SyncplayViewmodel) -> Unit) {
                             key = "room_viewmodel",
                             modelClass = RoomViewmodel::class,
                             factory = viewModelFactory {
-                                initializer { RoomViewmodel(joinConfig = room.joinConfig, backStack = globalviewmodel.backstack, startMedia = room.startMedia) }
+                                initializer { RoomViewmodel(joinConfig = room.joinConfig, backStack = globalviewmodel.backstack, startMedia = room.startMedia, musicMode = room.music != null) }
                             }
                         )
 
@@ -204,7 +205,9 @@ fun AdamScreen(onGlobalViewmodel: (SyncplayViewmodel) -> Unit) {
                         CompositionLocalProvider(
                             LocalRoomViewmodel provides viewmodel
                         ) {
-                            RoomScreenUI(viewmodel)
+                            if (room.music != null) app.music.EchoMusicSurface {
+                                RoomScreenUI(viewmodel, room.music, room.musicQueue)
+                            } else RoomScreenUI(viewmodel)
                         }
                     }
 

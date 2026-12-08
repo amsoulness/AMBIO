@@ -8,6 +8,15 @@ import com.materialkolor.PaletteStyle
 val defaultTheme: SaveableTheme
     get() = TRINITY
 
+val AMBIENT_DARK = SaveableTheme(
+    name = "Ambient Dark",
+    primaryColor = Color(0xFFFF375F).toArgb(),
+    secondaryColor = Color(0xFFFF375F).toArgb(),
+    tertiaryColor = Color(0xFFFF375F).toArgb(),
+    isDark = true,
+    isAMOLED = true,
+)
+
 /** The default theme: the Trinity brand colors (ultraviolet, orchid, coral) seed a dark scheme. */
 val TRINITY = SaveableTheme(
     name = "Violet",

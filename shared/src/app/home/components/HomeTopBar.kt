@@ -47,6 +47,8 @@ import app.uicomponents.controls.GlyphButton
 import app.uicomponents.controls.Rule
 import app.uicomponents.controls.SettingsGlyph
 import app.uicomponents.controls.Text
+import app.uicomponents.controls.FontSizeRange
+import app.theme.AutoSize
 import app.utils.appName
 
 /**
@@ -72,22 +74,23 @@ fun HomeTopBar(viewmodel: HomeViewmodel) {
             val logoSource = remember { MutableInteractionSource() }
             Row(
                 modifier = Modifier
+                    .weight(1f)
                     .clip(Radius.controlShape)
                     .clickable(interactionSource = logoSource, indication = null, role = Role.Button) { aboutOpen.value = true }
                     .controlStates(logoSource, Radius.controlShape)
                     .padding(horizontal = Space.gapTight),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                SynkplayLogo(modifier = Modifier.size(40.dp))
-                Spacer(Modifier.width(Space.gap))
-                // The version is plain faint text beside the wordmark, on the same baseline.
-                Row {
-                    SyncplayishText(string = appName, size = 20f, modifier = Modifier.alignByBaseline())
-                    Spacer(Modifier.width(Space.gapTight))
-                    Text("v" + KiteBuildConfig.APP_VERSION, style = Type.value, color = palette.inkFaint, maxLines = 1, modifier = Modifier.alignByBaseline())
+                SynkplayLogo(modifier = Modifier.size(32.dp))
+                Spacer(Modifier.width(Space.gapTight))
+                Column(Modifier.weight(1f)) {
+                    Text(strings.ambientBrand, style = Type.label, maxLines = 1,
+                        autoSize = FontSizeRange(Type.label.fontSize, AutoSize.readableFloor))
+                    Text(strings.ambientByline + " / v" + KiteBuildConfig.APP_VERSION,
+                        style = Type.value, color = palette.inkFaint, maxLines = 1,
+                        autoSize = FontSizeRange(Type.value.fontSize, AutoSize.readableFloor))
                 }
             }
-            Spacer(Modifier.weight(1f))
             GlyphButton(Icons.Outlined.Palette, name = strings.themePopupSelectATheme) { themeOpen = true }
             GlyphButton(SettingsGlyph, name = strings.settingsTitle) { globalViewmodel.backstack.add(Screen.Settings()) }
         }
