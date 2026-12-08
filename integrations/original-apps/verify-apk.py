@@ -10,6 +10,7 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
     for name in (
         b'Lcom/aslns/ambientnoise/CombinedLauncherActivity;',
         b'Lecho/music/iad1tya/MainActivity;',
+        b'Lecho/music/iad1tya/ui/component/AmbientPlayShape;',
         b'Lapp/SyncplayActivity;',
         b'Lapp/player/SyncplayMediaSessionService;',
     ):
