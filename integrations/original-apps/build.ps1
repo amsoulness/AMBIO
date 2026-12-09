@@ -38,6 +38,13 @@ try {
     & python (Join-Path $PSScriptRoot 'brand-sweep.py')
     & python (Join-Path $PSScriptRoot 'video-quality.py')
     if ($LASTEXITCODE -ne 0) { throw 'Display name integration failed.' }
+    & python (Join-Path $PSScriptRoot 'ringtone-download.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Ringtone download integration failed.' }
+    & python (Join-Path $PSScriptRoot 'watch-preview9.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Watch Preview 9 integration failed.' }
+    & python (Join-Path $PSScriptRoot 'headset-pause.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Headset pause setting integration failed.' }
+    & python (Join-Path $PSScriptRoot 'preview-version.py')
     & '.\.ambient-build\synkplay\kotlin.bat' build -m shared -p android -v release --project-dir '.ambient-build/synkplay'
     if ($LASTEXITCODE -ne 0) { throw 'Original Synkplay library build failed.' }
     & python (Join-Path $PSScriptRoot 'package-watch.py')

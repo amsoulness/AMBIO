@@ -104,3 +104,9 @@ __pycache__/
 !integrations/original-apps/room-browser.py
 !integrations/original-apps/brand-sweep.py
 !integrations/original-apps/video-quality.py
+
+!integrations/original-apps/ringtone-download.py
+!integrations/original-apps/watch-preview9.py
+!integrations/original-apps/preview-version.py
+
+!integrations/original-apps/headset-pause.py
