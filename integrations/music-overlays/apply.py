@@ -147,7 +147,7 @@ if 'import echo.music.iad1tya.ui.musicdesign.musicSharedArtwork' not in s:
 s=s.replace('ThumbnailImage(artworkUri = artworkUriToUse?.resize(1200, 1200), cropArtwork = cropAlbumArt)', 'ThumbnailImage(artworkUri = artworkUriToUse?.resize(1200, 1200), cropArtwork = cropAlbumArt, sharedMediaId=if(isCurrentItem)item.mediaId else null)')
 p.write_text(s,encoding='utf-8')
 p=base/'ui/player/MiniPlayer.kt';s=p.read_text(encoding='utf-8')
-if 'musicSharedArtwork(metadata.id' not in s:
+if 'StableMusicArtwork(' not in s and 'musicSharedArtwork(metadata.id' not in s:
  s=s.replace('import androidx.compose.ui.Modifier','import echo.music.iad1tya.ui.musicdesign.musicSharedArtwork\nimport androidx.compose.ui.Modifier',1)
  a=s.index('private fun NewMiniPlayerThumbnail(');b=s.index('\n@Composable',a)
  body=s[a:b].replace('modifier = Modifier.fillMaxSize().clip(CircleShape),','modifier = Modifier.fillMaxSize().musicSharedArtwork(metadata.id,full=false).clip(CircleShape),',1)
@@ -155,7 +155,7 @@ if 'musicSharedArtwork(metadata.id' not in s:
 p.write_text(s,encoding='utf-8')
 
 p=base/'ui/player/MiniPlayer.kt';s=p.read_text(encoding='utf-8')
-s=s.replace('modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(ThumbnailCornerRadius)),','modifier = Modifier.fillMaxSize().musicSharedArtwork(mediaMetadata.id,full=false).clip(RoundedCornerShape(ThumbnailCornerRadius)),',1)
+if 'StableMusicArtwork(' not in s:s=s.replace('modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(ThumbnailCornerRadius)),','modifier = Modifier.fillMaxSize().musicSharedArtwork(mediaMetadata.id,full=false).clip(RoundedCornerShape(ThumbnailCornerRadius)),',1)
 p.write_text(s,encoding='utf-8')
 
 p=base/'ui/player/FloatingMiniPlayer.kt';s=p.read_text(encoding='utf-8')
@@ -235,4 +235,44 @@ p.write_text(s,encoding='utf-8')
 p=base/'ui/player/Player.kt';s=p.read_text(encoding='utf-8')
 if 'MusicArtworkTransition(state) {}' not in s:
  s=s.replace('  BottomSheet(\n    state = state,','  echo.music.iad1tya.ui.musicdesign.MusicArtworkTransition(state) {}\n  BottomSheet(\n    state = state,',1)
+p.write_text(s,encoding='utf-8')
+
+# Persistent image remains visible after shared overlay handoff, even if gates/keys change.
+p=base/'ui/player/Thumbnail.kt';s=p.read_text(encoding='utf-8')
+a=s.index('private fun ThumbnailImage(');b=s.index('\n@Composable',a)
+s=s[:a]+"""private fun ThumbnailImage(artworkUri:String?,sharedMediaId:String?=null,cropArtwork:Boolean,modifier:Modifier=Modifier) {
+ echo.music.iad1tya.ui.musicdesign.StableMusicArtwork(artworkUri,sharedMediaId,true,modifier.fillMaxSize(),if(cropArtwork)ContentScale.Crop else ContentScale.Fit)
+}
+"""+s[b:];p.write_text(s,encoding='utf-8')
+p=base/'ui/player/FloatingMiniPlayer.kt';s=p.read_text(encoding='utf-8')
+if 'model = resolvedArtwork,' in s:
+ a=s.index('      AsyncImage(\n        model = resolvedArtwork,');b=s.index('\n\n      Spacer(',a)
+ s=s[:a]+"""      echo.music.iad1tya.ui.musicdesign.StableMusicArtwork(
+         resolvedArtwork,currentItem?.mediaId ?: mediaMetadata?.id,false,
+         Modifier.size(artSize).clip(RoundedCornerShape(artCornerRadius)))"""+s[b:]
+p.write_text(s,encoding='utf-8')
+p=base/'ui/player/MiniPlayer.kt';s=p.read_text(encoding='utf-8')
+# Replace the two shared mini image endpoints, leaving unrelated image controls unchanged.
+for key in ['metadata.id','mediaMetadata.id']:
+ marker='.musicSharedArtwork('+key+',full=false)'
+ if marker not in s:continue
+ pos=s.index(marker);a=s.rfind('AsyncImage(',0,pos);end=s.index('\n',pos)
+ # balanced parenthesis spans compose call, not a following control.
+ depth=0;b=a
+ for b in range(a+len('AsyncImage'),len(s)):
+  if s[b]=='(':depth+=1
+  elif s[b]==')':
+   depth-=1
+   if depth==0:break
+ call=s[a:b+1]
+ import re
+ model='metadata.thumbnailUrl' if key=='metadata.id' else 'mediaMetadata.thumbnailUrl'
+ modifier=re.search(r'modifier = (.*),\n',call,re.S).group(1).replace(marker,'')
+ canonical='echo.music.iad1tya.LocalPlayerConnection.current?.player?.currentMediaItem?.mediaId ?: '+key
+ s=s[:a]+'echo.music.iad1tya.ui.musicdesign.StableMusicArtwork('+model+','+canonical+',false,modifier='+modifier+')'+s[b+1:]
+p.write_text(s,encoding='utf-8')
+
+# Preserve the legacy mini-player Crop/Fit preference in the persistent-image endpoint.
+p=base/'ui/player/MiniPlayer.kt';s=p.read_text(encoding='utf-8')
+s=s.replace('false,modifier=Modifier.fillMaxSize().clip(RoundedCornerShape(ThumbnailCornerRadius)))','false,modifier=Modifier.fillMaxSize().clip(RoundedCornerShape(ThumbnailCornerRadius)),contentScale=if(cropAlbumArt)ContentScale.Crop else ContentScale.Fit)')
 p.write_text(s,encoding='utf-8')

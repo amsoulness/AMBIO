@@ -1,0 +1,68 @@
+{
+  "ambio_anime_chibi.webp": {
+    "bytes": 68610,
+    "size": [
+      640,
+      640
+    ],
+    "source": "ambio_anime_chibi.png",
+    "alpha": true,
+    "source_sha256": "1dcbf03535f323fed07359cc123dac2c0a10dca7c8e663ff90eced4d869fbdf7",
+    "webp_sha256": "d6d4ae517dd719d5781c671c30f55efb37515e72d64f17b08d03b18081964051"
+  },
+  "ambio_anime_creator_banner.webp": {
+    "bytes": 51398,
+    "size": [
+      1200,
+      675
+    ],
+    "source": "ambio_anime_creator_banner.png",
+    "alpha": false,
+    "source_sha256": "00516b6a238033fc6f72b653f83aed807d30f2a5438813050109e12034c43bee",
+    "webp_sha256": "749971e39775cef413a548b9b57bc109c71b89d73c245fd5a4788cbaa0b48604"
+  },
+  "ambio_anime_empty.webp": {
+    "bytes": 56102,
+    "size": [
+      640,
+      640
+    ],
+    "source": "ambio_anime_empty.png",
+    "alpha": true,
+    "source_sha256": "f99548be2cbc5b36590b0bc4c175b45e7a0061317e3e62b4c65858e307977a1d",
+    "webp_sha256": "a96955d5f9059761b7085de92d5a839873e1114b4c41d95acb35d5f94a45c4b5"
+  },
+  "ambio_anime_hero.webp": {
+    "bytes": 51974,
+    "size": [
+      1200,
+      675
+    ],
+    "source": "ambio_anime_hero.png",
+    "alpha": false,
+    "source_sha256": "833579da1cf0a195865b33f53470608bfbb7d309a175106c4dcec394bf346ff4",
+    "webp_sha256": "fbad610103d0d2b5de6db1b2b9d64189384283e14bdeaa7181e3199a94f27fe2"
+  },
+  "ambio_anime_peek.webp": {
+    "bytes": 43070,
+    "size": [
+      640,
+      427
+    ],
+    "source": "ambio_anime_peek.png",
+    "alpha": true,
+    "source_sha256": "df32caf4510f4e30c2c94e11fa515729abbd626685be00bb45267ad83d25810b",
+    "webp_sha256": "1e1a7005788f33bbee858918cbf243520b76a7f3428fa4fc837d904bf7d1051a"
+  },
+  "ambio_anime_update.webp": {
+    "bytes": 120050,
+    "size": [
+      640,
+      640
+    ],
+    "source": "ambio_anime_update.png",
+    "alpha": true,
+    "source_sha256": "e059ae9a630e9e9f16c8f9870f26be77f61d44bce2bf05c05f252da74e10fcfc",
+    "webp_sha256": "b5f5580d2a128ff40207e5fc6d096df7349cff8085f6f658fc8ce37154de0fb6"
+  }
+}

@@ -6,12 +6,12 @@
   <p>Music and Watch Together, together in one Android app.</p>
   <p>
     <img alt="Android 8.0 and newer" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white"/>
-    <img alt="Test 15" src="https://img.shields.io/badge/Release-Test%2015-FFD52A?style=for-the-badge"/>
+    <img alt="Test 16" src="https://img.shields.io/badge/Release-Test%2016-FFD52A?style=for-the-badge"/>
     <img alt="Kotlin" src="https://img.shields.io/badge/Built%20with-Kotlin-7F52FF?style=for-the-badge&amp;logo=kotlin&amp;logoColor=white"/>
   </p>
   <p>
-    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.15/AMBIO-v0.1.0-test.15.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
-    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.15"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.16/AMBIO-v0.1.0-test.16.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.16"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
     <a href="https://discord.com/users/990879802686840842"><img alt="Discord contact amsoulness" src="https://img.shields.io/badge/Discord-amsoulness-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"/></a>
   </p>
 </div>
@@ -33,8 +33,8 @@ AMBIO has its own identity, logo, opening screen and settings preset. The origin
 
 | Download | Details |
 | --- | --- |
-| **[AMBIO Test 15 APK](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.15/AMBIO-v0.1.0-test.15.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
-| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.15) | Changes, validation and checksum |
+| **[AMBIO Test 15 APK](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.16/AMBIO-v0.1.0-test.16.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
+| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.16) | Changes, validation and checksum |
 | [All releases](https://github.com/amsoulness/AMBIO/releases) | Previous builds and version history |
 
 **Requires Android 8.0 or newer.** Includes `arm64-v8a`, `armeabi-v7a` and `x86_64` native libraries. Android TV and Windows releases are deferred.
@@ -50,7 +50,7 @@ Do not uninstall the previous preview unless you intend to remove its local app 
 
 ## Explore
 
-[Music](#music) | [Watch Together](#watch-together) | [What's new](#whats-new-in-test-14) | [Default settings](#your-default-settings) | [Project status](#project-status) | [Build](#build-from-source) | [Support](#support--feedback) | [Credits](#credits--licenses)
+[Music](#music) | [Watch Together](#watch-together) | [What's new](#whats-new-in-test-16) | [Default settings](#your-default-settings) | [Project status](#project-status) | [Build](#build-from-source) | [Support](#support--feedback) | [Credits](#credits--licenses)
 
 ## Music
 
@@ -98,6 +98,12 @@ The room synchronizes playback state; it does **not** distribute your video file
 
 > [!NOTE]
 > YouTube, Google Drive, network-share playback and long-video stability still need phone testing. Private files, quota limits, site changes and unsupported players can prevent playback. **Test 13 includes an experimental synchronized browser; website compatibility varies.**
+
+## What's new in Test 16
+
+Music artwork now retains a persistent image through transition handoff and metadata gaps. Lyrics options include provider ordering and fresh per-track source selection, translation retries and locale controls. Music gains playback fades, glass notices, a creator hub and a compact anime theme with six supplied images.
+
+See [Test 16 notes](docs/TEST_16.md), [anime assets and controls](docs/AMBIO_ANIME_ASSETS.md), and [Music build preparation](integrations/music-final/README.md). Watch Together remains under its 1,563-file boundary lock. This remains a testing prerelease; new UI motion needs device regression and frame profiling.
 
 ## What's new in Test 15
 

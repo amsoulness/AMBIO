@@ -38,14 +38,22 @@ fun MusicArtworkTransition(state:BottomSheetState,content:@Composable ()->Unit) 
  content()
 }
 
+internal class ArtworkBinding(val modifier:Modifier,val transitionActive:()->Boolean,val matched:()->Boolean)
+
 @Composable
-fun Modifier.musicSharedArtwork(url:String?,full:Boolean):Modifier {
- val binding=LocalArtworkTransition.current?:return this
- if(url.isNullOrBlank())return this
- val sourceActive=LocalArtworkSourceActive.current
+internal fun rememberArtworkBinding(id:String?,full:Boolean):ArtworkBinding? {
+ val binding=LocalArtworkTransition.current?:return null
+ if(id.isNullOrBlank())return null
+ val active=LocalArtworkSourceActive.current
  return with(binding.scope) {
-  this@musicSharedArtwork.sharedElementWithCallerManagedVisibility(
-   rememberSharedContentState(ArtworkKey(url)),visible=binding.full==full && (full || sourceActive),
-   boundsTransform={_,_->spring(dampingRatio=0.94f,stiffness=320f)},renderInOverlayDuringTransition=true)
+  val shared=rememberSharedContentState(ArtworkKey(id))
+  val modifier=Modifier.sharedElementWithCallerManagedVisibility(shared,
+   visible=binding.full==full && (full || active),
+   boundsTransform={_,_->spring(dampingRatio=.94f,stiffness=320f)},renderInOverlayDuringTransition=true)
+  ArtworkBinding(modifier,{binding.scope.isTransitionActive},{shared.isMatchFound})
  }
 }
+
+/** Compatibility only. Persistent artwork must never be governed by shared visibility. */
+@Composable
+fun Modifier.musicSharedArtwork(url:String?,full:Boolean):Modifier=this
