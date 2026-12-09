@@ -10,6 +10,6 @@ Changes:
 - Replace the rotating flower/cookie control with a rotating hexagon and add a static yellow/red radial glow around the main play/pause control. The glyph remains upright, and rotation stops when paused.
 - Keep preview 3's UI compatibility fix, scrolling improvements, black/yellow/red palette and identity changes.
 
-Notification registration is a targeted correction; actual Samsung notification/Now Bar presentation still requires phone testing. No physical device is connected here. Preview 4 does not claim the notification symptom has been reproduced or fully validated on-device.
+Notification registration is a targeted correction; actual Samsung notification/Now Bar presentation still requires phone testing. No physical device is connected here. Preview 4 does not claim the notification symptom has been reproduced or fully validated on-device.
 
 Validation passed: Android release library compilation, app release build, vital lint, resolved Compose/Material compatibility, APK integrity and payload (including both distinct session IDs and the hexagon control), signing-key match to preview 3, version code 175, non-debuggable build and exactly one phone launcher. The release contains one APK. On-device notification visibility and room joining remain to be retested.

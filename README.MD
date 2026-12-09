@@ -107,6 +107,8 @@ Both phones should use Preview 12 for browser timing improvements. Website buffe
 
 [Full Preview 12 notes](docs/PREVIEW_12.md) | [Playback investigation](docs/WATCH_PLAYBACK_STATUS.md)
 
+[Release history: separate notes for each preview](docs/RELEASE_HISTORY.md)
+
 ## Your default settings
 
 The preset is based on the 23 latest supplied for this project. It is applied **once** on a fresh install or upgrade, then all settings remain editable.
