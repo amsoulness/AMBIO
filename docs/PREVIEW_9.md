@@ -11,7 +11,7 @@
 
 Four local HTTP tests passed: interrupted transfer recovery with required headers, a server ignoring ranges, malformed range rejection and bounded retries on HTTP errors. Release build and APK checks are recorded with the release.
 
-Phone retesting is required for ringtone saving, headset pause behavior and KitePlayer smoothness. ExoPlayer's reported Drive failure is a byte-range access error; the network/seek changes do not prove the original file works. A reproducible file may still be needed if it fails again. Local and ordinary Drive files usually have one encoded resolution, so extra 720p/1080p variants are not invented.
+The user confirmed ringtone download recovery is working on Preview 9. Phone retesting is still required for headset pause behavior and KitePlayer smoothness. ExoPlayer's reported Drive failure is a byte-range access error; the network/seek changes do not prove the original file works. A reproducible file may still be needed if it fails again. Local and ordinary Drive files usually have one encoded resolution, so extra 720p/1080p variants are not invented.
 
 Browser room entry was confirmed by the user on Preview 8. Synchronization between two devices remains unverified; browser sync stays experimental.
 

@@ -19,3 +19,5 @@ After this patch, future in-app installs can open Android's Allow from this sour
 The packaged-permission regression check was exercised against Preview 9 and rejected it as expected. Release build, compiled Watch naming, APK integrity, package/signature, one launcher and non-debuggable checks are required before publishing this APK. No physical phone is connected; the final installer/settings interaction still needs a device retest.
 
 All Preview 9 features and its stated playback/browser limitations remain. This patch does not establish that the reported Drive video plays correctly.
+
+User testing update: ringtone download recovery was confirmed working on Preview 9. The installer patch still requires phone retesting after manual installation.
