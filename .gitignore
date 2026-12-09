@@ -123,3 +123,4 @@ __pycache__/
 !integrations/original-apps/update-storage.py
 !integrations/original-apps/test14.py
 !integrations/original-apps/info-motion.py
+!integrations/original-apps/lyrics-sync.py
