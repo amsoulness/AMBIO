@@ -17,3 +17,11 @@ The supplied Android client must match package com.aslns.ambientnoise and the si
 The Android client ID has been supplied and saved. AuthorizationClient, file selection, authenticated range streaming, access revocation and room-safe file identity still need implementation and phone testing. Each participant must have file access; host credentials are never sent in room messages. A standalone additional decoder does not provide Google authorization.
 
 References: https://developer.android.com/identity/authorization and https://developers.google.com/workspace/drive/api/guides/api-specific-auth
+
+## Android Picker integration path
+
+Google's current mobile Picker supports AuthorizationClient directly: request drive.file only, setOptOutIncludingGrantedScopes(true), consent prompt and ResourceParameter.PICKER_OAUTH_TRIGGER. The selected IDs arrive in AuthorizationResult.getTokenResponseParams as picked_file_ids. This avoids an embedded sign-in WebView. Enable Google Picker API in the same project before testing. A web client/API key is not being requested for this native authorization path.
+
+The user reported saving test-user/scope configuration. Picker API enablement has not yet been confirmed. No Drive feature APK has been built from this configuration yet.
+
+Reference: https://developers.google.com/workspace/drive/picker/guides/desktop-mobile-picker
