@@ -118,3 +118,4 @@ __pycache__/
 !integrations/original-apps/preview12.py
 
 !integrations/original-apps/public-drive.py
+!integrations/original-apps/music-scroll.py

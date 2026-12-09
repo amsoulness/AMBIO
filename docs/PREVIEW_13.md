@@ -8,6 +8,8 @@
 - In rooms supporting shared playlists, choosing a public Drive URL adds and selects the original file link. Peers resolve the same original link independently. Server playlist-control restrictions and trusted-domain prompts remain in effect.
 - Preserve existing Audio and Subtitles panels and native engine track selection. Embedded tracks appear only when the container and engine expose them; external subtitles remain available through the existing subtitle controls. Quality alternatives appear only when the source supplies alternatives; the original single Drive file does not gain 720p/1080p encodings.
 
+- Music: request 192 px community playlist thumbnails for the 50–56 dp image cells instead of 544 px covers, reducing image loading and decoding work while scrolling. Physical-device frame times have not been measured.
+
 ## Checks performed
 
 Nine regression tests passed: public link parsing/resource keys, hostile host/user-info rejection, large-file confirmation, refusal of login/quota pages, confirmation host/file consistency, HTTP range/body preservation, HTML rejection, and refusal to return full-file bytes for a range request. The supplied Drive link returned a confirmation page; the production Kotlin confirmation parser produced a media URL. Google returned HTTP 206 for both the initial 512 bytes and a 512-byte seek at 1 MiB. The reported file size was 10,930,373,041 bytes. Only small probes were read, not the full file. A second live test used the compiled production Kotlin resolver and device-loopback adapter; it returned the exact requested 512-byte seek range with HTTP 206.
