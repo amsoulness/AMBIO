@@ -6,7 +6,7 @@
 - Reported song: Amsham - അംശം by Aksomaniac, https://music.youtube.com/watch?v=V4aDJ4kiSNw. LRCLIB returned timed results, including 281–282-second versions. Actual phone selection and alignment need checking against the upload.
 - Includes all Test 14.1 installer-session changes, redesigned updater, entrance/button animations and Music About/welcome transitions; also retains Test 14 Drive and performance changes.
 
-Validation: provider selection regression tests, Android build and APK checks are required before publication. Installer behavior on the user's Samsung and lyric alignment still need a physical-device check. No claim that every song has synchronized lyrics.
+Validation: nine provider-order/selection tests and five adapted ranking tests passed. Final Android build and APK checks are required before publication. Installer behavior on the user's Samsung and lyric alignment still need a physical-device check. No claim that every song has synchronized lyrics.
 
 Use a browser once if the Install button in your currently installed old build does not open Android's installer. Install over AMBIO to preserve settings/library. Full installer-cycle testing needs a later available update.
 
