@@ -32,6 +32,26 @@ class PublicDriveServerTest {
   request.setRequestProperty("Range","bytes=10-")
   try{assertEquals(502,request.responseCode)}finally{request.disconnect()}
  }
+ @Test fun headUsesBoundedGetAndReportsWholeSize()=fixture { origin,proxy,url ->
+  origin.createContext("/"){x->
+   assertEquals("GET",x.requestMethod);assertEquals("bytes=0-1048575",x.requestHeaders.getFirst("Range"))
+   x.responseHeaders.add("Content-Type","video/mp4");x.responseHeaders.add("Content-Range","bytes 0-9/10000")
+   x.sendResponseHeaders(206,10);runCatching{x.responseBody.use{it.write(ByteArray(10))}};x.close()
+  };origin.start()
+  val request=URL(proxy.publish(OkHttpClient(),url)).openConnection() as HttpURLConnection;request.requestMethod="HEAD"
+  try{assertEquals(200,request.responseCode);assertEquals(10000L,request.contentLengthLong);assertEquals("bytes",request.getHeaderField("Accept-Ranges"))}finally{request.disconnect()}
+ }
+ @Test fun openRangeIsFetchedInBoundedChunks()=fixture { origin,proxy,url ->
+  val total=1048596
+  origin.createContext("/"){x->
+   val range=x.requestHeaders.getFirst("Range");val parts=range.removePrefix("bytes=").split('-');val first=parts[0].toInt();val last=minOf(parts[1].toInt(),total-1)
+   assertTrue(last-first<1048576)
+   x.responseHeaders.add("Content-Type","video/mp4");x.responseHeaders.add("Content-Range","bytes $first-$last/$total")
+   x.sendResponseHeaders(206,(last-first+1).toLong());x.responseBody.use{it.write(ByteArray(last-first+1){7})};x.close()
+  };origin.start()
+  val request=URL(proxy.publish(OkHttpClient(),url)).openConnection() as HttpURLConnection;request.setRequestProperty("Range","bytes=0-")
+  try{assertEquals(206,request.responseCode);assertEquals(total.toLong(),request.contentLengthLong);assertEquals(total,request.inputStream.readBytes().size)}finally{request.disconnect()}
+ }
  private fun fixture(test:(HttpServer,PublicDriveServer,String)->Unit){
   val origin=HttpServer.create(InetSocketAddress("127.0.0.1",0),0)
   try{PublicDriveServer().use{proxy->test(origin,proxy,"http://127.0.0.1:${origin.address.port}/")}}

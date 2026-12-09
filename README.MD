@@ -6,12 +6,12 @@
   <p>Music and Watch Together, together in one Android app.</p>
   <p>
     <img alt="Android 8.0 and newer" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white"/>
-    <img alt="Test 13.1" src="https://img.shields.io/badge/Release-Test%2013.1-FFD52A?style=for-the-badge"/>
+    <img alt="Test 14" src="https://img.shields.io/badge/Release-Test%2014-FFD52A?style=for-the-badge"/>
     <img alt="Kotlin" src="https://img.shields.io/badge/Built%20with-Kotlin-7F52FF?style=for-the-badge&amp;logo=kotlin&amp;logoColor=white"/>
   </p>
   <p>
-    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.13.1/AMBIO-v0.1.0-test.13.1.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
-    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.13.1"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.14/AMBIO-v0.1.0-test.14.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.14"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
     <a href="https://discord.com/users/990879802686840842"><img alt="Discord contact amsoulness" src="https://img.shields.io/badge/Discord-amsoulness-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"/></a>
   </p>
 </div>
@@ -31,8 +31,8 @@ AMBIO has its own identity, logo, opening screen and settings preset. The origin
 
 | Download | Details |
 | --- | --- |
-| **[AMBIO Test 13.1 APK](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.13.1/AMBIO-v0.1.0-test.13.1.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
-| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.13.1) | Changes, validation and checksum |
+| **[AMBIO Test 14 APK](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.14/AMBIO-v0.1.0-test.14.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
+| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.14) | Changes, validation and checksum |
 | [All releases](https://github.com/amsoulness/AMBIO/releases) | Previous builds and version history |
 
 **Requires Android 8.0 or newer.** Includes `arm64-v8a`, `armeabi-v7a` and `x86_64` native libraries. Android TV and Windows releases are deferred.
@@ -48,7 +48,7 @@ Do not uninstall the previous preview unless you intend to remove its local app 
 
 ## Explore
 
-[Music](#music) | [Watch Together](#watch-together) | [What's new](#whats-new-in-test-13) | [Default settings](#your-default-settings) | [Project status](#project-status) | [Build](#build-from-source) | [Support](#support--feedback) | [Credits](#credits--licenses)
+[Music](#music) | [Watch Together](#watch-together) | [What's new](#whats-new-in-test-14) | [Default settings](#your-default-settings) | [Project status](#project-status) | [Build](#build-from-source) | [Support](#support--feedback) | [Credits](#credits--licenses)
 
 ## Music
 
@@ -97,20 +97,16 @@ The room synchronizes playback state; it does **not** distribute your video file
 > [!NOTE]
 > YouTube, Google Drive, network-share playback and long-video stability still need phone testing. Private files, quota limits, site changes and unsupported players can prevent playback. **Test 13 includes an experimental synchronized browser; website compatibility varies.**
 
-## What's new in Test 13
+## What's new in Test 14
 
-**Test 13.1 repair:** direct in-app update downloads with MB progress, bounded retries and clear failures. [Repair notes](docs/TEST_13_1.md).
+- Music interface: pause hidden player backgrounds, reduce collapsed position updates and use Bluetooth-device callbacks.
+- Lyrics: correct word interpolation and attempt recovery from clearly truncated provider lyrics.
+- Drive: adapt HEAD and open-ended requests to bounded upstream ranges, addressing a reproduced HTTP 502 path.
+- Includes the direct updater repair, participant permission controls and installed update APK cleanup.
 
-- Dedicated Public Google Drive entry with large-file confirmation handling and resource-key support.
-- Stream public file ranges on demand, with public cookies confined to the device. No hosted relay, Google sign-in or extra decoder library.
-- Share/select the original public Drive URL through the room's shared playlist when supported.
-- Existing audio/subtitle controls remain; quality choices depend on source-provided alternatives.
+[Full Test 14 notes](docs/TEST_14.md) | [Separate release history](docs/RELEASE_HISTORY.md)
 
-Nine source/range and four participant authorization tests passed. The supplied public Drive link passed small initial/seek byte probes. The participant grant/request/seek/revoke path also passed a live two-client protocol check. Device decoding, track selection and two-phone sync still require retesting; 4K HDR performance remains unconfirmed.
-
-- Music: smaller community thumbnails, live lyric seek/offset state, and host-authorized participant playback/queue control through a compatible community room service. Use Test 13 on both phones and create a new room.
-
-[Full Test 13 notes](docs/TEST_13.md) | [Separate release history](docs/RELEASE_HISTORY.md)
+UI smoothness, the reported lyric freeze at 2:39, phone storage reclamation and two-device playback still require a phone retest.
 
 ## Your default settings
 
@@ -135,7 +131,7 @@ Crossfade defaults to 3 seconds with Automix and short Auto crossmix. **Automix 
 
 | Item | Current state |
 | --- | --- |
-| Combined Android APK | Test 13 available |
+| Combined Android APK | Test 14 available |
 | Source, README & APK downloads | Public GitHub repository |
 | Settings migration | Three focused regression tests passed |
 | Release build, vital lint & UI compatibility | Passed |

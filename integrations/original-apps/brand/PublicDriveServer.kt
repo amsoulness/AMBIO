@@ -42,19 +42,43 @@ internal class PublicDriveServer:Closeable {
     if(source==null||parts[0] !in listOf("GET","HEAD")){failure(404);return}
     val range=lines.drop(1).firstOrNull{it.startsWith("Range:",true)}?.substringAfter(':')?.trim()
     if(range!=null&&!range.matches(Regex("bytes=(?:[0-9]+-[0-9]*|-[0-9]+)"))){failure(416);return}
-    val request=Request.Builder().url(source.url).header("Accept-Encoding","identity").header("User-Agent","Mozilla/5.0 AMBIO")
-    if(range!=null)request.header("Range",range)
-    if(parts[0]=="HEAD")request.head()
-    source.client.newCall(request.build()).execute().use{response->
-      if(requireNotNull(response.body).contentType()?.toString().orEmpty().contains("text/html",true)){failure(502);return}
-      if(range!=null&&response.isSuccessful&&response.code!=206){failure(502);return}
-      out.write("HTTP/1.1 ${response.code} Response\r\n".toByteArray())
-      for(name in listOf("Content-Length","Content-Type","Content-Range","Accept-Ranges")){
-        response.header(name)?.takeUnless{it.contains('\r')||it.contains('\n')}?.let{out.write("$name: $it\r\n".toByteArray())}
+    val head=parts[0]=="HEAD"
+    var start=range?.substringAfter("bytes=")?.substringBefore('-')?.toLongOrNull()?:0L
+    val requestedEnd=range?.substringAfter('-')?.toLongOrNull()
+    val suffix=range?.startsWith("bytes=-")==true
+    var end=requestedEnd?:Long.MAX_VALUE
+    var wroteHeaders=false
+    while(true) {
+      val fetchRange=if(suffix)range!! else "bytes=$start-${minOf(end,if(start>Long.MAX_VALUE-1048575)Long.MAX_VALUE else start+1048575)}"
+      val request=Request.Builder().url(source.url).header("Accept-Encoding","identity")
+        .header("User-Agent","Mozilla/5.0 AMBIO").header("Range",fetchRange).build()
+      source.client.newCall(request).execute().use{response->
+        val body=requireNotNull(response.body)
+        if(!response.isSuccessful){if(!wroteHeaders)failure(response.code);return}
+        if(body.contentType()?.toString().orEmpty().contains("text/html",true)){if(!wroteHeaders)failure(502);return}
+        val matched=response.header("Content-Range")?.let{Regex("bytes ([0-9]+)-([0-9]+)/([0-9]+)").matchEntire(it)}
+        if(response.code!=206||matched==null){if(!wroteHeaders)failure(502);return}
+        val first=matched.groupValues[1].toLong();val last=matched.groupValues[2].toLong();val total=matched.groupValues[3].toLong()
+        if((!suffix&&first!=start)||last<first||last>=total){if(!wroteHeaders)failure(502);return}
+        if(!wroteHeaders){
+          start=first;end=if(suffix)total-1 else minOf(end,total-1)
+          val partial=range!=null && !head
+          out.write("HTTP/1.1 ${if(partial)206 else 200} OK\r\n".toByteArray())
+          out.write("Content-Length: ${if(head)total else end-start+1}\r\nAccept-Ranges: bytes\r\n".toByteArray())
+          if(partial)out.write("Content-Range: bytes $start-$end/$total\r\n".toByteArray())
+          response.header("Content-Type")?.takeUnless{it.contains('\r')||it.contains('\n')}?.let{out.write("Content-Type: $it\r\n".toByteArray())}
+          out.write("Cache-Control: no-store\r\nConnection: close\r\n\r\n".toByteArray());out.flush();wroteHeaders=true
+          if(head)return
+        }
+        var remaining=minOf(last,end)-first+1
+        body.byteStream().use{stream->
+          val buffer=ByteArray(64*1024)
+          while(remaining>0){val count=stream.read(buffer,0,minOf(buffer.size.toLong(),remaining).toInt());if(count<0)throw java.io.EOFException("Drive range ended early");out.write(buffer,0,count);remaining-=count}
+        }
+        out.flush()
+        if(last>=end)return
+        start=last+1
       }
-      out.write("Cache-Control: no-store\r\nConnection: close\r\n\r\n".toByteArray())
-      if(parts[0]=="GET")requireNotNull(response.body).byteStream().use{it.copyTo(out,64*1024)}
-      out.flush()
     }
   }}}
   override fun close(){closed=true;socket.close();workers.shutdownNow();synchronized(sources){sources.clear()}}
