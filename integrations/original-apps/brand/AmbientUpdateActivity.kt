@@ -24,6 +24,9 @@ class AmbientUpdateActivity : Activity() {
   private val main = Handler(Looper.getMainLooper())
   private val saved by lazy { getSharedPreferences("ambio_updates", MODE_PRIVATE) }
   private val downloads by lazy { getSystemService(DownloadManager::class.java) }
+  private lateinit var available: TextView
+  private var preparingInstall=false
+  private var resumed=false
   private lateinit var status: TextView
   private lateinit var download: Button
   private lateinit var install: Button
@@ -39,21 +42,53 @@ class AmbientUpdateActivity : Activity() {
   }
   override fun onCreate(state: Bundle?) {
     super.onCreate(state)
-    fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()
-    val column = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dp(24),dp(36),dp(24),dp(36)); setBackgroundColor(Color.rgb(7,11,23)) }
-    fun label(value: String, size: Float) = TextView(this).apply { text=value;textSize=size;setTextColor(Color.WHITE);setPadding(0,dp(10),0,dp(10)) }
-    column.addView(label("AMBIO updates",28f))
-    column.addView(label("Installed: ${BuildConfig.VERSION_NAME}",14f))
-    status=label("Check for a new Android release.",16f);column.addView(status)
-    progress=ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal).apply { max=100;visibility=android.view.View.GONE };column.addView(progress,LinearLayout.LayoutParams(-1,dp(12)))
-    fun button(name:String, action:()->Unit) = Button(this).apply { text=name;isAllCaps=false;setOnClickListener { action() };column.addView(this,LinearLayout.LayoutParams(-1,-2)) }
+    window.statusBarColor=Color.rgb(6,9,18)
+    window.navigationBarColor=Color.rgb(6,9,18)
+    fun dp(n:Int)=(n*resources.displayMetrics.density).toInt()
+    fun shape(color:Int,radius:Int=22)=android.graphics.drawable.GradientDrawable().apply { setColor(color);cornerRadius=dp(radius).toFloat() }
+    val scroll=ScrollView(this).apply { setBackgroundColor(Color.rgb(6,9,18));isFillViewport=true }
+    val column=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL;setPadding(dp(24),dp(24),dp(24),dp(32)) }
+    scroll.addView(column)
+    fun text(value:String,size:Float,color:Int=Color.WHITE)=TextView(this).apply { text=value;textSize=size;setTextColor(color);setPadding(0,dp(5),0,dp(5)) }
+    fun gap(size:Int){column.addView(Space(this),LinearLayout.LayoutParams(1,dp(size)))}
+    val back=text("‹   Back",16f,Color.rgb(155,174,204)).apply { setOnClickListener { finish() };setPadding(0,dp(8),0,dp(20)) };column.addView(back)
+    column.addView(ImageView(this).apply { setImageResource(echo.music.iad1tya.R.drawable.ambient_logo_v2);contentDescription="AMBIO logo";scaleType=ImageView.ScaleType.FIT_CENTER },LinearLayout.LayoutParams(dp(84),dp(84)))
+    gap(16)
+    column.addView(text("AMBIO updates",30f).apply { setTypeface(typeface,android.graphics.Typeface.BOLD) })
+    column.addView(text("Fresh features. A smoother experience.",14f,Color.rgb(155,174,204)))
+    gap(22)
+    val versionCard=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL;background=shape(Color.rgb(18,24,39));setPadding(dp(20),dp(16),dp(20),dp(16)) }
+    versionCard.addView(text("CURRENT VERSION",11f,Color.rgb(145,163,191)))
+    versionCard.addView(text(BuildConfig.VERSION_NAME,18f).apply { setTypeface(typeface,android.graphics.Typeface.BOLD) })
+    available=text("Checking for a newer release…",14f,Color.rgb(49,211,233));versionCard.addView(available)
+    column.addView(versionCard)
+    gap(14)
+    val statusCard=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL;background=shape(Color.rgb(18,24,39));setPadding(dp(20),dp(16),dp(20),dp(18)) }
+    statusCard.addView(text("UPDATE STATUS",11f,Color.rgb(145,163,191)))
+    status=text("Ready to check for updates.",16f);status.setLineSpacing(dp(3).toFloat(),1f);statusCard.addView(status)
+    progress=ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal).apply { max=100;visibility=android.view.View.GONE;progressTintList=android.content.res.ColorStateList.valueOf(Color.rgb(49,211,233));progressBackgroundTintList=android.content.res.ColorStateList.valueOf(Color.rgb(40,52,72)) }
+    statusCard.addView(progress,LinearLayout.LayoutParams(-1,dp(8)).apply { topMargin=dp(14) });column.addView(statusCard)
+    gap(20)
+    fun button(name:String,primary:Boolean=false,action:()->Unit):Button {
+      val drawable=android.graphics.drawable.StateListDrawable()
+      drawable.addState(intArrayOf(-android.R.attr.state_enabled),shape(Color.rgb(29,37,52),18))
+      drawable.addState(intArrayOf(),if(primary) android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(Color.rgb(255,174,64),Color.rgb(244,100,112))).apply { cornerRadius=dp(18).toFloat() } else shape(Color.rgb(21,33,49),18))
+      return Button(this).apply { text=name;isAllCaps=false;textSize=15f;setTypeface(typeface,android.graphics.Typeface.BOLD);backgroundTintList=null;background=drawable
+        setTextColor(android.content.res.ColorStateList(arrayOf(intArrayOf(-android.R.attr.state_enabled),intArrayOf()),intArrayOf(Color.rgb(105,119,141),if(primary)Color.rgb(12,15,23) else Color.rgb(206,224,245))))
+        setOnClickListener { action() };column.addView(this,LinearLayout.LayoutParams(-1,dp(56)).apply { bottomMargin=dp(10) }) }
+    }
+    download=button("Download update",true) { startDownload() }.apply { isEnabled=false }
+    install=button("Install verified update",true) { installVerified() }.apply { isEnabled=false }
     button("Check for updates") { check() }
-    download=button("Download APK") { startDownload() }.apply { isEnabled=false }
-    install=button("Install update") { installVerified() }.apply { isEnabled=false }
-    button("Open APK in browser") { openBrowserDownload() }
-    button("Release notes") { startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(release?.optString("notesUrl") ?: "https://github.com/amsoulness/AMBIO/releases"))) }
-    button("Back") { finish() }
-    setContentView(column)
+    button("Download through browser") { openBrowserDownload() }
+    button("Read release notes") { startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(release?.optString("notesUrl") ?: "https://github.com/amsoulness/AMBIO/releases"))) }
+    gap(10)
+    column.addView(text("Verified before installation",13f,Color.rgb(49,211,233)))
+    column.addView(text("Your library and settings stay with you. Android will ask you to confirm installation.",13f,Color.rgb(145,163,191)))
+    gap(14)
+    column.addView(text("AMBIO · by Aslns",12f,Color.rgb(108,125,151)))
+    setContentView(scroll)
+    AmbientInstallResult.current=java.lang.ref.WeakReference(this)
     check()
   }
   private fun check() {
@@ -69,6 +104,7 @@ class AmbientUpdateActivity : Activity() {
         main.post {
           if(isDestroyed)return@post
           release=info
+          available.text=if(info.getInt("versionCode")>BuildConfig.VERSION_CODE) "Available: ${info.getString("versionName")} · ${info.optLong("size",0)/1048576} MB" else "You have the latest release"
           val newer=info.getInt("versionCode")>BuildConfig.VERSION_CODE
           status.text=if(newer) "Available: ${info.getString("versionName")}" else "You're up to date (${info.getString("versionName")})."
           download.isEnabled=newer
@@ -167,6 +203,8 @@ class AmbientUpdateActivity : Activity() {
   }
   private fun installVerified() {
     val file=verified?:return
+    if(preparingInstall)return
+    if(AmbientInstallResult.confirmation!=null) { presentInstallConfirmation();return }
     try {
       val declared=packageManager.getPackageInfo(packageName,PackageManager.GET_PERMISSIONS)
         .requestedPermissions.orEmpty().contains("android.permission.REQUEST_INSTALL_PACKAGES")
@@ -175,23 +213,41 @@ class AmbientUpdateActivity : Activity() {
         return
       }
       if(!packageManager.canRequestPackageInstalls()) {
+        saved.edit().putBoolean("resume_install",true).apply()
         startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:$packageName")))
         status.text="Allow AMBIO to install updates, then tap Install update again."
         return
       }
-      val id=saved.getLong("id",-1L)
-      val uri=if(id>=0)downloads.getUriForDownloadedFile(id) else FileProvider.getUriForFile(this,"$packageName.ambio.updates",file)
-      if(uri==null) {
-        status.text="Android's completed download is unavailable. Use Open APK in browser."
-        return
+      preparingInstall=true;install.isEnabled=false
+      status.text="Preparing Android installer…"
+      worker.execute {
+        var sessionId=-1
+        try {
+          val installer=packageManager.packageInstaller
+          val previous=saved.getInt("install_session",-1)
+          if(previous>=0)runCatching { installer.abandonSession(previous) }
+          val params=android.content.pm.PackageInstaller.SessionParams(android.content.pm.PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
+            setAppPackageName(packageName);setSize(file.length())
+            if(Build.VERSION.SDK_INT>=31)setRequireUserAction(android.content.pm.PackageInstaller.SessionParams.USER_ACTION_REQUIRED)
+          }
+          sessionId=installer.createSession(params)
+          saved.edit().putInt("install_session",sessionId).remove("install_message").apply()
+          installer.openSession(sessionId).use { session ->
+            session.openWrite("base.apk",0,file.length()).use { output ->
+              file.inputStream().use { it.copyTo(output,256*1024) };session.fsync(output)
+            }
+            val callback=Intent(this,AmbientInstallResultReceiver::class.java).setAction("$packageName.INSTALL_RESULT")
+            val flags=android.app.PendingIntent.FLAG_UPDATE_CURRENT or (if(Build.VERSION.SDK_INT>=31)android.app.PendingIntent.FLAG_MUTABLE else 0)
+            val pending=android.app.PendingIntent.getBroadcast(this,sessionId,callback,flags)
+            session.commit(pending.intentSender)
+          }
+          main.post { if(!isDestroyed)status.text="Waiting for Android installation confirmation…" }
+        } catch(e:Exception) {
+          if(sessionId>=0)runCatching { packageManager.packageInstaller.abandonSession(sessionId) }
+          saved.edit().remove("install_session").apply()
+          main.post { preparingInstall=false;if(!isDestroyed){install.isEnabled=true;status.text="Could not prepare installation: ${e.message}. Retry or download through browser."} }
+        }
       }
-      val target=Intent(Intent.ACTION_INSTALL_PACKAGE).setDataAndType(uri,"application/vnd.android.package-archive")
-        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        .putExtra(Intent.EXTRA_RETURN_RESULT,true)
-        .apply { clipData=ClipData.newRawUri("AMBIO update",uri) }
-      try { startActivityForResult(target,84) }
-      catch(e:ActivityNotFoundException) { startActivityForResult(Intent(target).setAction(Intent.ACTION_VIEW),84) }
-      status.text="Android installer opened. Confirm the update there."
     } catch(e:Exception) {
       status.text="Android could not open the installer. Use Open APK in browser to update instead."
     }
@@ -202,14 +258,32 @@ class AmbientUpdateActivity : Activity() {
     try { startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url))) }
     catch(e:ActivityNotFoundException) { status.text="No browser is available. Open AMBIO GitHub releases in a browser to download the APK." }
   }
-  @Deprecated("Android installer result")
-  override fun onActivityResult(request:Int,result:Int,data:Intent?) {
-    super.onActivityResult(request,result,data)
-    if(request==84)status.text=if(result==RESULT_OK)"Update installed. Open AMBIO again."
-      else "Installation was not completed. You can retry or use the completed download notification."
+  fun presentInstallConfirmation() {
+    if(!resumed || isFinishing || isDestroyed)return
+    val confirmation=AmbientInstallResult.confirmation ?: return
+    try {
+      startActivity(confirmation)
+      AmbientInstallResult.confirmation=null
+      status.text="Confirm the update in Android's installer."
+    } catch(e:Exception) {
+      preparingInstall=false;install.isEnabled=true
+      status.text="Android could not open installation: ${e.message}. Retry or download through browser."
+    }
   }
-  override fun onResume(){super.onResume();active=true;main.post(poll)}
-  override fun onPause(){active=false;main.removeCallbacks(poll);super.onPause()}
+  fun installationResult(message:String) {
+    runOnUiThread { if(!isDestroyed) { preparingInstall=false;install.isEnabled=verified!=null;status.text=message;presentInstallConfirmation() } }
+  }
+  override fun onResume(){
+    super.onResume();resumed=true;active=true;main.post(poll)
+    AmbientInstallResult.current=java.lang.ref.WeakReference(this)
+    saved.getString("install_message",null)?.let { installationResult(it) }
+    presentInstallConfirmation()
+    if(saved.getBoolean("resume_install",false) && packageManager.canRequestPackageInstalls()) {
+      saved.edit().remove("resume_install").apply()
+      if(verified!=null)installVerified()
+    }
+  }
+  override fun onPause(){resumed=false;active=false;main.removeCallbacks(poll);super.onPause()}
   override fun onDestroy(){directCancelled=true;main.removeCallbacksAndMessages(null);worker.shutdown();super.onDestroy()}
 }
 
@@ -274,5 +348,34 @@ class AmbientUpdateCleanupReceiver: BroadcastReceiver() {
     if(intent.action!=Intent.ACTION_MY_PACKAGE_REPLACED)return
     val pending=goAsync()
     Thread({try { AmbientUpdateStorage.clean(context.applicationContext) } finally { pending.finish() }},"AMBIO update cleanup").start()
+  }
+}
+
+object AmbientInstallResult {
+  var current:java.lang.ref.WeakReference<AmbientUpdateActivity>?=null
+  var confirmation:Intent?=null
+}
+class AmbientInstallResultReceiver:BroadcastReceiver() {
+  override fun onReceive(context:Context,intent:Intent) {
+    if(intent.action!="${context.packageName}.INSTALL_RESULT")return
+    val saved=context.getSharedPreferences("ambio_updates",Context.MODE_PRIVATE)
+    val session=intent.getIntExtra(android.content.pm.PackageInstaller.EXTRA_SESSION_ID,-1)
+    if(session<0 || session!=saved.getInt("install_session",-2))return
+    val code=intent.getIntExtra(android.content.pm.PackageInstaller.EXTRA_STATUS,android.content.pm.PackageInstaller.STATUS_FAILURE)
+    val message=when(code) {
+      android.content.pm.PackageInstaller.STATUS_PENDING_USER_ACTION -> {
+        @Suppress("DEPRECATION")
+        val confirmation=intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
+        AmbientInstallResult.confirmation=confirmation
+        if(confirmation!=null) "Ready for Android confirmation. Tap Install verified update if needed." else "Android did not provide an installation screen. Please retry."
+      }
+      android.content.pm.PackageInstaller.STATUS_SUCCESS -> "Update installed. Open AMBIO again."
+      android.content.pm.PackageInstaller.STATUS_FAILURE_ABORTED -> "Installation cancelled. Your download is ready to retry."
+      android.content.pm.PackageInstaller.STATUS_FAILURE_STORAGE -> "Android needs more free storage to install the update. Free some space and retry."
+      else -> "Android could not install the update: ${intent.getStringExtra(android.content.pm.PackageInstaller.EXTRA_STATUS_MESSAGE) ?: "error $code"}. Retry or download through browser."
+    }
+    saved.edit().putString("install_message",message).apply()
+    if(code!=android.content.pm.PackageInstaller.STATUS_PENDING_USER_ACTION)saved.edit().remove("install_session").apply()
+    AmbientInstallResult.current?.get()?.installationResult(message)
   }
 }
