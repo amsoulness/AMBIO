@@ -1,0 +1,9 @@
+{
+  "projectId": "ambio-517208",
+  "androidClientId": "1066179906788-sf8hi8m2qs9soniebj4rvr25m42o9oal.apps.googleusercontent.com",
+  "packageName": "com.aslns.ambientnoise",
+  "signingCertificateSha1": "3A:21:40:85:47:7F:5C:3A:DE:D4:C3:69:9C:C3:BD:E7:C9:72:41:5C",
+  "requestedScope": "https://www.googleapis.com/auth/drive.file",
+  "accessModel": "Explicit user-selected files; each participant authorizes separately",
+  "status": "Configuration supplied; authorization and picker integration not yet implemented"
+}
