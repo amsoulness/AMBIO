@@ -1,8 +1,8 @@
 {
-  "versionName": "0.1.0-preview.11",
-  "downloadUrl": "https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.11/AMBIO-v0.1.0-preview.11.apk",
-  "sha256": "2f4aedb4ac1a32050368be17691a3f17131663775135fa376e2e5e646662ee62",
-  "versionCode": 182,
-  "notesUrl": "https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.11",
-  "size": 263876863
+  "versionCode": 183,
+  "downloadUrl": "https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.12/AMBIO-v0.1.0-preview.12.apk",
+  "size": 263887087,
+  "notesUrl": "https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.12",
+  "versionName": "0.1.0-preview.12",
+  "sha256": "45c785d9706eb0347448ac82d1c5026b4a3295103c8ed0158d7118b6ab276474"
 }
