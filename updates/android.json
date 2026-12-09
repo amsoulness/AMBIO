@@ -1,8 +1,8 @@
 {
-  "size": 263905211,
-  "downloadUrl": "https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.13/AMBIO-v0.1.0-test.13.apk",
-  "notesUrl": "https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.13",
-  "versionName": "0.1.0-test.13",
-  "versionCode": 184,
-  "sha256": "f4a92599a743fbd38a77339b33e3a6af52ca0f9e2ec35fb4758adc876d9a85fa"
+  "size": 263906707,
+  "notesUrl": "https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.13.1",
+  "downloadUrl": "https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.13.1/AMBIO-v0.1.0-test.13.1.apk",
+  "versionName": "0.1.0-test.13.1",
+  "versionCode": 185,
+  "sha256": "164d3bc6ae18c12ef1e5a2aeaedb9059864c00dd7d256bd5f915c611e1d14e90"
 }

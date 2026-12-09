@@ -8,4 +8,4 @@
 
 Install this repair through a browser if your currently installed updater is stuck. The old installed code cannot repair itself before installation. Install over AMBIO to preserve data.
 
-Validation: existing downloader HTTP tests cover interrupted transfer/resume, ignored ranges, changed source validators and retry exhaustion. Android build and APK checks are required before publication. Phone installation and download behavior still need a device check.
+Validation: four downloader HTTP tests passed for interrupted transfer/resume, ignored ranges, invalid ranges and retry exhaustion. Android release build, UI compatibility, APK contents, version, signature continuity and single-launcher checks passed. Phone installation and download behavior still need a device check.
