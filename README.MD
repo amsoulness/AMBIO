@@ -6,12 +6,12 @@
   <p>Music and Watch Together, together in one Android app.</p>
   <p>
     <img alt="Android 8.0 and newer" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white"/>
-    <img alt="Preview 9" src="https://img.shields.io/badge/Release-Preview%209-FFD52A?style=for-the-badge"/>
+    <img alt="Preview 10" src="https://img.shields.io/badge/Release-Preview%2010-FFD52A?style=for-the-badge"/>
     <img alt="Kotlin" src="https://img.shields.io/badge/Built%20with-Kotlin-7F52FF?style=for-the-badge&amp;logo=kotlin&amp;logoColor=white"/>
   </p>
   <p>
-    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.9/AMBIO-v0.1.0-preview.9.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
-    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.9"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.10/AMBIO-v0.1.0-preview.10.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.10"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
     <a href="https://discord.com/users/990879802686840842"><img alt="Discord contact amsoulness" src="https://img.shields.io/badge/Discord-amsoulness-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"/></a>
   </p>
 </div>
@@ -31,8 +31,8 @@ AMBIO has its own identity, logo, opening screen and settings preset. The origin
 
 | Download | Details |
 | --- | --- |
-| **[AMBIO Preview 9 APK](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.9/AMBIO-v0.1.0-preview.9.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
-| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.9) | Changes, validation and checksum |
+| **[AMBIO Preview 10 APK](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.10/AMBIO-v0.1.0-preview.10.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
+| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.10) | Changes, validation and checksum |
 | [All releases](https://github.com/amsoulness/AMBIO/releases) | Previous builds and version history |
 
 **Requires Android 8.0 or newer.** Includes `arm64-v8a`, `armeabi-v7a` and `x86_64` native libraries. Android TV and Windows releases are deferred.
@@ -48,7 +48,7 @@ Do not uninstall the previous preview unless you intend to remove its local app 
 
 ## Explore
 
-[Music](#music) · [Watch Together](#watch-together) · [What's new](#whats-new-in-preview-9) · [Default settings](#your-default-settings) · [Sources & audio quality](#sources--audio-quality) · [Project status](#project-status) · [Build](#build-from-source) · [Support](#support--feedback) · [Credits](#credits--licenses)
+[Music](#music) · [Watch Together](#watch-together) · [What's new](#whats-new-in-preview-10) · [Default settings](#your-default-settings) · [Sources & audio quality](#sources--audio-quality) · [Project status](#project-status) · [Build](#build-from-source) · [Support](#support--feedback) · [Credits](#credits--licenses)
 
 ## Music
 
@@ -95,20 +95,20 @@ The room synchronizes playback state; it does **not** distribute your video file
 - Secure mpv HTTPS playback now includes its required certificate bundle.
 
 > [!NOTE]
-> YouTube, Google Drive, network-share playback and long-video stability still need phone testing. Private files, quota limits, site changes and unsupported players can prevent playback. **Preview 9 includes an experimental synchronized browser; website compatibility varies.**
+> YouTube, Google Drive, network-share playback and long-video stability still need phone testing. Private files, quota limits, site changes and unsupported players can prevent playback. **Preview 10 includes an experimental synchronized browser; website compatibility varies.**
 
-## What's new in Preview 9
+## What's new in Preview 10
 
-- Retry and resume interrupted ringtone downloads while preserving required stream headers.
-- Correct the remaining Watch Together generated name to AMBIO, with creator credit by Aslns.
-- Keep KitePlayer on native rendering when glass effects are enabled.
-- Retain available source-resolution alternatives and prefer adaptive video manifests.
-- Improve ExoPlayer network timeouts and seek bounds; the reported Drive error still needs device retesting.
-- Add Headset auto-pause in Music settings, off by default. Disabling may also ignore headset pause buttons and continue playback on the speaker.
+- Fix the in-app installer crash caused by the FOSS manifest removing the required permission.
+- Guard the permission check and installer launch, and add Open APK in browser as a fallback.
+- Check the permission in the final APK to prevent the same packaging regression.
+- Show the installed app version in Watch Together About and bug reports.
 
-Includes the Preview 8 experimental browser, direct updater, default settings, approved logo and earlier corrections. Browser synchronization between two phones remains unverified.
+**Preview 8/9 users: install Preview 10 manually once using your browser or Files app.** The old in-app installer cannot apply its own fix. Install over the existing app to retain data.
 
-[Full Preview 9 notes](docs/PREVIEW_9.md)
+All Preview 9 improvements are retained, including ringtone download retries, real source-quality choices, KitePlayer rendering changes and the headset auto-pause switch. Drive playback and two-device browser sync still need device testing.
+
+[Full Preview 10 notes](docs/PREVIEW_10.md)
 
 ## Your default settings
 
@@ -156,14 +156,14 @@ The integrated Music and Watch Together interfaces come from the credited projec
 
 | Item | Current state |
 | --- | --- |
-| Combined Android APK | Preview 9 available |
+| Combined Android APK | Preview 10 available |
 | Source, README & APK downloads | Public GitHub repository |
 | Settings migration | Three focused regression tests passed |
 | Release build, vital lint & UI compatibility | Passed |
 | Signature, selected logo, certificate bundle, Watch resources & single launcher | Checked in the APK |
 | Physical-phone and two-device verification | Needs testing |
-| Direct in-app updater | Available in Preview 9 |
-| General synchronized browser | Experimental in Preview 9 |
+| Direct in-app updater | Available in Preview 10 |
+| General synchronized browser | Experimental in Preview 10 |
 | Android TV / Windows | Deferred |
 
 ## Build from source

@@ -20,3 +20,9 @@ p.write_text(s,encoding='utf-8')
 (echo/'app/src/main/res/xml/ambio_update_paths.xml').write_text('<paths xmlns:android="http://schemas.android.com/apk/res/android"><external-files-path name="updates" path="updates/"/></paths>',encoding='utf-8')
 p=echo/'app/build.gradle.kts';s=p.read_text(encoding='utf-8-sig');s=re.sub(r'versionName = "[^"]+"','versionName = "0.1.0-preview.8"',s);s=re.sub(r'versionCode = \d+','versionCode = 179',s);p.write_text(s,encoding='utf-8')
 print('Direct updater and startup update popup integrated for Preview 8.')
+
+# The upstream FOSS overlay removes the permission; preserve it for the direct updater.
+for manifest in (echo/'app/src').glob('*/AndroidManifest.xml'):
+ text=manifest.read_text(encoding='utf-8-sig')
+ patched=re.sub(r'<uses-permission\b(?=[^>]*android:name="android\.permission\.REQUEST_INSTALL_PACKAGES")(?=[^>]*tools:node="remove")[^>]*/>', '', text)
+ if patched!=text:manifest.write_text(patched,encoding='utf-8')

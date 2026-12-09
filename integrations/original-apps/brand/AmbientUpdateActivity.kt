@@ -48,6 +48,7 @@ class AmbientUpdateActivity : Activity() {
     button("Check for updates") { check() }
     download=button("Download APK") { startDownload() }.apply { isEnabled=false }
     install=button("Install update") { installVerified() }.apply { isEnabled=false }
+    button("Open APK in browser") { openBrowserDownload() }
     button("Release notes") { startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(release?.optString("notesUrl") ?: "https://github.com/amsoulness/AMBIO/releases"))) }
     button("Back") { finish() }
     setContentView(column)
@@ -141,13 +142,31 @@ class AmbientUpdateActivity : Activity() {
   }
   private fun installVerified() {
     val file=verified?:return
-    if(!packageManager.canRequestPackageInstalls()) {
-      startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:$packageName")))
-      status.text="Allow AMBIO to install updates, then tap Install update again."
-      return
+    try {
+      val declared=packageManager.getPackageInfo(packageName,PackageManager.GET_PERMISSIONS)
+        .requestedPermissions.orEmpty().contains("android.permission.REQUEST_INSTALL_PACKAGES")
+      if(!declared) {
+        status.text="This version cannot request installation. Use Open APK in browser to update through your browser or Files app."
+        return
+      }
+      if(!packageManager.canRequestPackageInstalls()) {
+        startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:$packageName")))
+        status.text="Allow AMBIO to install updates, then tap Install update again."
+        return
+      }
+      val uri=FileProvider.getUriForFile(this,"$packageName.ambio.updates",file)
+      startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/vnd.android.package-archive")
+        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        .apply { clipData=ClipData.newRawUri("AMBIO update",uri) })
+    } catch(e:Exception) {
+      status.text="Android could not open the installer. Use Open APK in browser to update instead."
     }
-    val uri=FileProvider.getUriForFile(this,"$packageName.ambio.updates",file)
-    startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/vnd.android.package-archive").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+  }
+  private fun openBrowserDownload() {
+    val url=release?.optString("downloadUrl")?.takeIf { it.isNotBlank() }
+      ?: "https://github.com/amsoulness/AMBIO/releases"
+    try { startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url))) }
+    catch(e:ActivityNotFoundException) { status.text="No browser is available. Open AMBIO GitHub releases in a browser to download the APK." }
   }
   override fun onResume(){super.onResume();active=true;main.post(poll)}
   override fun onPause(){active=false;main.removeCallbacks(poll);super.onPause()}

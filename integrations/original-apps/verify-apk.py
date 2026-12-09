@@ -5,6 +5,9 @@ from pathlib import Path
 
 with zipfile.ZipFile(sys.argv[1]) as apk:
     names = apk.namelist()
+    manifest = apk.read('AndroidManifest.xml')
+    permission = 'android.permission.REQUEST_INSTALL_PACKAGES'
+    assert any(permission.encode(encoding) in manifest for encoding in ('utf-8', 'utf-16le')), 'Final APK is missing update installation permission'
     assert 'assets/cacert.pem' in names and b'BEGIN CERTIFICATE' in apk.read('assets/cacert.pem'), 'Missing Watch HTTPS certificate bundle'
     assert len(names) == len(set(names)), 'Duplicate APK entries'
     assert apk.testzip() is None, 'Corrupt APK entry'
