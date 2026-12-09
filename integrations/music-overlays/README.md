@@ -33,3 +33,22 @@ All 12 Music module test tasks passed: 387 tests, zero failures/errors/skips (in
 ## Creator hub
 
 Music Settings → About now contains AMSOULNESS / ASLNS, Emmanuel Cherian, the supplied bio, version/build, seven safe external links, long-press clipboard/haptic feedback, and an original credits sheet. Links use guarded ACTION_VIEW/ACTION_SENDTO; no extended icon dependency. Watch Together About is unchanged.
+
+## Test 16 preparation
+
+Use the dedicated metadata override when building the Music universal FOSS release:
+
+```powershell
+$test16init = (Resolve-Path integrations/music-overlays/test16.init.gradle).Path
+& ./.ambient-build/echo/gradlew.bat -p .ambient-build/echo -I $test16init :app:assembleUniversalFossRelease :app:ambientVerifyUiCompatibility
+```
+
+The override finalizes only the app version as `0.1.0-test.16` / `191`, without rewriting the frozen app Gradle file or updater feed. Ordinary builds without this override retain their existing metadata.
+
+Music menus stagger rows by 18 ms with a 90 ms maximum delay and 140 ms entrance. Animation values are read in row graphics layers; no per-frame whole-screen state is introduced. Reduced motion skips the stagger.
+
+The artwork scope now lives in the non-frozen Music theme, covering full player and floating navigation accessory. The existing floating-tab-bar scope remains separate for its own geometry. Outgoing accessory copies are excluded as artwork sources via their visibility target, avoiding duplicate visible source matches. Artwork renders through the outer shared overlay during bounds animation.
+
+The three frozen MainActivity legacy calls are intentional exceptions under the explicit hard lock. They are not release blockers for this scope. New motion still requires physical-device regression and frame-time measurement before making a 120 Hz/no-jank guarantee.
+
+The Test 16 init script enables only the universal FOSS Debug/Release app variants for this build invocation. `:app:assembleRelease` consequently assembles the distributable universal FOSS release, without changing stored variant definitions or any frozen Gradle source.

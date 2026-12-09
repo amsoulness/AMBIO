@@ -54,7 +54,10 @@ fun AmbioDropdownMenu(expanded:Boolean,onDismissRequest:()->Unit,modifier:Modifi
  content:@Composable ColumnScope.()->Unit) {
  androidx.compose.material3.DropdownMenu(expanded,onDismissRequest,modifier.musicOverlayEntrance(),offset,
   scrollState=scrollState,properties=properties,shape=shape,containerColor=containerColor,
-  tonalElevation=tonalElevation,shadowElevation=shadowElevation,border=border,content=content)
+  tonalElevation=tonalElevation,shadowElevation=shadowElevation,border=border) {
+   val entrance=androidx.compose.runtime.remember{MusicMenuEntrance()}
+   androidx.compose.runtime.CompositionLocalProvider(LocalMusicMenuEntrance provides entrance) { content() }
+  }
 }
 
 /** Snackbar callers retain action results; their Music host renders the unified pill. */

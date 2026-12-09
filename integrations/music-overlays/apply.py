@@ -205,3 +205,34 @@ fun AboutScreen(navController:NavController,scrollBehavior:TopAppBarScrollBehavi
  echo.music.iad1tya.ui.musicdesign.AmbioCreatorHub(scrollBehavior) { onBack?.invoke() ?: navController.navigateUp() }
 }
 """,encoding='utf-8')
+
+# Root only the Music theme, never the frozen activity or Watch theme.
+p=base/'ui/theme/Theme.kt';s=p.read_text(encoding='utf-8')
+s=s.replace('    content = content,','    content = { echo.music.iad1tya.ui.musicdesign.MusicArtworkRoot(content) },',1)
+p.write_text(s,encoding='utf-8')
+for p in base.rglob('*.kt'):
+ if str(p.relative_to(root)) in frozen:continue
+ if p.name=='AmbioMenuItem.kt':continue
+ s=p.read_text(encoding='utf-8')
+ s=s.replace('import androidx.compose.material3.DropdownMenuItem','import echo.music.iad1tya.ui.musicdesign.AmbioDropdownMenuItem as DropdownMenuItem')
+ s=s.replace('androidx.compose.material3.DropdownMenuItem(', 'echo.music.iad1tya.ui.musicdesign.AmbioDropdownMenuItem(')
+ # Star-import users inside our original Music components also use the bridge.
+ if 'DropdownMenuItem(' in s and 'AmbioDropdownMenuItem(' not in s and ' as DropdownMenuItem' not in s:
+  s=s.replace('import androidx.compose.material3.*','import androidx.compose.material3.*\nimport echo.music.iad1tya.ui.musicdesign.AmbioDropdownMenuItem as DropdownMenuItem')
+ p.write_text(s,encoding='utf-8')
+
+p=base/'ui/component/FloatingNavBar.kt';s=p.read_text(encoding='utf-8')
+if 'MusicArtworkSource(' not in s:
+ s=s.replace('{ accessoryModifier, _ ->','{ accessoryModifier, accessoryVisibility ->\n        echo.music.iad1tya.ui.musicdesign.MusicArtworkSource(accessoryVisibility.transition.targetState == androidx.compose.animation.EnterExitState.Visible) {')
+ s=s.replace('modifier = accessoryModifier.then(tabBarContentModifier),\n        )','modifier = accessoryModifier.then(tabBarContentModifier),\n        )\n        }')
+ s=s.replace('modifier = accessoryModifier.fillMaxWidth().then(tabBarContentModifier),\n        )','modifier = accessoryModifier.fillMaxWidth().then(tabBarContentModifier),\n        )\n        }')
+p.write_text(s,encoding='utf-8')
+
+# Queue uses the generic BottomSheet too; only the full player owns artwork state.
+p=base/'ui/component/BottomSheet.kt';s=p.read_text(encoding='utf-8')
+s=s.replace('  echo.music.iad1tya.ui.musicdesign.MusicArtworkTransition(state) {\n    AmbioBottomSheetBody(state,modifier,background,onDismiss,collapsedContent,isExpandable,content)\n  }', '  AmbioBottomSheetBody(state,modifier,background,onDismiss,collapsedContent,isExpandable,content)')
+p.write_text(s,encoding='utf-8')
+p=base/'ui/player/Player.kt';s=p.read_text(encoding='utf-8')
+if 'MusicArtworkTransition(state) {}' not in s:
+ s=s.replace('  BottomSheet(\n    state = state,','  echo.music.iad1tya.ui.musicdesign.MusicArtworkTransition(state) {}\n  BottomSheet(\n    state = state,',1)
+p.write_text(s,encoding='utf-8')
