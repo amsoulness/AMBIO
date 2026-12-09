@@ -109,7 +109,7 @@ Both phones should use Preview 12 for browser timing improvements. Website buffe
 
 ## Your default settings
 
-The preset is based on the 23 latest screenshots supplied for this project. It is applied **once** on a fresh install or upgrade, then all settings remain editable.
+The preset is based on the 23 latest supplied for this project. It is applied **once** on a fresh install or upgrade, then all settings remain editable.
 
 | Area | Preset highlights |
 | --- | --- |
