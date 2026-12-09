@@ -1,0 +1,11 @@
+{
+  "integrations/music-overlays/MusicArtworkTransition.kt": "b29ffd055cad678f5cff4ad37b9328de9ec310890a4a0905e6ab8d9b06b4221e",
+  "integrations/music-overlays/StableMusicArtwork.kt": "055aadfcd1ee9e77fcd7563bc0b0566a56ed51b08f375c693726318dafa37df5",
+  "integrations/music-overlays/ArtworkRetention.kt": "6d644df10f8d2126ccfa34537590ce8dc5ce112b02d5bcd82613a63dec5fad76",
+  ".ambient-build/echo/app/src/main/kotlin/com/music/echo/listentogether/ListenTogetherManager.kt": "31e34dd15fbda8fd5937bb64b7f2dbae16a733ae2fbbca1305ffca43cde07a60",
+  ".ambient-build/echo/app/src/main/kotlin/com/music/echo/listentogether/ListenTogetherClient.kt": "eb6a28bddf328422d1567f4849150c35d4e6bb22382660f17b2b6b4a696728d9",
+  ".ambient-build/echo/app/src/main/kotlin/com/music/echo/listentogether/Protocol.kt": "9cd6d490665b51635f5176e523182433c1db8767e1f29bd8696bd9f9459eb67c",
+  ".ambient-build/echo/app/src/main/kotlin/com/music/echo/listentogether/MessageCodec.kt": "81a15de0383e40b5db12778f1edd1174ec329c3fdd109a210c534e65f72a742d",
+  ".ambient-build/echo/app/build.gradle.kts": "bd4f8d938236d3202461d5cdebe80c8e1afca47370293cdab23177682acf007c",
+  ".ambient-build/echo/settings.gradle.kts": "75adc3cd80bdb4e63b685f78c1912c3bbeeb77626f27de7d345b2562e19d8941"
+}
