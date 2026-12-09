@@ -4,11 +4,12 @@
   "packageName": "com.aslns.ambientnoise",
   "signingCertificateSha1": "3A:21:40:85:47:7F:5C:3A:DE:D4:C3:69:9C:C3:BD:E7:C9:72:41:5C",
   "requestedScope": "https://www.googleapis.com/auth/drive.file",
-  "accessModel": "Explicit user-selected files; each participant authorizes separately",
-  "status": "Configuration supplied; authorization and picker integration not yet implemented",
+  "accessModel": "Pending relay design: host consent is limited to the selected file; no Google tokens in room messages",
+  "status": "Cloud prerequisites user-confirmed; native authorization draft exists but is not wired into a shipped APK",
   "cloudSetupReportedByUser": {
     "androidClientCreated": true,
     "testUsersAndDriveFileScopeSaved": true
   },
-  "pickerApiEnabled": "not yet confirmed"
+  "pickerApiEnabled": true,
+  "requestedGuestExperience": "Only host authorizes Drive; guests watch selected file without Google sign-in"
 }

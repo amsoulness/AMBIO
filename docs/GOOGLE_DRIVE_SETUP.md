@@ -14,7 +14,7 @@ The supplied Android client must match package com.aslns.ambientnoise and the si
 
 ## Integration status
 
-The Android client ID has been supplied and saved. AuthorizationClient, file selection, authenticated range streaming, access revocation and room-safe file identity still need implementation and phone testing. Each participant must have file access; host credentials are never sent in room messages. A standalone additional decoder does not provide Google authorization.
+The Android client ID has been supplied and saved. AuthorizationClient, file selection, authenticated range streaming, access revocation and room-safe file identity still need implementation and phone testing. The original device-local draft required each participant to authorize. The user clarified that only the host should authorize; this requires selected-file relay delivery for private files. Host credentials must never be sent in room messages. A standalone additional decoder does not provide Google authorization.
 
 References: https://developer.android.com/identity/authorization and https://developers.google.com/workspace/drive/api/guides/api-specific-auth
 
@@ -22,6 +22,14 @@ References: https://developer.android.com/identity/authorization and https://dev
 
 Google's current mobile Picker supports AuthorizationClient directly: request drive.file only, setOptOutIncludingGrantedScopes(true), consent prompt and ResourceParameter.PICKER_OAUTH_TRIGGER. The selected IDs arrive in AuthorizationResult.getTokenResponseParams as picked_file_ids. This avoids an embedded sign-in WebView. Enable Google Picker API in the same project before testing. A web client/API key is not being requested for this native authorization path.
 
-The user reported saving test-user/scope configuration. Picker API enablement has not yet been confirmed. No Drive feature APK has been built from this configuration yet.
+The user reported saving test-user/scope configuration. The user confirmed Picker API enablement. No Drive feature APK has been built from this configuration yet.
 
 Reference: https://developers.google.com/workspace/drive/picker/guides/desktop-mobile-picker
+
+## Clarified host-only requirement
+
+The desired behavior is host authorization and file selection, followed by guest playback without Google login. The unshipped device-local authorization draft does not meet this requirement by itself.
+
+A private-file relay must authenticate the host, confirm download permission and video metadata for the selected file, create a short-lived room-scoped media capability, and support valid byte ranges without buffering whole movies. Google bearer tokens must stay server-side/device-local, never in shared playlist URLs. Guests receive only revocable selected-file access. Stop-sharing, room expiry and quota limits must revoke access. The host must explicitly consent before private file content is made available to guests.
+
+Relay preparation does not authorize paid hosting or unrestricted public file publication. Hosting bandwidth and any transcoding are separate deployment decisions. Prefer compatible provider streams or original-byte delivery; do not claim automatic conversion or universal 4K HDR playback without implementing and testing transcoding.
