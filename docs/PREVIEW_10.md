@@ -21,3 +21,5 @@ The packaged-permission regression check was exercised against Preview 9 and rej
 All Preview 9 features and its stated playback/browser limitations remain. This patch does not establish that the reported Drive video plays correctly.
 
 User testing update: ringtone download recovery was confirmed working on Preview 9. The installer patch still requires phone retesting after manual installation.
+
+User testing update: AMBIO naming was also confirmed correct on Preview 9.

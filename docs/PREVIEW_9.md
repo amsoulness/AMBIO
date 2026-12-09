@@ -16,3 +16,5 @@ The user confirmed ringtone download recovery is working on Preview 9. Phone ret
 Browser room entry was confirmed by the user on Preview 8. Synchronization between two devices remains unverified; browser sync stays experimental.
 
 The Preview 8 default preset is retained, including Automix debug overlay OFF, without another preset reset. Install over Preview 8 with the same signing key, or use App updates after the feed is published.
+
+User testing update: AMBIO naming was also confirmed correct on Preview 9.
