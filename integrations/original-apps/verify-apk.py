@@ -19,6 +19,8 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
         b'Lecho/music/iad1tya/MainActivity;',
         b'Lecho/music/iad1tya/ui/component/AmbientPlayShape;',
         b'Lecho/music/iad1tya/playback/AmbientPlaybackNotification;',
+        b'Lcom/aslns/ambientnoise/WatchBrowserActivity;',
+        b'Lapp/browser/BrowserRoomBridge;',
         b'Lapp/SyncplayActivity;',
         b'Lapp/player/SyncplayMediaSessionService;',
     ):

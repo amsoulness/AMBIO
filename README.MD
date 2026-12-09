@@ -1,17 +1,17 @@
 <div align="center">
   <img src="assets/brand/ambio-logo.png" width="230" alt="AMBIO neon AM smile logo"/>
   <h1>AMBIO</h1>
-  <p><b>by ASLNS</b></p>
+  <p><b>by Aslns</b></p>
   <p><b>Your sound. Your people. One place.</b></p>
   <p>Music and Watch Together, together in one Android app.</p>
   <p>
     <img alt="Android 8.0 and newer" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white"/>
-    <img alt="Preview 7" src="https://img.shields.io/badge/Release-Preview%207-FFD52A?style=for-the-badge"/>
+    <img alt="Preview 8" src="https://img.shields.io/badge/Release-Preview%208-FFD52A?style=for-the-badge"/>
     <img alt="Kotlin" src="https://img.shields.io/badge/Built%20with-Kotlin-7F52FF?style=for-the-badge&amp;logo=kotlin&amp;logoColor=white"/>
   </p>
   <p>
-    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.7/AMBIO-v0.1.0-preview.7.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
-    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.7"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.8/AMBIO-v0.1.0-preview.8.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.8"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
     <a href="https://discord.com/users/990879802686840842"><img alt="Discord contact amsoulness" src="https://img.shields.io/badge/Discord-amsoulness-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"/></a>
   </p>
 </div>
@@ -20,7 +20,7 @@
 
 ## Overview
 
-**AMBIO by ASLNS** combines a full music interface based on Echo Music with a Watch Together interface based on Synkplay. Open one app, choose **Music** or **Watch Together**, and move between listening and watching with friends.
+**AMBIO by Aslns** combines a full music interface based on Echo Music with a Watch Together interface based on Synkplay. Open one app, choose **Music** or **Watch Together**, and move between listening and watching with friends.
 
 AMBIO has its own identity, logo, opening screen and settings preset. The original projects remain credited, with their source revisions pinned in this repository.
 
@@ -31,8 +31,8 @@ AMBIO has its own identity, logo, opening screen and settings preset. The origin
 
 | Download | Details |
 | --- | --- |
-| **[AMBIO Preview 7 APK](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.7/AMBIO-v0.1.0-preview.7.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
-| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.7) | Changes, validation and checksum |
+| **[AMBIO Preview 8 APK](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.8/AMBIO-v0.1.0-preview.8.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
+| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.8) | Changes, validation and checksum |
 | [All releases](https://github.com/amsoulness/AMBIO/releases) | Previous builds and version history |
 
 **Requires Android 8.0 or newer.** Includes `arm64-v8a`, `armeabi-v7a` and `x86_64` native libraries. Android TV and Windows releases are deferred.
@@ -48,7 +48,7 @@ Do not uninstall the previous preview unless you intend to remove its local app 
 
 ## Explore
 
-[Music](#music) · [Watch Together](#watch-together) · [What's new](#whats-new-in-preview-7) · [Default settings](#your-default-settings) · [Sources & audio quality](#sources--audio-quality) · [Project status](#project-status) · [Build](#build-from-source) · [Support](#support--feedback) · [Credits](#credits--licenses)
+[Music](#music) · [Watch Together](#watch-together) · [What's new](#whats-new-in-preview-8) · [Default settings](#your-default-settings) · [Sources & audio quality](#sources--audio-quality) · [Project status](#project-status) · [Build](#build-from-source) · [Support](#support--feedback) · [Credits](#credits--licenses)
 
 ## Music
 
@@ -95,32 +95,30 @@ The room synchronizes playback state; it does **not** distribute your video file
 - Secure mpv HTTPS playback now includes its required certificate bundle.
 
 > [!NOTE]
-> YouTube, Google Drive, network-share playback and long-video stability still need phone testing. Private files, quota limits, site changes and unsupported players can prevent playback. **A synchronized in-app web browser is requested but is not included in Preview 7.**
+> YouTube, Google Drive, network-share playback and long-video stability still need phone testing. Private files, quota limits, site changes and unsupported players can prevent playback. **Preview 8 includes an experimental synchronized browser; website compatibility varies.**
 
-## What's new in Preview 7
+## What's new in Preview 8
 
-- Rename to **AMBIO by ASLNS** and apply the exact latest user-supplied AM smile artwork.
-- Replace the plain opening buttons with Music-style rounded dark cards.
-- Preload the supplied settings once, while retaining later user edits.
-- Link the ASLNS Discord profile in the opening screen and both app sections.
-- Correct ringtone timeline units and export the selected AAC clip instead of the whole source.
-- Apply saved ringtones through Android's Modify system settings permission flow.
-- Correct participant pause/state handling and room-settings decoding in Listen Together.
-- Restore Watch Together's missing `ic_play` / `ic_pause` resources from the supplied PiP crash report.
-- Include mpv's HTTPS certificate bundle and refine link/video buffering behavior.
-- Use Like and Repeat alongside the normal notification transport controls.
+- Experimental Room browser: choose Host on one phone and Follow on others. Synchronizes supported URLs, scrolling and HTML5 video; each person logs in locally. Keep the browser open on all phones.
+- Video-quality selection across all three Watch Together engines, limited to source-provided resolutions.
+- Startup update prompts and direct verified APK downloads through App updates.
+- Explicit Android media-session controls to address missing notification buttons.
+- Load actual ringtone duration before enabling trimming and export.
+- Complete visible AMBIO naming and retain the approved logo, settings and earlier fixes.
 
-[Full Preview 7 notes](docs/PREVIEW_7.md)
+Browser sync cannot cover every website, embedded player or protected stream. Phone testing is still required for the reported issues.
+
+[Full Preview 8 notes](docs/PREVIEW_8.md)
 
 ## Your default settings
 
-The preset is based on the 20 screenshots supplied for this project. It is applied **once** on a fresh install or upgrade, then all settings remain editable.
+The preset is based on the 23 latest screenshots supplied for this project. It is applied **once** on a fresh install or upgrade, then all settings remain editable.
 
 | Area | Preset highlights |
 | --- | --- |
 | Audio | Lossless on Wi-Fi; High on cellular; prefer extensions; normalization and spatial audio enabled |
 | Preloading | Next-song and lyrics preloading enabled; 10-song limit |
-| Player | Apple Music-inspired layout, wavy slider, tertiary buttons, Canvas and codec display |
+| Player | Apple Music-inspired layout, animated glow background, wavy slider, primary-color buttons, Canvas and codec display |
 | Glass | Shown Glass effects, floating navigation and collapse-on-scroll enabled |
 | Lyrics | Left aligned, fluid animation, click-to-seek, auto-scroll and romanization |
 | Music Flow | All seven shown toggles enabled |
@@ -128,6 +126,8 @@ The preset is based on the 20 screenshots supplied for this project. It is appli
 | AI | OpenRouter, `openrouter/free`, English (US); **no API key is bundled** |
 
 Accounts, credentials, libraries, downloads and settings hidden behind unopened dialogs are retained. [Preset source](integrations/config/default-settings.json)
+
+Crossfade defaults to 3 seconds with Automix and short Auto crossmix. **Automix debug overlay is off.** Unopened numeric settings keep their existing values.
 
 ## Sources & audio quality
 
@@ -156,14 +156,14 @@ The integrated Music and Watch Together interfaces come from the credited projec
 
 | Item | Current state |
 | --- | --- |
-| Combined Android APK | Preview 7 available |
+| Combined Android APK | Preview 8 available |
 | Source, README & APK downloads | Public GitHub repository |
 | Settings migration | Three focused regression tests passed |
 | Release build, vital lint & UI compatibility | Passed |
 | Signature, selected logo, certificate bundle, Watch resources & single launcher | Checked in the APK |
 | Physical-phone and two-device verification | Needs testing |
-| Direct in-app updater | Requested; not included in Preview 7 |
-| General synchronized browser | Requested; not included in Preview 7 |
+| Direct in-app updater | Available in Preview 8 |
+| General synchronized browser | Experimental in Preview 8 |
 | Android TV / Windows | Deferred |
 
 ## Build from source
@@ -204,7 +204,7 @@ For a bug, include your AMBIO version, phone/Android version, the exact action t
 
 ## Credits & licenses
 
-AMBIO's branding and integration are by **ASLNS**. Original authors and contributors retain credit and ownership of their work.
+AMBIO's branding and integration are by **Aslns**. Original authors and contributors retain credit and ownership of their work.
 
 - Echo Music, Echo Desktop and both audio extensions: [EchoMusicApp](https://github.com/EchoMusicApp).
 - Synkplay: [yuroyami and contributors](https://github.com/yuroyami/syncplay-mobile).
@@ -216,6 +216,6 @@ See [LICENSE](LICENSE), [LICENSES](LICENSES) and the pinned upstream license fil
 ---
 
 <div align="center">
-  <b>AMBIO by ASLNS</b><br/>
+  <b>AMBIO by Aslns</b><br/>
   <sub>Listen together. Watch together.</sub>
 </div>

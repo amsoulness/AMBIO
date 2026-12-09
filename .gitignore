@@ -101,3 +101,6 @@ __pycache__/
 !integrations/original-apps/watch-playback-fixes.py
 !integrations/original-apps/notification-controls.py
 !integrations/original-apps/direct-updater.py
+!integrations/original-apps/room-browser.py
+!integrations/original-apps/brand-sweep.py
+!integrations/original-apps/video-quality.py

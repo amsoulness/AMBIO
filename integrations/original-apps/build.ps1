@@ -33,6 +33,11 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Notification control integration failed.' }
     & python (Join-Path $PSScriptRoot 'direct-updater.py')
     if ($LASTEXITCODE -ne 0) { throw 'Direct updater integration failed.' }
+    & python (Join-Path $PSScriptRoot 'room-browser.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Room browser integration failed.' }
+    & python (Join-Path $PSScriptRoot 'brand-sweep.py')
+    & python (Join-Path $PSScriptRoot 'video-quality.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Display name integration failed.' }
     & '.\.ambient-build\synkplay\kotlin.bat' build -m shared -p android -v release --project-dir '.ambient-build/synkplay'
     if ($LASTEXITCODE -ne 0) { throw 'Original Synkplay library build failed.' }
     & python (Join-Path $PSScriptRoot 'package-watch.py')

@@ -3,7 +3,9 @@ import shutil
 root=Path(__file__).resolve().parents[2];echo=root/'.ambient-build/echo';here=Path(__file__).parent
 shutil.copyfile(here/'brand/AmbientPlaybackNotification.kt',echo/'app/src/main/kotlin/com/music/echo/playback/AmbientPlaybackNotification.kt')
 p=echo/'app/src/main/kotlin/com/music/echo/playback/MusicService.kt';s=p.read_text(encoding='utf-8-sig')
-s=s.replace('AmbientPlaybackNotification(this, NOTIFICATION_ID, sessionBitmapLoader)', 'AmbientPlaybackNotification(this, NOTIFICATION_ID, sessionBitmapLoader) { currentSong.value?.song?.liked == true }')
+if 'sessionBitmapLoader) { currentSong' not in s:
+ s=s.replace('AmbientPlaybackNotification(this, NOTIFICATION_ID, sessionBitmapLoader)', 'AmbientPlaybackNotification(this, NOTIFICATION_ID, sessionBitmapLoader) { currentSong.value?.song?.liked == true }')
+s=s.replace('Player.EVENT_TIMELINE_CHANGED, Player.EVENT_AVAILABLE_COMMANDS_CHANGED))', 'Player.EVENT_TIMELINE_CHANGED, Player.EVENT_AVAILABLE_COMMANDS_CHANGED, Player.EVENT_POSITION_DISCONTINUITY, Player.EVENT_PLAYBACK_PARAMETERS_CHANGED))')
 a=s.index('  private fun updateNotification() {');b=s.index('\n  /**',a+10)
 s=s[:a]+'''  private fun updateNotification() {
     val liked = currentSong.value?.song?.liked == true

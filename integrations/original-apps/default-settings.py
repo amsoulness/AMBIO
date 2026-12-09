@@ -25,7 +25,7 @@ import echo.music.iad1tya.constants.*
 
 /** User-supplied screenshot settings, applied once to both new and upgraded installations. */
 object AmbientDefaultPreferences {
-  private val applied = booleanPreferencesKey("ambient_screenshot_preset_v7")
+  private val applied = booleanPreferencesKey("ambient_screenshot_preset_v8")
   fun applyTo(prefs: MutablePreferences) {
     if (prefs[applied] == true) return
 '''+ '\n'.join(assignments)+'''
@@ -40,7 +40,7 @@ wrapper.write_text("package com.aslns.ambientnoise\nimport android.content.Conte
 app=echo/'app/src/main/kotlin/com/music/echo/App.kt';s=app.read_text(encoding='utf-8-sig');anchor='    com.aslns.ambientnoise.AmbientAppearance.apply(this)';assert anchor in s
 if 'AmbientDefaultSettings.apply(this)' not in s:s=s.replace(anchor,anchor+'\n    com.aslns.ambientnoise.AmbientDefaultSettings.apply(this)')
 app.write_text(s,encoding='utf-8')
-build=echo/'app/build.gradle.kts';s=build.read_text(encoding='utf-8-sig');s=re.sub(r'versionName = "[^"]+"','versionName = "0.1.0-preview.7"',s);s=re.sub(r'versionCode = \d+','versionCode = 178',s);build.write_text(s,encoding='utf-8')
+build=echo/'app/build.gradle.kts';s=build.read_text(encoding='utf-8-sig');s=re.sub(r'versionName = "[^"]+"','versionName = "0.1.0-preview.8"',s);s=re.sub(r'versionCode = \d+','versionCode = 179',s);build.write_text(s,encoding='utf-8')
 # Focused regression tests exercise first-run/update migration and preservation on subsequent starts.
 import shutil
 test=echo/'core/src/test/kotlin/com/aslns/ambientnoise/AmbientDefaultSettingsTest.kt';test.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(here/'brand/AmbientDefaultSettingsTest.kt',test)

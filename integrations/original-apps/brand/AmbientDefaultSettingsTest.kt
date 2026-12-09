@@ -11,10 +11,13 @@ class AmbientDefaultSettingsTest {
     AmbientDefaultPreferences.applyTo(prefs)
     assertEquals(AudioQuality.LOSSLESS.name, prefs[AudioQualityWifiKey])
     assertEquals(AudioQuality.HIGH.name, prefs[AudioQualityCellularKey])
-    assertEquals(PlayerBackgroundStyle.APPLE_MUSIC.name, prefs[PlayerBackgroundStyleKey])
+    assertEquals(PlayerBackgroundStyle.GLOW_ANIMATED.name, prefs[PlayerBackgroundStyleKey])
     assertEquals(false, prefs[UseNewPlayerDesignKey]) // The UI switch is inverted.
     assertEquals(true, prefs[LiquidGlassGlobalEnabledKey])
     assertEquals(10, prefs[PreloadNextSongLimitKey])
+    assertEquals(false, prefs[AutomixDebugOverlayKey])
+    assertEquals(true, prefs[CrossfadeEnabledKey])
+    assertEquals("outfit", prefs[SelectedFontKey])
     assertEquals("system", prefs[SuggestionRegionKey])
   }
   @Test fun upgradeAppliesPresetWithoutRemovingCredentialsOrUnshownSettings() {
