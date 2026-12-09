@@ -9,7 +9,7 @@
 
 ## Verification
 
-Five HTTP adapter tests passed, covering byte ranges, HTML rejection, ignored-range rejection, HEAD metadata and bounded streaming across chunk boundaries. The compiled production adapter was tested on the supplied public Drive file: HEAD returned HTTP 200 with the whole-file size; an open-ended GET returned HTTP 206 and initial bytes; a 512-byte seek returned HTTP 206 with the correct Content-Range. These exact request types failed before the repair. Only small probes were consumed. Watch compilation passed; final Android build/signature verification is required before release. No physical-device UI frame-time measurements or confirmed repair of the song-specific 2:39 freeze are claimed.
+Five HTTP adapter tests passed, covering byte ranges, HTML rejection, ignored-range rejection, HEAD metadata and bounded streaming across chunk boundaries. The compiled production adapter was tested on the supplied public Drive file: HEAD returned HTTP 200 with the whole-file size; an open-ended GET returned HTTP 206 and initial bytes; a 512-byte seek returned HTTP 206 with the correct Content-Range. These exact request types failed before the repair. Only small probes were consumed. Watch compilation, Android release build, vital lint, UI compatibility, APK contents, version 186, signature continuity and single-launcher checks passed. APK size: 263,911,051 bytes. No physical-device UI frame-time measurements or confirmed repair of the song-specific 2:39 freeze are claimed.
 
 ## Check on your phones
 
