@@ -4,12 +4,13 @@
   "packageName": "com.aslns.ambientnoise",
   "signingCertificateSha1": "3A:21:40:85:47:7F:5C:3A:DE:D4:C3:69:9C:C3:BD:E7:C9:72:41:5C",
   "requestedScope": "https://www.googleapis.com/auth/drive.file",
-  "accessModel": "Pending relay design: host consent is limited to the selected file; no Google tokens in room messages",
-  "status": "Cloud prerequisites user-confirmed; native authorization draft exists but is not wired into a shipped APK",
+  "accessModel": "Public file resolution per device; local confirmation cookies never shared with the room",
+  "status": "Public-link implementation in Preview 13 preparation; private authorization and relay deferred by user",
   "cloudSetupReportedByUser": {
     "androidClientCreated": true,
     "testUsersAndDriveFileScopeSaved": true
   },
   "pickerApiEnabled": true,
-  "requestedGuestExperience": "Only host authorizes Drive; guests watch selected file without Google sign-in"
+  "requestedGuestExperience": "Host chooses public link; shared-playlist selection loads it on guests without Google login",
+  "activeMode": "Public Anyone with the link files only; no Google sign-in or hosted relay"
 }

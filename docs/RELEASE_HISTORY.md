@@ -4,6 +4,7 @@ Each preview has its own changes, validation and known limitations. APKs remain 
 
 | Preview | Changes introduced | Notes |
 | --- | --- | --- |
+| 13 | Public Drive confirmation, streaming and shared-playlist source | [Release](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.13) / [Detailed notes](PREVIEW_13.md) |
 | 12 | Browser timing, completed-download installer handoff, network readers and old update-APK cleanup | [Release](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.12) / [Detailed notes](PREVIEW_12.md) |
 | 11 | HLS quality choices with associated audio and source validation | [Release](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.11) / [Detailed notes](PREVIEW_11.md) |
 | 10 | Install permission crash protection and browser fallback | [Release](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.10) / [Detailed notes](PREVIEW_10.md) |

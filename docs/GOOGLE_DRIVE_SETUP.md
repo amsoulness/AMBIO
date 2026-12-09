@@ -33,3 +33,7 @@ The desired behavior is host authorization and file selection, followed by guest
 A private-file relay must authenticate the host, confirm download permission and video metadata for the selected file, create a short-lived room-scoped media capability, and support valid byte ranges without buffering whole movies. Google bearer tokens must stay server-side/device-local, never in shared playlist URLs. Guests receive only revocable selected-file access. Stop-sharing, room expiry and quota limits must revoke access. The host must explicitly consent before private file content is made available to guests.
 
 Relay preparation does not authorize paid hosting or unrestricted public file publication. Hosting bandwidth and any transcoding are separate deployment decisions. Prefer compatible provider streams or original-byte delivery; do not claim automatic conversion or universal 4K HDR playback without implementing and testing transcoding.
+
+## Current scope decision
+
+The user chose public links only and deferred private files and hosted relay work. No OAuth flow or private relay is enabled in the APK. The saved public client configuration is retained for later; it is not required for public links. Preview 13 preparation adds public confirmation handling and local byte-range delivery.

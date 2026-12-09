@@ -24,3 +24,5 @@ A correct selector must retain the HLS audio association when restricting the re
 No physical-device playback or two-device browser test was performed here. Drive source mapping remains unknown for the latest screenshots; no new Drive link was supplied.
 
 Preview 11 implementation update: HLS master choices now preserve associated audio groups in bounded local manifests. Six tests and a live check of the supplied YouTube link passed, including reachability of both 720p video and audio playlists. Native device playback remains unverified until the APK is installed and tested. The reported single-file 2160p HEVC HDR/Dolby Vision Drive encode remains a separate unresolved compatibility/performance case.
+
+Preview 13 public Drive source: the user-supplied public file returned a real download-confirmation form. Production Kotlin parsing and range streaming were verified on small byte probes, including a 512-byte seek through the adapter. Nine tests passed. Two-phone playback/track selection and 4K HDR decode performance remain unverified. Private files and hosted relay were deferred by the user.

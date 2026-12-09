@@ -50,6 +50,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Headset pause setting integration failed.' }
     & python (Join-Path $PSScriptRoot 'preview12.py')
     if ($LASTEXITCODE -ne 0) { throw 'Preview 12 integration failed.' }
+    & python (Join-Path $PSScriptRoot 'public-drive.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Public Drive integration failed.' }
     & python (Join-Path $PSScriptRoot 'preview-version.py')
     & '.\.ambient-build\synkplay\kotlin.bat' build -m shared -p android -v release --project-dir '.ambient-build/synkplay'
     if ($LASTEXITCODE -ne 0) { throw 'Original Synkplay library build failed.' }
