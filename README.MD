@@ -6,12 +6,12 @@
   <p>Music and Watch Together, together in one Android app.</p>
   <p>
     <img alt="Android 8.0 and newer" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white"/>
-    <img alt="Preview 13" src="https://img.shields.io/badge/Release-Preview%2013-FFD52A?style=for-the-badge"/>
+    <img alt="Test 13" src="https://img.shields.io/badge/Release-Test%2013-FFD52A?style=for-the-badge"/>
     <img alt="Kotlin" src="https://img.shields.io/badge/Built%20with-Kotlin-7F52FF?style=for-the-badge&amp;logo=kotlin&amp;logoColor=white"/>
   </p>
   <p>
-    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.13/AMBIO-v0.1.0-preview.13.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
-    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.13"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.13/AMBIO-v0.1.0-test.13.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.13"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
     <a href="https://discord.com/users/990879802686840842"><img alt="Discord contact amsoulness" src="https://img.shields.io/badge/Discord-amsoulness-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"/></a>
   </p>
 </div>
@@ -31,8 +31,8 @@ AMBIO has its own identity, logo, opening screen and settings preset. The origin
 
 | Download | Details |
 | --- | --- |
-| **[AMBIO Preview 13 APK](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.13/AMBIO-v0.1.0-preview.13.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
-| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.13) | Changes, validation and checksum |
+| **[AMBIO Test 13 APK](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.13/AMBIO-v0.1.0-test.13.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
+| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.13) | Changes, validation and checksum |
 | [All releases](https://github.com/amsoulness/AMBIO/releases) | Previous builds and version history |
 
 **Requires Android 8.0 or newer.** Includes `arm64-v8a`, `armeabi-v7a` and `x86_64` native libraries. Android TV and Windows releases are deferred.
@@ -48,7 +48,7 @@ Do not uninstall the previous preview unless you intend to remove its local app 
 
 ## Explore
 
-[Music](#music) | [Watch Together](#watch-together) | [What's new](#whats-new-in-preview-13) | [Default settings](#your-default-settings) | [Project status](#project-status) | [Build](#build-from-source) | [Support](#support--feedback) | [Credits](#credits--licenses)
+[Music](#music) | [Watch Together](#watch-together) | [What's new](#whats-new-in-test-13) | [Default settings](#your-default-settings) | [Project status](#project-status) | [Build](#build-from-source) | [Support](#support--feedback) | [Credits](#credits--licenses)
 
 ## Music
 
@@ -95,9 +95,9 @@ The room synchronizes playback state; it does **not** distribute your video file
 - Secure mpv HTTPS playback now includes its required certificate bundle.
 
 > [!NOTE]
-> YouTube, Google Drive, network-share playback and long-video stability still need phone testing. Private files, quota limits, site changes and unsupported players can prevent playback. **Preview 13 includes an experimental synchronized browser; website compatibility varies.**
+> YouTube, Google Drive, network-share playback and long-video stability still need phone testing. Private files, quota limits, site changes and unsupported players can prevent playback. **Test 13 includes an experimental synchronized browser; website compatibility varies.**
 
-## What's new in Preview 13
+## What's new in Test 13
 
 - Dedicated Public Google Drive entry with large-file confirmation handling and resource-key support.
 - Stream public file ranges on demand, with public cookies confined to the device. No hosted relay, Google sign-in or extra decoder library.
@@ -106,7 +106,9 @@ The room synchronizes playback state; it does **not** distribute your video file
 
 Nine source/range regression tests passed. The supplied public Drive link passed small initial/seek byte probes. Device decoding, track selection and two-phone sync still require retesting; 4K HDR performance remains unconfirmed.
 
-[Full Preview 13 notes](docs/PREVIEW_13.md) | [Separate release history](docs/RELEASE_HISTORY.md)
+- Music: smaller community thumbnails, live lyric seek/offset state, and host-authorized participant playback/queue control through a compatible community room service. Use Test 13 on both phones and create a new room.
+
+[Full Test 13 notes](docs/TEST_13.md) | [Separate release history](docs/RELEASE_HISTORY.md)
 
 ## Your default settings
 
@@ -131,14 +133,14 @@ Crossfade defaults to 3 seconds with Automix and short Auto crossmix. **Automix 
 
 | Item | Current state |
 | --- | --- |
-| Combined Android APK | Preview 13 available |
+| Combined Android APK | Test 13 available |
 | Source, README & APK downloads | Public GitHub repository |
 | Settings migration | Three focused regression tests passed |
 | Release build, vital lint & UI compatibility | Passed |
 | Signature, selected logo, certificate bundle, Watch resources & single launcher | Checked in the APK |
 | Physical-phone and two-device verification | Needs testing |
-| Direct in-app updater | Available in Preview 13 |
-| General synchronized browser | Experimental in Preview 13 |
+| Direct in-app updater | Available in Test 13 |
+| General synchronized browser | Experimental in Test 13 |
 | Android TV / Windows | Deferred |
 
 ## Build from source
