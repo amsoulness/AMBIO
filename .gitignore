@@ -114,3 +114,5 @@ __pycache__/
 !integrations/original-apps/updater-install-fix.py
 
 !integrations/original-apps/watch-hls.py
+
+!integrations/original-apps/preview12.py

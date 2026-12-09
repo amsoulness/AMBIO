@@ -154,10 +154,19 @@ class AmbientUpdateActivity : Activity() {
         status.text="Allow AMBIO to install updates, then tap Install update again."
         return
       }
-      val uri=FileProvider.getUriForFile(this,"$packageName.ambio.updates",file)
-      startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/vnd.android.package-archive")
+      val id=saved.getLong("id",-1L)
+      val uri=if(id>=0)downloads.getUriForDownloadedFile(id) else null
+      if(uri==null) {
+        status.text="Android's completed download is unavailable. Use Open APK in browser."
+        return
+      }
+      val target=Intent(Intent.ACTION_INSTALL_PACKAGE).setDataAndType(uri,"application/vnd.android.package-archive")
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        .apply { clipData=ClipData.newRawUri("AMBIO update",uri) })
+        .putExtra(Intent.EXTRA_RETURN_RESULT,true)
+        .apply { clipData=ClipData.newRawUri("AMBIO update",uri) }
+      try { startActivityForResult(target,84) }
+      catch(e:ActivityNotFoundException) { startActivityForResult(Intent(target).setAction(Intent.ACTION_VIEW),84) }
+      status.text="Android installer opened. Confirm the update there."
     } catch(e:Exception) {
       status.text="Android could not open the installer. Use Open APK in browser to update instead."
     }
@@ -167,6 +176,12 @@ class AmbientUpdateActivity : Activity() {
       ?: "https://github.com/amsoulness/AMBIO/releases"
     try { startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url))) }
     catch(e:ActivityNotFoundException) { status.text="No browser is available. Open AMBIO GitHub releases in a browser to download the APK." }
+  }
+  @Deprecated("Android installer result")
+  override fun onActivityResult(request:Int,result:Int,data:Intent?) {
+    super.onActivityResult(request,result,data)
+    if(request==84)status.text=if(result==RESULT_OK)"Update installed. Open AMBIO again."
+      else "Installation was not completed. You can retry or use the completed download notification."
   }
   override fun onResume(){super.onResume();active=true;main.post(poll)}
   override fun onPause(){active=false;main.removeCallbacks(poll);super.onPause()}

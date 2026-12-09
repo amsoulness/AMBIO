@@ -7,7 +7,7 @@ import kotlin.io.encoding.ExperimentalEncodingApi
 /** Room-only transport bounded to Syncplay's 150-character chat limit. */
 @OptIn(ExperimentalEncodingApi::class)
 object BrowserRoomBridge {
-  data class Packet(val sender: String, val body: String)
+  data class Packet(val sender: String, val body: String, val serial: Int = -1)
   private data class Parts(val count:Int, val chunks:MutableMap<Int,String> = mutableMapOf())
   val latest = MutableStateFlow<Packet?>(null)
   private var room: String? = null
@@ -15,9 +15,9 @@ object BrowserRoomBridge {
   private var sequence=0
   private val pending=linkedMapOf<String,Parts>()
   val connected: Boolean get() = sender != null
-  fun clear() { room=null;sender=null;latest.value=null }
+  fun clear() { room=null;sender=null;latest.value=null;pending.clear() }
   fun attach(roomName: String, send: (String) -> Unit) {
-    if(room != roomName) latest.value = null
+    if(room != roomName) { latest.value = null;pending.clear() }
     room = roomName
     sender = send
   }
@@ -43,7 +43,7 @@ object BrowserRoomBridge {
       if(parts.chunks.size==count){
         pending.remove(key)
         val decoded=Base64.decode((0 until count).joinToString(""){parts.chunks.getValue(it)}).decodeToString()
-        if(decoded.length<=1500)latest.value=Packet(user,decoded)
+        if(decoded.length<=1500)latest.value=Packet(user,decoded,id.toIntOrNull(36)?:-1)
       }
       while(pending.size>24)pending.remove(pending.keys.first())
     }

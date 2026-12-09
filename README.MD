@@ -6,12 +6,12 @@
   <p>Music and Watch Together, together in one Android app.</p>
   <p>
     <img alt="Android 8.0 and newer" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white"/>
-    <img alt="Preview 11" src="https://img.shields.io/badge/Release-Preview%2011-FFD52A?style=for-the-badge"/>
+    <img alt="Preview 12" src="https://img.shields.io/badge/Release-Preview%2012-FFD52A?style=for-the-badge"/>
     <img alt="Kotlin" src="https://img.shields.io/badge/Built%20with-Kotlin-7F52FF?style=for-the-badge&amp;logo=kotlin&amp;logoColor=white"/>
   </p>
   <p>
-    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.11/AMBIO-v0.1.0-preview.11.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
-    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.11"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.12/AMBIO-v0.1.0-preview.12.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.12"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
     <a href="https://discord.com/users/990879802686840842"><img alt="Discord contact amsoulness" src="https://img.shields.io/badge/Discord-amsoulness-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"/></a>
   </p>
 </div>
@@ -31,8 +31,8 @@ AMBIO has its own identity, logo, opening screen and settings preset. The origin
 
 | Download | Details |
 | --- | --- |
-| **[AMBIO Preview 11 APK](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.11/AMBIO-v0.1.0-preview.11.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
-| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.11) | Changes, validation and checksum |
+| **[AMBIO Preview 12 APK](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-preview.12/AMBIO-v0.1.0-preview.12.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
+| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.12) | Changes, validation and checksum |
 | [All releases](https://github.com/amsoulness/AMBIO/releases) | Previous builds and version history |
 
 **Requires Android 8.0 or newer.** Includes `arm64-v8a`, `armeabi-v7a` and `x86_64` native libraries. Android TV and Windows releases are deferred.
@@ -48,7 +48,7 @@ Do not uninstall the previous preview unless you intend to remove its local app 
 
 ## Explore
 
-[Music](#music) · [Watch Together](#watch-together) · [What's new](#whats-new-in-preview-11) · [Default settings](#your-default-settings) · [Sources & audio quality](#sources--audio-quality) · [Project status](#project-status) · [Build](#build-from-source) · [Support](#support--feedback) · [Credits](#credits--licenses)
+[Music](#music) | [Watch Together](#watch-together) | [What's new](#whats-new-in-preview-12) | [Default settings](#your-default-settings) | [Project status](#project-status) | [Build](#build-from-source) | [Support](#support--feedback) | [Credits](#credits--licenses)
 
 ## Music
 
@@ -95,20 +95,17 @@ The room synchronizes playback state; it does **not** distribute your video file
 - Secure mpv HTTPS playback now includes its required certificate bundle.
 
 > [!NOTE]
-> YouTube, Google Drive, network-share playback and long-video stability still need phone testing. Private files, quota limits, site changes and unsupported players can prevent playback. **Preview 11 includes an experimental synchronized browser; website compatibility varies.**
+> YouTube, Google Drive, network-share playback and long-video stability still need phone testing. Private files, quota limits, site changes and unsupported players can prevent playback. **Preview 12 includes an experimental synchronized browser; website compatibility varies.**
 
-## What's new in Preview 11
+## What's new in Preview 12
 
-- Expose HLS source-resolution choices while preserving their audio groups across the three engines.
-- Default to an available resolution up to 720p, preferring compatible H.264/SDR when available.
-- Prevent failed website resolution and Drive HTML responses from being handed to a video decoder.
-- Explicit HLS/DASH identification for ExoPlayer and guarded source-resolution failures.
+- Smaller browser sync messages, immediate state reception, clock-offset estimation and smoother drift correction.
+- Open the completed Android download from Install update, matching the working download-notification path.
+- OkHttp byte readers for KitePlayer/ExoPlayer to improve network address and range handling.
 
-Six new tests and live playlist checks passed. Native playback, room quality switching and frame rate still need a phone test. A single 4K HDR file does not gain lower-resolution copies; the reported Drive stutter/range failure remains unconfirmed.
+Both phones should use Preview 12 for browser timing improvements. Website buffering, native video performance and the installer button still need device retesting. Single-file 4K HDR playback remains under investigation.
 
-Retains the Preview 10 installer fix. **Preview 8/9 users must install a newer APK manually once through a browser or Files app.**
-
-[Full Preview 11 notes](docs/PREVIEW_11.md) � [Playback investigation](docs/WATCH_PLAYBACK_STATUS.md)
+[Full Preview 12 notes](docs/PREVIEW_12.md) | [Playback investigation](docs/WATCH_PLAYBACK_STATUS.md)
 
 ## Your default settings
 
@@ -133,14 +130,14 @@ Crossfade defaults to 3 seconds with Automix and short Auto crossmix. **Automix 
 
 | Item | Current state |
 | --- | --- |
-| Combined Android APK | Preview 11 available |
+| Combined Android APK | Preview 12 available |
 | Source, README & APK downloads | Public GitHub repository |
 | Settings migration | Three focused regression tests passed |
 | Release build, vital lint & UI compatibility | Passed |
 | Signature, selected logo, certificate bundle, Watch resources & single launcher | Checked in the APK |
 | Physical-phone and two-device verification | Needs testing |
-| Direct in-app updater | Available in Preview 11 |
-| General synchronized browser | Experimental in Preview 11 |
+| Direct in-app updater | Available in Preview 12 |
+| General synchronized browser | Experimental in Preview 12 |
 | Android TV / Windows | Deferred |
 
 ## Build from source
