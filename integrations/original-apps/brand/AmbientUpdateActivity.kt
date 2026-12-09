@@ -38,7 +38,7 @@ class AmbientUpdateActivity : Activity() {
   @Volatile private var directDownloading = false
   private var active = false
   private val poll = object : Runnable {
-    override fun run() { if (active) { updateProgress(); main.postDelayed(this, 1000) } }
+    override fun run() { if (active) { updateProgress(); refreshInstallStatus(); main.postDelayed(this, 1000) } }
   }
   override fun onCreate(state: Bundle?) {
     super.onCreate(state)
@@ -88,6 +88,8 @@ class AmbientUpdateActivity : Activity() {
     }
     download=button("Download update",true) { startDownload() }.apply { isEnabled=false }
     install=button("Install verified update",true) { installVerified() }.apply { isEnabled=false }
+    button("Use Android file installer") { openVerifiedInSystemInstaller() }
+    button("Copy installation details") { copyInstallDetails() }
     button("Check for updates") { check() }
     button("Download through browser") { openBrowserDownload() }
     button("Read release notes") { startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(release?.optString("notesUrl") ?: "https://github.com/amsoulness/AMBIO/releases"))) }
@@ -107,6 +109,7 @@ class AmbientUpdateActivity : Activity() {
       }
     }
     AmbientInstallResult.current=java.lang.ref.WeakReference(this)
+    packageManager.packageInstaller.registerSessionCallback(installCallback,main)
     check()
   }
   private fun check() {
@@ -249,12 +252,12 @@ class AmbientUpdateActivity : Activity() {
             if(Build.VERSION.SDK_INT>=31)setRequireUserAction(android.content.pm.PackageInstaller.SessionParams.USER_ACTION_REQUIRED)
           }
           sessionId=installer.createSession(params)
-          saved.edit().putInt("install_session",sessionId).remove("install_message").apply()
+          saved.edit().putInt("install_session",sessionId).putLong("install_started",System.currentTimeMillis()).putString("install_phase","staging").remove("session_finished").remove("install_status").remove("install_raw_message").remove("install_message").apply()
           installer.openSession(sessionId).use { session ->
             session.openWrite("base.apk",0,file.length()).use { output ->
               file.inputStream().use { it.copyTo(output,256*1024) };session.fsync(output)
             }
-            val callback=Intent(this,AmbientInstallResultReceiver::class.java).setAction("$packageName.INSTALL_RESULT")
+            val callback=Intent(this,AmbientInstallResultReceiver::class.java).setAction("$packageName.INSTALL_RESULT").putExtra("ambio_session",sessionId)
             val flags=android.app.PendingIntent.FLAG_UPDATE_CURRENT or (if(Build.VERSION.SDK_INT>=31)android.app.PendingIntent.FLAG_MUTABLE else 0)
             val pending=android.app.PendingIntent.getBroadcast(this,sessionId,callback,flags)
             main.post { if(!isDestroyed)status.text="Waiting for Android installation confirmation…" }
@@ -270,6 +273,86 @@ class AmbientUpdateActivity : Activity() {
       status.text="Android could not open the installer. Use Open APK in browser to update instead."
     }
   }
+  private val installCallback=object:android.content.pm.PackageInstaller.SessionCallback() {
+    override fun onCreated(id:Int){}
+    override fun onBadgingChanged(id:Int){}
+    override fun onActiveChanged(id:Int,active:Boolean){if(id==saved.getInt("install_session",-1))refreshInstallStatus()}
+    override fun onProgressChanged(id:Int,value:Float){if(id==saved.getInt("install_session",-1))refreshInstallStatus()}
+    override fun onFinished(id:Int,success:Boolean){
+      if(id!=saved.getInt("install_session",-1))return
+      saved.edit().putString("session_finished",if(success)"success" else "failed").apply()
+      main.postDelayed({ refreshInstallStatus() },1200)
+    }
+  }
+  private fun refreshInstallStatus() {
+    if(isDestroyed || !::status.isInitialized)return
+    val id=saved.getInt("install_session",-1)
+    if(id<0)return
+    val target=runCatching { JSONObject(saved.getString("release",null)?:"{}").optInt("versionCode",0) }.getOrDefault(0)
+    @Suppress("DEPRECATION")
+    val installed=packageManager.getPackageInfo(packageName,0).let { if(Build.VERSION.SDK_INT>=28)it.longVersionCode else it.versionCode.toLong() }
+    if(target>0 && installed>=target){
+      saved.edit().remove("install_session").putString("install_message","Update installed. Close and reopen AMBIO.").apply()
+      preparingInstall=false;status.text="Update installed. Close and reopen AMBIO.";return
+    }
+    val session=packageManager.packageInstaller.getSessionInfo(id)
+    val finished=saved.getString("session_finished",null)
+    if(finished=="failed" || session==null){
+      val message=saved.getString("install_message",null)?.takeIf { saved.getInt("install_status",-999)>=1 }
+        ?:"Android ended the install session without updating AMBIO. Tap Use Android file installer, or copy installation details."
+      saved.edit().remove("install_session").putString("install_message",message).apply()
+      preparingInstall=false;install.isEnabled=verified!=null;status.text=message;return
+    }
+    if(saved.getString("install_phase",null)=="confirming" && AmbientInstallResult.confirmation==null && resumed){
+      val elapsed=(System.currentTimeMillis()-saved.getLong("confirmation_opened",System.currentTimeMillis()))/1000
+      if(elapsed>=2){
+        status.text=if(elapsed<90)"Android is processing the update… ${elapsed}s. Waiting for the installation result."
+          else "Android has not completed this update. Use Android file installer or copy installation details."
+      }
+    }
+  }
+  private fun copyInstallDetails() {
+    val id=saved.getInt("install_session",-1)
+    val session=if(id>=0)packageManager.packageInstaller.getSessionInfo(id) else null
+    val text="AMBIO installation details\nVersion: ${BuildConfig.VERSION_NAME}\nAndroid: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})\nSession: $id; active: ${session?.isActive}; progress: ${session?.progress}\nStatus: ${saved.getInt("install_status",-999)}; legacy: ${saved.getInt("install_legacy_status",0)}\nResult: ${saved.getString("install_raw_message", "No result callback received")}\nPhase: ${saved.getString("install_phase","none")}"
+    (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("AMBIO installation details",text))
+    Toast.makeText(this,"Installation details copied",Toast.LENGTH_SHORT).show()
+  }
+  private fun openVerifiedInSystemInstaller() {
+    val file=verified
+    if(file==null){status.text="Download and verify the update first.";return}
+    if(!packageManager.canRequestPackageInstalls()){installVerified();return}
+    val id=saved.getInt("install_session",-1)
+    if(id>=0)runCatching { packageManager.packageInstaller.abandonSession(id) }
+    saved.edit().remove("install_session").apply();preparingInstall=false
+    status.text="Opening verified APK in Android's file installer…"
+    worker.execute {
+      try {
+        val uri=if(Build.VERSION.SDK_INT>=29){
+          val old=saved.getString("export_uri",null)?.let(Uri::parse)
+          old?.let { runCatching { contentResolver.delete(it,null,null) } }
+          val values=ContentValues().apply {
+            put(android.provider.MediaStore.Downloads.DISPLAY_NAME,file.name)
+            put(android.provider.MediaStore.Downloads.MIME_TYPE,"application/vnd.android.package-archive")
+            put(android.provider.MediaStore.Downloads.RELATIVE_PATH,Environment.DIRECTORY_DOWNLOADS+"/AMBIO")
+            put(android.provider.MediaStore.Downloads.IS_PENDING,1)
+          }
+          val exported=contentResolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI,values)?:error("Could not create installer copy")
+          saved.edit().putString("export_uri",exported.toString()).apply()
+          try {
+            contentResolver.openOutputStream(exported,"w")!!.use { output -> file.inputStream().use { it.copyTo(output,256*1024) } }
+            contentResolver.update(exported,ContentValues().apply { put(android.provider.MediaStore.Downloads.IS_PENDING,0) },null,null)
+            exported
+          } catch(e:Exception){contentResolver.delete(exported,null,null);throw e}
+        } else FileProvider.getUriForFile(this,"$packageName.ambio.updates",file)
+        main.post { if(!isDestroyed){
+          startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri,"application/vnd.android.package-archive")
+            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION).apply { clipData=ClipData.newRawUri("AMBIO verified update",uri) })
+          status.text="APK opened. If Android asks, choose Package installer and confirm Update."
+        } }
+      } catch(e:Exception){main.post { if(!isDestroyed)status.text="Could not open file installer: ${e.message}. Use Download through browser." }}
+    }
+  }
   private fun openBrowserDownload() {
     val url=release?.optString("downloadUrl")?.takeIf { it.isNotBlank() }
       ?: "https://github.com/amsoulness/AMBIO/releases"
@@ -280,6 +363,8 @@ class AmbientUpdateActivity : Activity() {
     if(!resumed || isFinishing || isDestroyed)return
     val confirmation=AmbientInstallResult.confirmation ?: return
     try {
+      saved.edit().putString("install_phase","confirming").putLong("confirmation_opened",System.currentTimeMillis()).apply()
+      preparingInstall=true;install.isEnabled=false
       startActivity(confirmation)
       AmbientInstallResult.confirmation=null
       status.text="Confirm the update in Android's installer."
@@ -289,7 +374,7 @@ class AmbientUpdateActivity : Activity() {
     }
   }
   fun installationResult(message:String) {
-    runOnUiThread { if(!isDestroyed) { preparingInstall=false;install.isEnabled=verified!=null;status.text=message;presentInstallConfirmation() } }
+    runOnUiThread { if(!isDestroyed) { preparingInstall=saved.getInt("install_session",-1)>=0;install.isEnabled=verified!=null&&!preparingInstall;status.text=message;presentInstallConfirmation() } }
   }
   override fun onResume(){
     super.onResume();resumed=true;active=true;main.post(poll)
@@ -302,7 +387,7 @@ class AmbientUpdateActivity : Activity() {
     }
   }
   override fun onPause(){resumed=false;active=false;main.removeCallbacks(poll);super.onPause()}
-  override fun onDestroy(){directCancelled=true;main.removeCallbacksAndMessages(null);worker.shutdown();super.onDestroy()}
+  override fun onDestroy(){runCatching { packageManager.packageInstaller.unregisterSessionCallback(installCallback) };directCancelled=true;main.removeCallbacksAndMessages(null);worker.shutdown();super.onDestroy()}
 }
 
 
@@ -352,6 +437,8 @@ object AmbientUpdateStorage {
         }
       }
       if(pending==null) {
+        saved.getString("export_uri",null)?.let { uri -> runCatching { context.contentResolver.delete(Uri.parse(uri),null,null) } }
+        saved.edit().remove("export_uri").apply()
         val id=saved.getLong("id",-1L)
         if(id>=0)context.getSystemService(DownloadManager::class.java).remove(id)
         saved.edit().remove("id").remove("release").remove("path").apply()
@@ -377,9 +464,12 @@ class AmbientInstallResultReceiver:BroadcastReceiver() {
   override fun onReceive(context:Context,intent:Intent) {
     if(intent.action!="${context.packageName}.INSTALL_RESULT")return
     val saved=context.getSharedPreferences("ambio_updates",Context.MODE_PRIVATE)
-    val session=intent.getIntExtra(android.content.pm.PackageInstaller.EXTRA_SESSION_ID,-1)
+    val session=intent.getIntExtra(android.content.pm.PackageInstaller.EXTRA_SESSION_ID,intent.getIntExtra("ambio_session",-1))
     if(session<0 || session!=saved.getInt("install_session",-2))return
     val code=intent.getIntExtra(android.content.pm.PackageInstaller.EXTRA_STATUS,android.content.pm.PackageInstaller.STATUS_FAILURE)
+    saved.edit().putInt("install_status",code)
+      .putInt("install_legacy_status",intent.getIntExtra("android.content.pm.extra.LEGACY_STATUS",0))
+      .putString("install_raw_message",intent.getStringExtra(android.content.pm.PackageInstaller.EXTRA_STATUS_MESSAGE)).apply()
     val message=when(code) {
       android.content.pm.PackageInstaller.STATUS_PENDING_USER_ACTION -> {
         @Suppress("DEPRECATION")

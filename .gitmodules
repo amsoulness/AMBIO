@@ -13,3 +13,6 @@
 [submodule "upstream/synkplay"]
 	path = upstream/synkplay
 	url = https://github.com/yuroyami/syncplay-mobile.git
+[submodule "upstream/mochy-music"]
+	path = upstream/mochy-music
+	url = https://github.com/realidkroo/Mochy-Music.git

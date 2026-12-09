@@ -4,6 +4,7 @@ Each preview has its own changes, validation and known limitations. APKs remain 
 
 | Preview | Changes introduced | Notes |
 | --- | --- | --- |
+| 14.3 | Installation result tracking and file-installer fallback | [Release](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.14.3) / [Detailed notes](TEST_14_3.md) |
 | 14.2 | Synced lyric selection and cached plain-lyrics recovery | [Release](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.14.2) / [Detailed notes](TEST_14_2.md) |
 | 14.1 | Android installer handoff and updater redesign | [Release](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.14.1) / [Detailed notes](TEST_14_1.md) |
 | 14 | Music rendering, lyric tracking and Drive HTTP 502 path | [Release](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.14) / [Detailed notes](TEST_14.md) |
