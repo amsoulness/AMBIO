@@ -39,7 +39,7 @@ AMBIO has its own identity, logo, opening screen and settings preset. The origin
 
 1. Download the single APK above on your phone.
 2. Open it and allow installation from the browser or file manager when Android asks.
-3. Install over Preview 6 to retain app data. The package and signing identity are unchanged.
+3. Install over your current AMBIO build to retain app data. The package and signing identity are unchanged.
 4. Open **AMBIO**, then choose **Music** or **Watch Together**.
 
 Do not uninstall the previous preview unless you intend to remove its local app data.
