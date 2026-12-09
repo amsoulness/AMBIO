@@ -6,6 +6,7 @@
 - Receive Android's pending-confirmation intent through an app-private receiver. Open the confirmation from the visible update Activity; retain it while that screen is paused. Report actual success, cancellation, storage failure or other installation errors. No automatic consent or silent install.
 - Continue to check SHA-256, package identity and signing certificate before installation. Android's Allow from this source permission is still required. Retry abandons the previous app-owned staging session rather than accumulating duplicate sessions.
 - Redesign the updater with the selected AMBIO logo, dark cards, orange/coral primary buttons, cyan version/progress details, clear current/available versions, scrollable content, back navigation and release notes.
+- Add staggered, short fade/slide entrances and touch feedback to update-page buttons. Respect Android’s disabled-animation setting. Music About and welcome panels fade/slide once on opening; Watch Together About keeps its existing animated modal. No continuous decorative animation loops.
 - Includes all Test 14 Music/lyrics/Drive changes and the Test 13.1 direct-download repair.
 
 ## Verification and limits

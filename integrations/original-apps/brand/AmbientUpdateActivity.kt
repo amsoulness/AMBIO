@@ -75,7 +75,16 @@ class AmbientUpdateActivity : Activity() {
       drawable.addState(intArrayOf(),if(primary) android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(Color.rgb(255,174,64),Color.rgb(244,100,112))).apply { cornerRadius=dp(18).toFloat() } else shape(Color.rgb(21,33,49),18))
       return Button(this).apply { text=name;isAllCaps=false;textSize=15f;setTypeface(typeface,android.graphics.Typeface.BOLD);backgroundTintList=null;background=drawable
         setTextColor(android.content.res.ColorStateList(arrayOf(intArrayOf(-android.R.attr.state_enabled),intArrayOf()),intArrayOf(Color.rgb(105,119,141),if(primary)Color.rgb(12,15,23) else Color.rgb(206,224,245))))
-        setOnClickListener { action() };column.addView(this,LinearLayout.LayoutParams(-1,dp(56)).apply { bottomMargin=dp(10) }) }
+        setOnClickListener { action() }
+        setOnTouchListener { view,event ->
+          if(isEnabled && android.animation.ValueAnimator.areAnimatorsEnabled()) {
+            val down=event.actionMasked==android.view.MotionEvent.ACTION_DOWN
+            if(down || event.actionMasked==android.view.MotionEvent.ACTION_UP || event.actionMasked==android.view.MotionEvent.ACTION_CANCEL)
+              view.animate().scaleX(if(down)0.98f else 1f).scaleY(if(down)0.98f else 1f).setDuration(if(down)70 else 130).start()
+          }
+          false
+        }
+        column.addView(this,LinearLayout.LayoutParams(-1,dp(56)).apply { bottomMargin=dp(10) }) }
     }
     download=button("Download update",true) { startDownload() }.apply { isEnabled=false }
     install=button("Install verified update",true) { installVerified() }.apply { isEnabled=false }
@@ -88,6 +97,15 @@ class AmbientUpdateActivity : Activity() {
     gap(14)
     column.addView(text("AMBIO · by Aslns",12f,Color.rgb(108,125,151)))
     setContentView(scroll)
+    if(android.animation.ValueAnimator.areAnimatorsEnabled()) {
+      for(index in 0 until column.childCount) {
+        val child=column.getChildAt(index)
+        if(child is Space)continue
+        child.alpha=0f;child.translationY=dp(12).toFloat()
+        child.animate().alpha(1f).translationY(0f).setStartDelay(minOf(index*24L,180L)).setDuration(280)
+          .setInterpolator(android.view.animation.DecelerateInterpolator()).start()
+      }
+    }
     AmbientInstallResult.current=java.lang.ref.WeakReference(this)
     check()
   }
@@ -239,9 +257,9 @@ class AmbientUpdateActivity : Activity() {
             val callback=Intent(this,AmbientInstallResultReceiver::class.java).setAction("$packageName.INSTALL_RESULT")
             val flags=android.app.PendingIntent.FLAG_UPDATE_CURRENT or (if(Build.VERSION.SDK_INT>=31)android.app.PendingIntent.FLAG_MUTABLE else 0)
             val pending=android.app.PendingIntent.getBroadcast(this,sessionId,callback,flags)
+            main.post { if(!isDestroyed)status.text="Waiting for Android installation confirmation…" }
             session.commit(pending.intentSender)
           }
-          main.post { if(!isDestroyed)status.text="Waiting for Android installation confirmation…" }
         } catch(e:Exception) {
           if(sessionId>=0)runCatching { packageManager.packageInstaller.abandonSession(sessionId) }
           saved.edit().remove("install_session").apply()
