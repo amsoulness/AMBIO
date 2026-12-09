@@ -26,6 +26,8 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
         b'Lecho/music/iad1tya/utils/RingtoneSourceDownloader;',
         b'Lcom/aslns/ambientnoise/WatchBrowserActivity;',
         b'Lapp/browser/BrowserRoomBridge;',
+        b'Lapp/player/resolver/HlsQuality;',
+        b'Lapp/player/resolver/HlsPlaylistServer;',
         b'Lapp/SyncplayActivity;',
         b'Lapp/player/SyncplayMediaSessionService;',
     ):

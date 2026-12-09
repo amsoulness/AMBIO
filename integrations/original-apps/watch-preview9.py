@@ -11,7 +11,7 @@ if 'data class StreamQuality' not in s:
  s=s.replace('    val durationSec: Double? = null,','    val durationSec: Double? = null,\n    val qualities: List<StreamQuality> = emptyList(),')
 p.write_text(s,encoding='utf-8')
 p=watch/'shared/src@jvmShared/app/player/resolver/NewPipeMediaResolver.kt';s=p.read_text(encoding='utf-8-sig')
-if 'qualities = info.videoStreams' not in s:s=s.replace('                durationSec = info.duration.takeIf { it > 0L }?.toDouble(),','''                durationSec = info.duration.takeIf { it > 0L }?.toDouble(),
+if 'qualities = info.videoStreams' not in s and 'HlsPlaylistBridge.publish' not in s:s=s.replace('                durationSec = info.duration.takeIf { it > 0L }?.toDouble(),','''                durationSec = info.duration.takeIf { it > 0L }?.toDouble(),
                 qualities = info.videoStreams.orEmpty().filter { it.heightPx() > 0 && !it.content.isNullOrBlank() }
                     .sortedBy { if(it.format?.suffix == "mp4") 0 else 1 }
                     .distinctBy { it.heightPx() }.sortedByDescending { it.heightPx() }

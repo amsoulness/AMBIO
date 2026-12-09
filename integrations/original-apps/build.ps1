@@ -42,6 +42,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Ringtone download integration failed.' }
     & python (Join-Path $PSScriptRoot 'watch-preview9.py')
     if ($LASTEXITCODE -ne 0) { throw 'Watch Preview 9 integration failed.' }
+    & python (Join-Path $PSScriptRoot 'watch-hls.py')
+    if ($LASTEXITCODE -ne 0) { throw 'HLS quality integration failed.' }
     & python (Join-Path $PSScriptRoot 'updater-install-fix.py')
     if ($LASTEXITCODE -ne 0) { throw 'Watch app version integration failed.' }
     & python (Join-Path $PSScriptRoot 'headset-pause.py')

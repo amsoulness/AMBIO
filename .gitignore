@@ -112,3 +112,5 @@ __pycache__/
 !integrations/original-apps/headset-pause.py
 
 !integrations/original-apps/updater-install-fix.py
+
+!integrations/original-apps/watch-hls.py

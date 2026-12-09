@@ -22,3 +22,5 @@ The existing quality-list mapping includes only combined progressive streams. It
 A correct selector must retain the HLS audio association when restricting the resolution. Passing only the video child URL risks losing audio. Existing preview builds do not include that correction. The screenshots' container failures still require tracing the resolved source through each affected engine; increased timeouts and seek clamping do not establish that playback works.
 
 No physical-device playback or two-device browser test was performed here. Drive source mapping remains unknown for the latest screenshots; no new Drive link was supplied.
+
+Preview 11 implementation update: HLS master choices now preserve associated audio groups in bounded local manifests. Six tests and a live check of the supplied YouTube link passed, including reachability of both 720p video and audio playlists. Native device playback remains unverified until the APK is installed and tested. The reported single-file 2160p HEVC HDR/Dolby Vision Drive encode remains a separate unresolved compatibility/performance case.
