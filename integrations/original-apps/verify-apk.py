@@ -27,6 +27,7 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
         b'Lcom/aslns/ambientnoise/WatchBrowserActivity;',
         b'Lapp/browser/BrowserRoomBridge;',
         b'Lapp/player/resolver/PublicDriveResolver;',
+        b'Lecho/music/iad1tya/listentogether/ParticipantControlBridge;',
         b'Lapp/player/resolver/PublicDriveServer;',
         b'Lapp/player/resolver/HlsQuality;',
         b'Lapp/player/resolver/HlsPlaylistServer;',

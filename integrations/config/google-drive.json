@@ -5,7 +5,7 @@
   "signingCertificateSha1": "3A:21:40:85:47:7F:5C:3A:DE:D4:C3:69:9C:C3:BD:E7:C9:72:41:5C",
   "requestedScope": "https://www.googleapis.com/auth/drive.file",
   "accessModel": "Public file resolution per device; local confirmation cookies never shared with the room",
-  "status": "Public-link implementation in Preview 13 preparation; private authorization and relay deferred by user",
+  "status": "Public-link implementation in Test 13 preparation; private authorization and relay deferred by user",
   "cloudSetupReportedByUser": {
     "androidClientCreated": true,
     "testUsersAndDriveFileScopeSaved": true

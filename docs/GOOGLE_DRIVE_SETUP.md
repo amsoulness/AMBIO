@@ -36,4 +36,4 @@ Relay preparation does not authorize paid hosting or unrestricted public file pu
 
 ## Current scope decision
 
-The user chose public links only and deferred private files and hosted relay work. No OAuth flow or private relay is enabled in the APK. The saved public client configuration is retained for later; it is not required for public links. Preview 13 preparation adds public confirmation handling and local byte-range delivery.
+The user chose public links only and deferred private files and hosted relay work. No OAuth flow or private relay is enabled in the APK. The saved public client configuration is retained for later; it is not required for public links. Test 13 preparation adds public confirmation handling and local byte-range delivery.
