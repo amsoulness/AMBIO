@@ -64,6 +64,10 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Info page motion integration failed.' }
     & python (Join-Path $PSScriptRoot 'lyrics-sync.py')
     if ($LASTEXITCODE -ne 0) { throw 'Synced lyrics selection integration failed.' }
+    & python (Join-Path $PSScriptRoot 'full-mochy-lyrics.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Mochy lyrics integration failed.' }
+    & python (Join-Path $PSScriptRoot 'test15.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Test 15 integration failed.' }
     & python (Join-Path $PSScriptRoot 'preview-version.py')
     & '.\.ambient-build\synkplay\kotlin.bat' build -m shared -p android -v release --project-dir '.ambient-build/synkplay'
     if ($LASTEXITCODE -ne 0) { throw 'Original Synkplay library build failed.' }

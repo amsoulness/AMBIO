@@ -124,3 +124,7 @@ __pycache__/
 !integrations/original-apps/test14.py
 !integrations/original-apps/info-motion.py
 !integrations/original-apps/lyrics-sync.py
+
+!integrations/original-apps/full-mochy-lyrics.py
+
+!integrations/original-apps/test15.py

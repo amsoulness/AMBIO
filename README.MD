@@ -6,19 +6,19 @@
   <p>Music and Watch Together, together in one Android app.</p>
   <p>
     <img alt="Android 8.0 and newer" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white"/>
-    <img alt="Test 14.3" src="https://img.shields.io/badge/Release-Test%2014.3-FFD52A?style=for-the-badge"/>
+    <img alt="Test 15" src="https://img.shields.io/badge/Release-Test%2015-FFD52A?style=for-the-badge"/>
     <img alt="Kotlin" src="https://img.shields.io/badge/Built%20with-Kotlin-7F52FF?style=for-the-badge&amp;logo=kotlin&amp;logoColor=white"/>
   </p>
   <p>
-    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.14.3/AMBIO-v0.1.0-test.14.3.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
-    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.14.3"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.15/AMBIO-v0.1.0-test.15.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.15"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
     <a href="https://discord.com/users/990879802686840842"><img alt="Discord contact amsoulness" src="https://img.shields.io/badge/Discord-amsoulness-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"/></a>
   </p>
 </div>
 
 ---
 
-> Lyric quality ranking is adapted from [Mochy Music by realidkroo](https://github.com/realidkroo/Mochy-Music), with source and license credits in [CREDITS.md](CREDITS.md).
+> The lyric parser, rendering and timing integration is adapted from [Mochy Music by realidkroo](https://github.com/realidkroo/Mochy-Music), with source and license credits in [CREDITS.md](CREDITS.md).
 
 ## Overview
 
@@ -33,8 +33,8 @@ AMBIO has its own identity, logo, opening screen and settings preset. The origin
 
 | Download | Details |
 | --- | --- |
-| **[AMBIO Test 14.3 APK](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.14.3/AMBIO-v0.1.0-test.14.3.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
-| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.14.3) | Changes, validation and checksum |
+| **[AMBIO Test 15 APK](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.15/AMBIO-v0.1.0-test.15.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
+| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.15) | Changes, validation and checksum |
 | [All releases](https://github.com/amsoulness/AMBIO/releases) | Previous builds and version history |
 
 **Requires Android 8.0 or newer.** Includes `arm64-v8a`, `armeabi-v7a` and `x86_64` native libraries. Android TV and Windows releases are deferred.
@@ -98,6 +98,10 @@ The room synchronizes playback state; it does **not** distribute your video file
 
 > [!NOTE]
 > YouTube, Google Drive, network-share playback and long-video stability still need phone testing. Private files, quota limits, site changes and unsupported players can prevent playback. **Test 13 includes an experimental synchronized browser; website compatibility varies.**
+
+## What's new in Test 15
+
+Public Drive stream recovery and URL renewal, Mochy-based lyric rendering and timing tools, and lighter navigation motion. [Full changes and device test checklist](docs/TEST_15.md). The lyrics migration does not include Mochy's whole module/pack runtime or every share-screen animation.
 
 ## What's new in Test 14
 
