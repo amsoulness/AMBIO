@@ -7,6 +7,8 @@
 - Move KitePlayer's HTTP byte reads to OkHttp, including IPv4/IPv6 address handling, validated byte ranges, connection retry and HTML rejection. ExoPlayer also uses OkHttp. This targets the Google video hostname resolution error but does not prove the user's network issue is fixed.
 - Remove the requested Sources & audio quality and Interface references README sections and their navigation link.
 
+- Remove installed/obsolete AMBIO update APKs from the app-owned update directory on startup, keeping a pending newer update. Remove completed DownloadManager records after the installed version catches up. Music downloads and media caches are not deleted.
+
 ## Validation and remaining phone checks
 
 Eight browser framing/timing tests passed, including a worst-case compact snapshot fitting one server message, clock skew, playback-rate transit compensation and malformed input. Watch module and final Android release/package checks are required before publishing.

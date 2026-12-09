@@ -98,7 +98,7 @@ class AmbientUpdateActivity : Activity() {
   private fun updateProgress() {
     val previous=runCatching { JSONObject(saved.getString("release",null) ?: "{}") }.getOrNull()
     if(previous != null && previous.optInt("versionCode",0) <= BuildConfig.VERSION_CODE) {
-      saved.edit().remove("id").apply()
+      AmbientUpdateStorage.clean(this)
       return
     }
     val id=saved.getLong("id",-1);if(id==-1L||verifying||verified!=null)return
@@ -196,6 +196,7 @@ object AmbientUpdatePrompt {
     val job=Executors.newSingleThreadExecutor()
     job.execute {
       try {
+        AmbientUpdateStorage.clean(activity.applicationContext)
         val connection=URL("https://raw.githubusercontent.com/amsoulness/AMBIO/main/updates/android.json").openConnection() as HttpURLConnection
         connection.connectTimeout=10000;connection.readTimeout=10000;connection.setRequestProperty("Cache-Control","no-cache")
         val release=try { connection.inputStream.bufferedReader().use { JSONObject(it.readText()) } } finally { connection.disconnect() }
@@ -208,6 +209,27 @@ object AmbientUpdatePrompt {
         }
       } catch (_:Exception) { /* A failed update check must not interrupt app startup. */ }
       finally { job.shutdown() }
+    }
+  }
+}
+
+/** Keep only a pending newer update; remove installed/obsolete APKs from our own update folder. */
+object AmbientUpdateStorage {
+  @Synchronized fun clean(context: Context) {
+    runCatching {
+      val saved=context.getSharedPreferences("ambio_updates",Context.MODE_PRIVATE)
+      val info=runCatching { JSONObject(saved.getString("release",null)?:"{}") }.getOrNull()
+      val pending=info?.optInt("versionCode",0)?.takeIf { it>BuildConfig.VERSION_CODE }
+      val directory=File(context.getExternalFilesDir(null),"updates").canonicalFile
+      val keep=pending?.let { "AMBIO-$it.apk" }
+      directory.listFiles()?.forEach { file ->
+        if(file.isFile && file.canonicalFile.parentFile==directory && file.name.matches(Regex("AMBIO-\\d+\\.apk")) && file.name!=keep)file.delete()
+      }
+      if(pending==null) {
+        val id=saved.getLong("id",-1L)
+        if(id>=0)context.getSystemService(DownloadManager::class.java).remove(id)
+        saved.edit().remove("id").remove("release").remove("path").apply()
+      }
     }
   }
 }
