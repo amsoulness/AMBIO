@@ -129,29 +129,6 @@ Accounts, credentials, libraries, downloads and settings hidden behind unopened 
 
 Crossfade defaults to 3 seconds with Automix and short Auto crossmix. **Automix debug overlay is off.** Unopened numeric settings keep their existing values.
 
-## Sources & audio quality
-
-All five requested repositories are pinned under `upstream/`:
-
-| Source | Role in AMBIO |
-| --- | --- |
-| [Echo Music](https://github.com/EchoMusicApp/Echo-Music) | Original Android music interface and playback foundation |
-| [Synkplay](https://github.com/yuroyami/syncplay-mobile) | Original watch-together client and room interface |
-| [320 kbps extension](https://github.com/EchoMusicApp/320kbs-extension) | High-bitrate source service integration |
-| [Lossless extension](https://github.com/EchoMusicApp/lossless-extension) | Lossless source service integration |
-| [Echo Desktop](https://github.com/EchoMusicApp/Desktop) | Retained reference for the deferred Windows release |
-
-The extension repositories are separate network services, not embedded Android libraries. Quality depends on the available source and track; selecting Lossless does not turn a compressed source into lossless audio.
-
-[Extension setup](docs/EXTENSIONS.md) · [Source-service adapters](integrations/servers)
-
-## Interface references
-
-The integrated Music and Watch Together interfaces come from the credited projects below. Their screenshots are **upstream references**, not screenshots of the current AMBIO build:
-
-- [Echo Music interface gallery](https://github.com/EchoMusicApp/Echo-Music#screenshots)
-- [Synkplay interface and usage](https://github.com/yuroyami/syncplay-mobile)
-
 ## Project status
 
 | Item | Current state |
