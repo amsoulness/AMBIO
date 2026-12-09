@@ -116,3 +116,28 @@ import re
 s=re.sub(r'(<string name="listen_together_allow_participant_control">).*?(</string>)',r'\1Participant playback access\2',s)
 s=re.sub(r'(<string name="listen_together_allow_participant_control_desc">).*?(</string>)',r'\1On: participants can play, pause, seek, skip and edit the queue. Off: host only.\2',s)
 p.write_text(s,encoding='utf-8')
+
+p=base/'listentogether/ListenTogetherClient.kt';s=p.read_text(encoding='utf-8')
+if 'data class ParticipantPlayback' not in s:
+ s=s.replace('  data class PlaybackSync(val action: PlaybackActionPayload) : ListenTogetherEvent()', '  data class PlaybackSync(val action: PlaybackActionPayload) : ListenTogetherEvent()\n  data class ParticipantPlayback(val action: PlaybackActionPayload) : ListenTogetherEvent()')
+ s=s.replace('          sendPlaybackAction(action.action, action.trackId, action.position, action.trackInfo, action.insertNext, action.queue, action.queueTitle, action.volume)\n          scope.launch { _events.emit(ListenTogetherEvent.PlaybackSync(action)) }','          scope.launch { _events.emit(ListenTogetherEvent.ParticipantPlayback(action)) }')
+ p.write_text(s,encoding='utf-8')
+p=base/'listentogether/ListenTogetherManager.kt';s=p.read_text(encoding='utf-8')
+if 'participantActionMutex' not in s:
+ s=s.replace('import kotlinx.coroutines.launch', 'import kotlinx.coroutines.launch\nimport kotlinx.coroutines.sync.Mutex\nimport kotlinx.coroutines.sync.withLock')
+ s=s.replace('  private var eventCollectorJob: Job? = null', '  private var eventCollectorJob: Job? = null\n  private val participantActionMutex = Mutex()')
+ s=s.replace('      is ListenTogetherEvent.PlaybackSync -> {', '''      is ListenTogetherEvent.ParticipantPlayback -> {
+        scope.launch {
+          participantActionMutex.withLock {
+            var waits = 0
+            while (isSyncing && waits++ < 200) delay(25)
+            if (!isHost || !isInRoom || !allowParticipantControl || isSyncing) return@withLock
+            val action = event.action
+            handlePlaybackSync(action)
+            client.sendPlaybackAction(action.action, action.trackId, action.position, action.trackInfo, action.insertNext, action.queue, action.queueTitle, action.volume)
+            delay(225)
+          }
+        }
+      }
+      is ListenTogetherEvent.PlaybackSync -> {''')
+ p.write_text(s,encoding='utf-8')

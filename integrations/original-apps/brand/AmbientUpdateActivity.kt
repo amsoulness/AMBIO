@@ -225,11 +225,29 @@ object AmbientUpdateStorage {
       directory.listFiles()?.forEach { file ->
         if(file.isFile && file.canonicalFile.parentFile==directory && file.name.matches(Regex("AMBIO-\\d+\\.apk")) && file.name!=keep)file.delete()
       }
+      // Earlier Music updater builds used a different app-owned directory.
+      val legacy=File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS),"echo_updates").canonicalFile
+      legacy.listFiles()?.forEach { file ->
+        if(file.isFile && file.canonicalFile.parentFile==legacy && file.extension.equals("apk",true)) {
+          val archive=context.packageManager.getPackageArchiveInfo(file.absolutePath,0)
+          val version=archive?.let { if(Build.VERSION.SDK_INT>=28)it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong() }
+          if(archive?.packageName==context.packageName && version!=null && version<=BuildConfig.VERSION_CODE.toLong())file.delete()
+        }
+      }
       if(pending==null) {
         val id=saved.getLong("id",-1L)
         if(id>=0)context.getSystemService(DownloadManager::class.java).remove(id)
         saved.edit().remove("id").remove("release").remove("path").apply()
       }
     }
+  }
+}
+
+/** Runs after Android commits an in-place update, without requiring the launcher. */
+class AmbientUpdateCleanupReceiver: BroadcastReceiver() {
+  override fun onReceive(context:Context,intent:Intent) {
+    if(intent.action!=Intent.ACTION_MY_PACKAGE_REPLACED)return
+    val pending=goAsync()
+    Thread({try { AmbientUpdateStorage.clean(context.applicationContext) } finally { pending.finish() }},"AMBIO update cleanup").start()
   }
 }
