@@ -4,6 +4,7 @@ Each preview has its own changes, validation and known limitations. APKs remain 
 
 | Preview | Changes introduced | Notes |
 | --- | --- | --- |
+| 13.1 | Direct update download recovery | [Release](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.13.1) / [Detailed notes](TEST_13_1.md) |
 | 13 | Public Drive streaming, participant controls, lyric tracking and Music thumbnails | [Release](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.13) / [Detailed notes](TEST_13.md) |
 | 12 | Browser timing, completed-download installer handoff, network readers and old update-APK cleanup | [Release](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.12) / [Detailed notes](PREVIEW_12.md) |
 | 11 | HLS quality choices with associated audio and source validation | [Release](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-preview.11) / [Detailed notes](PREVIEW_11.md) |

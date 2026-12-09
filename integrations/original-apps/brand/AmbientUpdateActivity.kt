@@ -31,6 +31,8 @@ class AmbientUpdateActivity : Activity() {
   private var release: JSONObject? = null
   private var verified: File? = null
   private var verifying = false
+  @Volatile private var directCancelled = false
+  @Volatile private var directDownloading = false
   private var active = false
   private val poll = object : Runnable {
     override fun run() { if (active) { updateProgress(); main.postDelayed(this, 1000) } }
@@ -78,24 +80,47 @@ class AmbientUpdateActivity : Activity() {
   }
   private fun startDownload() {
     val info=release?:return
+    if(directDownloading)return
     val previous=saved.getLong("id",-1)
     if(previous!=-1L)downloads.remove(previous)
     verified=null;install.isEnabled=false;download.isEnabled=false
     val name="AMBIO-${info.getInt("versionCode")}.apk"
     val file=File(getExternalFilesDir(null),"updates/$name")
     file.parentFile?.mkdirs();if(file.exists())file.delete()
-    val request=DownloadManager.Request(Uri.parse(info.getString("downloadUrl")))
-      .setTitle("AMBIO ${info.getString("versionName")}")
-      .setMimeType("application/vnd.android.package-archive")
-      .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-      .setDestinationInExternalFilesDir(this,null,"updates/$name")
-    try {
-      val id=downloads.enqueue(request)
-      saved.edit().putLong("id",id).putString("release",info.toString()).putString("path",file.absolutePath).apply()
-      progress.visibility=android.view.View.VISIBLE;status.text="Downloading update…"
-    } catch(e:Exception) { status.text="Download failed. ${e.message}";download.isEnabled=true }
+    directCancelled=false;directDownloading=true
+    saved.edit().remove("id").putString("release",info.toString()).putString("path",file.absolutePath).apply()
+    progress.visibility=android.view.View.VISIBLE;progress.isIndeterminate=true
+    status.text="Connecting to GitHub…"
+    worker.execute {
+      try {
+        var lastProgress=0L
+        echo.music.iad1tya.utils.RingtoneSourceDownloader.download(info.getString("downloadUrl"),emptyMap(),file,
+          checkCancelled={ if(directCancelled)throw java.util.concurrent.CancellationException("Download cancelled") },
+          progress={ done,total ->
+            val now=SystemClock.elapsedRealtime()
+            if(now-lastProgress>=300 || done==total) {
+              lastProgress=now
+              main.post { if(!isDestroyed) {
+                progress.isIndeterminate=total<=0
+                if(total>0)progress.progress=(done*100/total).toInt()
+                status.text="Downloading update… ${done/1048576} / ${if(total>0)total/1048576 else info.optLong("size",0)/1048576} MB"
+              } }
+            }
+          })
+        require(file.length()==info.getLong("size")) { "Incomplete APK download" }
+        main.post { directDownloading=false;if(!isDestroyed)verify() }
+      } catch(e:Exception) {
+        file.delete()
+        main.post { directDownloading=false;if(!isDestroyed) {
+          status.text="Download stopped: ${e.message?.replace("Audio", "Update")}. Tap Retry download or Open APK in browser."
+          download.text="Retry download";download.isEnabled=true;progress.visibility=android.view.View.GONE
+        } }
+      }
+    }
   }
+
   private fun updateProgress() {
+    if(directDownloading)return
     val previous=runCatching { JSONObject(saved.getString("release",null) ?: "{}") }.getOrNull()
     if(previous != null && previous.optInt("versionCode",0) <= BuildConfig.VERSION_CODE) {
       AmbientUpdateStorage.clean(this)
@@ -155,7 +180,7 @@ class AmbientUpdateActivity : Activity() {
         return
       }
       val id=saved.getLong("id",-1L)
-      val uri=if(id>=0)downloads.getUriForDownloadedFile(id) else null
+      val uri=if(id>=0)downloads.getUriForDownloadedFile(id) else FileProvider.getUriForFile(this,"$packageName.ambio.updates",file)
       if(uri==null) {
         status.text="Android's completed download is unavailable. Use Open APK in browser."
         return
@@ -185,7 +210,7 @@ class AmbientUpdateActivity : Activity() {
   }
   override fun onResume(){super.onResume();active=true;main.post(poll)}
   override fun onPause(){active=false;main.removeCallbacks(poll);super.onPause()}
-  override fun onDestroy(){main.removeCallbacksAndMessages(null);worker.shutdown();super.onDestroy()}
+  override fun onDestroy(){directCancelled=true;main.removeCallbacksAndMessages(null);worker.shutdown();super.onDestroy()}
 }
 
 
