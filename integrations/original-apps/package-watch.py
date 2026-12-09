@@ -44,6 +44,11 @@ with zipfile.ZipFile(aar) as archive:
         if name.endswith('.jar'):
             with zipfile.ZipFile(io.BytesIO(archive.read(name))) as jar:
                 classes.update(jar.namelist())
+                for branded in ('app/utils/CommonUtilsKt.class', 'syncplaymobile/shared/KiteBuildConfig.class'):
+                    if branded in jar.namelist():
+                        data = jar.read(branded)
+                        assert b'AMBIO' in data and b'Ambient Noise' not in data, f'Outdated compiled Watch name in {branded}'
+
     for required in ('app/SyncplayActivity.class', 'app/AmbientWatchInitializer.class',
                      'app/server/SyncplayServerService.class', 'app/player/SyncplayMediaSessionService.class'):
         if required not in classes:
