@@ -28,3 +28,5 @@ The three frozen MainActivity legacy calls are intentional: 1 Toast, 1 AlertDial
 `test17-ui.py` applies the visual-only Listen Together refresh, clean Lyrics Timing menu, shared glass row/search/navigation styling, queue mascot, banner parallax and mini-player progress accent. `AmbioAnimatedAnimeArt.kt` uses layer/draw animation state with visibility/lifecycle/reduced-motion gating. `AnimePreferencesTest.kt` checks the actual Android preferences under Robolectric; pure policy and updater comparison/selection/error tests are also included.
 
 The launcher uses the Music-owned `AmbioGlassHub` with the same Music/Watch launch targets. The main updater queries live Releases with prerelease filtering and retains checksum/certificate/PackageInstaller verification. The exception ledger records the two original-file hashes after explicit user authorization. The original frozen baseline is preserved, not silently reset.
+
+Release presentation follows [the Test 15 style](../../docs/RELEASE_STYLE.md).

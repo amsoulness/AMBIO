@@ -33,7 +33,7 @@ AMBIO has its own identity, logo, opening screen and settings preset. The origin
 
 | Download | Details |
 | --- | --- |
-| **[AMBIO Test 17 APK](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.17/AMBIO-v0.1.0-test.17.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
+| **[AMBIO - Test 17 by Aslns](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.17/AMBIO-v0.1.0-test.17.apk)** | One APK containing Music and Watch Together; approximately 264 MB |
 | [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.17) | Changes, validation and checksum |
 | [All releases](https://github.com/amsoulness/AMBIO/releases) | Previous builds and version history |
 
