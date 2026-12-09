@@ -18,21 +18,21 @@ class ParticipantControlBridge {
   private var enabled=false
   private val pending=linkedMapOf<String,Parts>()
   private val seen=linkedSetOf<String>()
-  fun sync(room:String,hostId:String,selfId:String) {
+  @Synchronized fun sync(room:String,hostId:String,selfId:String) {
     val next="$room/$hostId/$selfId"
     if(identity!=next){identity=next;host=hostId;self=selfId;token="";generation=0;enabled=false;pending.clear();seen.clear()}
   }
-  fun grant(allow:Boolean):List<String> {
+  @Synchronized fun grant(allow:Boolean):List<String> {
     check(self==host && self.isNotEmpty())
-    token=UUID.randomUUID().toString();generation++;enabled=allow
+    token=UUID.randomUUID().toString();generation=maxOf(generation+1,System.currentTimeMillis());enabled=allow
     return grantFrames()
   }
-  fun grantFrames():List<String> = if(self==host && token.isNotEmpty()) frames("G:$generation:$token:${if(enabled) 1 else 0}") else emptyList()
-  fun request(bytes:ByteArray):List<String> {
+  @Synchronized fun grantFrames():List<String> = if(self==host && token.isNotEmpty()) frames("G:$generation:$token:${if(enabled) 1 else 0}") else emptyList()
+  @Synchronized fun request(bytes:ByteArray):List<String> {
     if(!enabled || self==host || token.isEmpty())return emptyList()
     return frames("A:$token:${Base64.getEncoder().encodeToString(bytes)}")
   }
-  fun receive(sender:String,text:String,members:Set<String>,now:Long=System.currentTimeMillis()):Received? {
+  @Synchronized fun receive(sender:String,text:String,members:Set<String>,now:Long=System.currentTimeMillis()):Received? {
     if(!text.startsWith(PREFIX)||sender !in members)return null
     return runCatching {
       pending.entries.removeAll { now-it.value.started>10000 }

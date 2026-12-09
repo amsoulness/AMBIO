@@ -104,7 +104,7 @@ The room synchronizes playback state; it does **not** distribute your video file
 - Share/select the original public Drive URL through the room's shared playlist when supported.
 - Existing audio/subtitle controls remain; quality choices depend on source-provided alternatives.
 
-Nine source/range regression tests passed. The supplied public Drive link passed small initial/seek byte probes. Device decoding, track selection and two-phone sync still require retesting; 4K HDR performance remains unconfirmed.
+Nine source/range and four participant authorization tests passed. The supplied public Drive link passed small initial/seek byte probes. The participant grant/request/seek/revoke path also passed a live two-client protocol check. Device decoding, track selection and two-phone sync still require retesting; 4K HDR performance remains unconfirmed.
 
 - Music: smaller community thumbnails, live lyric seek/offset state, and host-authorized participant playback/queue control through a compatible community room service. Use Test 13 on both phones and create a new room.
 

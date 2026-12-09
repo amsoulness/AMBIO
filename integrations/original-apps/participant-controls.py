@@ -61,6 +61,7 @@ if 'private val participantControls' not in s:
       return compatible
     }
     return saved''')
+ s=s.replace('          scope.launch {\n            _events.emit(ListenTogetherEvent.HostChanged', '          _roomState.value = _roomState.value?.copy(allowParticipantControl = false)\n          if (isHost) publishControlGrant(false)\n          scope.launch {\n            _events.emit(ListenTogetherEvent.HostChanged')
  s=s.replace('          log(LogLevel.INFO, "User joined", payload.username)', '          if (isHost) publishControlGrant()\n          log(LogLevel.INFO, "User joined", payload.username)')
  s=s.replace('          if (payload.message.startsWith("\\u200B[RPLY:")) {','          if (receiveControlMessage(payload)) return\n          if (payload.message.startsWith("\\u200B[RPLY:")) {')
  old='''    sendMessage(
