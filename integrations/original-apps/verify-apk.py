@@ -28,6 +28,7 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
         b'Lapp/browser/BrowserRoomBridge;',
         b'Lapp/player/resolver/PublicDriveResolver;',
         b'Lcom/aslns/ambientnoise/AmbientInstallResultReceiver;',
+        b'Lecho/music/iad1tya/lyrics/MochyLyricsRanking;',
         b'Lecho/music/iad1tya/listentogether/ParticipantControlBridge;',
         b'Lapp/player/resolver/PublicDriveServer;',
         b'Lapp/player/resolver/HlsQuality;',
