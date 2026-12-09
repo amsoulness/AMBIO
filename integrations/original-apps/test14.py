@@ -28,7 +28,7 @@ if '    PlayerBackgroundStyle.GLOW_ANIMATED -> {' in s:
 s=s.replace('    PlayerBackgroundStyle.GRADIENT -> {','    PlayerBackgroundStyle.GRADIENT, PlayerBackgroundStyle.GLOW_ANIMATED -> {')
 p.write_text(s,encoding='utf-8')
 p=base/'ui/component/MetroLyrics.kt';s=p.read_text(encoding='utf-8')
-s=s.replace('LaunchedEffect(isActiveLine) {','LaunchedEffect(isActiveLine, entry.time, lyricsOffset) {')
+s=s.replace('LaunchedEffect(isActiveLine) {','LaunchedEffect(isActiveLine, words, lyricsOffset) {')
 s=s.replace('System.currentTimeMillis()', 'android.os.SystemClock.elapsedRealtime()')
 s=s.replace('(if (currentlyPlaying) elapsed else 0L)', '(if (currentlyPlaying) elapsed.coerceIn(0L, 250L) else 0L)')
 p.write_text(s,encoding='utf-8')
