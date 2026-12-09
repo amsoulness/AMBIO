@@ -15,7 +15,16 @@ object AnimePillIcon {
   val weak=WeakReference(view);val resources=view.resources
   worker.execute {
    val image=bitmap?:BitmapFactory.decodeResource(resources,R.drawable.ambio_anime_chibi,BitmapFactory.Options().apply {inSampleSize=8}).also {bitmap=it}
-   Handler(Looper.getMainLooper()).post {weak.get()?.let {if(it.isAttachedToWindow)it.setImageBitmap(image)}}
+   Handler(Looper.getMainLooper()).post {weak.get()?.let {if(it.isAttachedToWindow){
+     it.setImageBitmap(image)
+     val prefs=AnimePrefs.prefs(it.context)
+     val reduced=android.provider.Settings.Global.getFloat(it.context.contentResolver,android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,1f)==0f
+     if(prefs.getBoolean("animate",true)&&!reduced){
+      it.scaleX=.5f;it.scaleY=.5f
+      it.animate().scaleX(1f).scaleY(1f).setDuration(220).start()
+      android.animation.ObjectAnimator.ofFloat(it,"rotation",0f,-9f,8f,0f).apply {duration=320;start()}
+     }
+    }}}
   }
  }
 }

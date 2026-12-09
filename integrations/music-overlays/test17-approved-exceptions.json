@@ -1,0 +1,7 @@
+{
+  "authorization": "User explicitly unlocked these two files, then all frozen files; this pass uses only these two UI/updater exceptions. MainActivity and Watch internals remain unchanged.",
+  "files": {
+    "integrations\\original-apps\\CombinedLauncherActivity.kt": "c456aca610386af23c5484cf0395dd9aab176983936edc812e8bdf881631e082",
+    "integrations\\original-apps\\brand\\AmbientUpdateActivity.kt": "29ad09dcf62dc01b229c4a55fcc2f61439604acb95285d2fd64dce9eb5c4db40"
+  }
+}

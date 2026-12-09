@@ -5,7 +5,7 @@ frozen=set(json.loads((root/'integrations/music-overlays/frozen-watch-shared.sha
 def edit(p,fn):
  assert str(p.relative_to(root)) not in frozen,p
  s=p.read_text(encoding='utf-8');p.write_text(fn(s),encoding='utf-8')
-for name in ['MusicProviderManager','MusicAnime','MusicTransitions','MusicNotices','SafeVolumeRamp']:
+for name in ['MusicProviderManager','MusicAnime','MusicTransitions','MusicNotices','SafeVolumeRamp','AmbioVersionComparator','ListenGlass','AmbioAnimatedAnimeArt','AnimeMotionPolicy','AmbioGlassHub','ObsidianGlass','MusicMiniProgress']:
  shutil.copyfile(here/(name+'.kt'),design/(name+'.kt'))
 lyrics=echo/'lyrics/src/main/kotlin/echo/music/iad1tya/lyrics'
 for name in ['ProviderPolicy','MusicProviderPrefs','AlignedTranslation','GoogleTranslateEngine']:
@@ -192,7 +192,7 @@ p=base/'ui/screens/settings/PlayerSettings.kt'
 edit(p,lambda s:s.replace('rememberPreference(CrossfadeManualSkipKey, defaultValue = false)','rememberPreference(CrossfadeManualSkipKey, defaultValue = true)').replace('                      valueRange = 1f..15f,\n                      steps = 14,','                      valueRange = 1f..12f,\n                      steps = 10,'))
 # Real code copied to JVM regression tests, without changing any shared dependencies.
 tests=echo/'core/src/test/kotlin/echo/music/iad1tya/musicupgrade';tests.mkdir(parents=True,exist_ok=True)
-for source in [here/'ProviderPolicy.kt',here/'AlignedTranslation.kt',here/'LyricSelectionCache.kt',here/'SafeVolumeRamp.kt',here/'MusicUpgradeRegressionTest.kt',root/'integrations/music-overlays/ArtworkRetention.kt']:
+for source in [here/'AnimeMotionPolicy.kt',here/'AnimeMotionPolicyTest.kt',here/'AmbioVersionComparator.kt',here/'AmbioUpdaterTest.kt',here/'ProviderPolicy.kt',here/'AlignedTranslation.kt',here/'LyricSelectionCache.kt',here/'SafeVolumeRamp.kt',here/'MusicUpgradeRegressionTest.kt',root/'integrations/music-overlays/ArtworkRetention.kt']:
  shutil.copyfile(source,tests/source.name)
 
 # Keep lyric translation rows at a fixed height between loading and the final fade.

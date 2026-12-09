@@ -1,6 +1,7 @@
 package com.aslns.ambientnoise
 
 import android.app.Activity
+import androidx.compose.foundation.layout.fillMaxSize
 import android.app.DownloadManager
 import android.content.*
 import android.content.pm.PackageManager
@@ -19,11 +20,12 @@ import java.net.URL
 import java.security.MessageDigest
 import java.util.concurrent.Executors
 
-class AmbientUpdateActivity : Activity() {
+class AmbientUpdateActivity : androidx.activity.ComponentActivity() {
   private val worker = Executors.newSingleThreadExecutor()
   private val main = Handler(Looper.getMainLooper())
   private val saved by lazy { getSharedPreferences("ambio_updates", MODE_PRIVATE) }
   private val downloads by lazy { getSystemService(DownloadManager::class.java) }
+  private lateinit var releaseNotes: TextView
   private lateinit var available: TextView
   private var preparingInstall=false
   private var resumed=false
@@ -45,10 +47,11 @@ class AmbientUpdateActivity : Activity() {
     window.statusBarColor=Color.rgb(6,9,18)
     window.navigationBarColor=Color.rgb(6,9,18)
     fun dp(n:Int)=(n*resources.displayMetrics.density).toInt()
-    fun shape(color:Int,radius:Int=22)=android.graphics.drawable.GradientDrawable().apply { setColor(color);cornerRadius=dp(radius).toFloat() }
+    fun shape(color:Int,radius:Int=22)=android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TL_BR,intArrayOf(color,Color.rgb(17,13,28))).apply {cornerRadius=dp(radius).toFloat();setStroke(dp(1),Color.argb(36,216,190,245))}
     val scroll=ScrollView(this).apply { setBackgroundColor(Color.rgb(6,9,18));isFillViewport=true }
     val column=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL;setPadding(dp(24),dp(24),dp(24),dp(32)) }
     scroll.addView(column)
+    scroll.setOnApplyWindowInsetsListener {view,insets->view.setPadding(0,insets.systemWindowInsetTop,0,insets.systemWindowInsetBottom);insets}
     fun text(value:String,size:Float,color:Int=Color.WHITE)=TextView(this).apply { text=value;textSize=size;setTextColor(color);setPadding(0,dp(5),0,dp(5)) }
     fun gap(size:Int){column.addView(Space(this),LinearLayout.LayoutParams(1,dp(size)))}
     val back=text("‹   Back",16f,Color.rgb(155,174,204)).apply { setOnClickListener { finish() };setPadding(0,dp(8),0,dp(20)) };column.addView(back)
@@ -59,20 +62,30 @@ class AmbientUpdateActivity : Activity() {
     gap(22)
     val versionCard=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL;background=shape(Color.rgb(18,24,39));setPadding(dp(20),dp(16),dp(20),dp(16)) }
     versionCard.addView(text("CURRENT VERSION",11f,Color.rgb(145,163,191)))
-    versionCard.addView(text(BuildConfig.VERSION_NAME,18f).apply { setTypeface(typeface,android.graphics.Typeface.BOLD) })
+    versionCard.addView(text("${BuildConfig.VERSION_NAME} · Build ${BuildConfig.VERSION_CODE}",18f).apply { setTypeface(typeface,android.graphics.Typeface.BOLD) })
     available=text("Checking for a newer release…",14f,Color.rgb(49,211,233));versionCard.addView(available)
     column.addView(versionCard)
     gap(14)
+    if(echo.music.iad1tya.ui.musicdesign.AnimePrefs.read(this).intensity!="Off") {
+      val mascot=androidx.compose.ui.platform.ComposeView(this).apply {setContent {
+        androidx.compose.runtime.CompositionLocalProvider(echo.music.iad1tya.LocalPlayerConnection provides null) {
+          echo.music.iad1tya.ui.musicdesign.AnimeArt("update",androidx.compose.ui.Modifier.fillMaxSize())
+        }
+      }}
+      column.addView(mascot,LinearLayout.LayoutParams(-1,dp(128)))
+    }
     val statusCard=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL;background=shape(Color.rgb(18,24,39));setPadding(dp(20),dp(16),dp(20),dp(18)) }
     statusCard.addView(text("UPDATE STATUS",11f,Color.rgb(145,163,191)))
     status=text("Ready to check for updates.",16f);status.setLineSpacing(dp(3).toFloat(),1f);statusCard.addView(status)
     progress=ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal).apply { max=100;visibility=android.view.View.GONE;progressTintList=android.content.res.ColorStateList.valueOf(Color.rgb(49,211,233));progressBackgroundTintList=android.content.res.ColorStateList.valueOf(Color.rgb(40,52,72)) }
     statusCard.addView(progress,LinearLayout.LayoutParams(-1,dp(8)).apply { topMargin=dp(14) });column.addView(statusCard)
+    releaseNotes=text("",14f,Color.rgb(208,193,225)).apply {visibility=android.view.View.GONE}
+    column.addView(releaseNotes)
     gap(20)
     fun button(name:String,primary:Boolean=false,action:()->Unit):Button {
       val drawable=android.graphics.drawable.StateListDrawable()
       drawable.addState(intArrayOf(-android.R.attr.state_enabled),shape(Color.rgb(29,37,52),18))
-      drawable.addState(intArrayOf(),if(primary) android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(Color.rgb(255,174,64),Color.rgb(244,100,112))).apply { cornerRadius=dp(18).toFloat() } else shape(Color.rgb(21,33,49),18))
+      drawable.addState(intArrayOf(),if(primary) android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(Color.rgb(230,199,138),Color.rgb(168,85,247))).apply { cornerRadius=dp(18).toFloat() } else shape(Color.rgb(21,33,49),18))
       return Button(this).apply { text=name;isAllCaps=false;textSize=15f;setTypeface(typeface,android.graphics.Typeface.BOLD);backgroundTintList=null;background=drawable
         setTextColor(android.content.res.ColorStateList(arrayOf(intArrayOf(-android.R.attr.state_enabled),intArrayOf()),intArrayOf(Color.rgb(105,119,141),if(primary)Color.rgb(12,15,23) else Color.rgb(206,224,245))))
         setOnClickListener { action() }
@@ -87,24 +100,30 @@ class AmbientUpdateActivity : Activity() {
         column.addView(this,LinearLayout.LayoutParams(-1,dp(56)).apply { bottomMargin=dp(10) }) }
     }
     download=button("Download update",true) { startDownload() }.apply { isEnabled=false }
-    install=button("Install verified update",true) { installVerified() }.apply { isEnabled=false }
-    button("Use Android file installer") { openVerifiedInSystemInstaller() }
-    button("Copy installation details") { copyInstallDetails() }
-    button("Check for updates") { check() }
+    install=button("Install verified update",true) { installVerified() }.apply { isEnabled=false;visibility=android.view.View.GONE }
+
+    button("Check for updates / Retry",true) { check() }
     button("Download through browser") { openBrowserDownload() }
     button("Read release notes") { startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(release?.optString("notesUrl") ?: "https://github.com/amsoulness/AMBIO/releases"))) }
+    val more=LinearLayout(this).apply {orientation=LinearLayout.VERTICAL;visibility=android.view.View.GONE;background=shape(Color.rgb(22,17,34));setPadding(dp(12),dp(8),dp(12),dp(8))}
+    fun option(label:String,action:()->Unit){more.addView(text(label,14f,Color.rgb(208,193,225)).apply {setPadding(dp(12),dp(16),dp(12),dp(16));isClickable=true;isFocusable=true;setOnClickListener {action()}})}
+    option("Install verified update"){installVerified()}
+    option("Use Android file installer"){openVerifiedInSystemInstaller()}
+    option("Copy installation details"){copyInstallDetails()}
+    button("More install options ▾"){more.visibility=if(more.visibility==android.view.View.VISIBLE)android.view.View.GONE else android.view.View.VISIBLE}
+    column.addView(more)
     gap(10)
     column.addView(text("Verified before installation",13f,Color.rgb(49,211,233)))
     column.addView(text("Your library and settings stay with you. Android will ask you to confirm installation.",13f,Color.rgb(145,163,191)))
     gap(14)
     column.addView(text("AMBIO · by Aslns",12f,Color.rgb(108,125,151)))
     setContentView(scroll)
-    if(android.animation.ValueAnimator.areAnimatorsEnabled()) {
+    if(android.animation.ValueAnimator.areAnimatorsEnabled() && echo.music.iad1tya.ui.musicdesign.AnimePrefs.prefs(this).getBoolean("animate",true)) {
       for(index in 0 until column.childCount) {
         val child=column.getChildAt(index)
-        if(child is Space)continue
+        if(child is Space || child.visibility!=android.view.View.VISIBLE)continue
         child.alpha=0f;child.translationY=dp(12).toFloat()
-        child.animate().alpha(1f).translationY(0f).setStartDelay(minOf(index*24L,180L)).setDuration(280)
+        child.animate().alpha(1f).translationY(0f).setStartDelay(minOf(index*18L,108L)).setDuration(280)
           .setInterpolator(android.view.animation.DecelerateInterpolator()).start()
       }
     }
@@ -113,30 +132,32 @@ class AmbientUpdateActivity : Activity() {
     check()
   }
   private fun check() {
-    status.text="Checking GitHub…"
+    if(directDownloading||verifying)return
+    status.text="Checking GitHub…";download.isEnabled=false
+    echo.music.iad1tya.ui.musicdesign.AmbioPillFeedback.show(this,"Checking for updates…")
     worker.execute {
       try {
-        val connection=URL("https://raw.githubusercontent.com/amsoulness/AMBIO/main/updates/android.json").openConnection() as HttpURLConnection
-        connection.connectTimeout=15000;connection.readTimeout=20000;connection.setRequestProperty("Cache-Control","no-cache")
-        val info=try { connection.inputStream.bufferedReader().use { JSONObject(it.readText()) } } finally { connection.disconnect() }
+        val info=liveAmbioRelease(this)
         val uri=Uri.parse(info.getString("downloadUrl"))
         require(uri.scheme=="https" && uri.host=="github.com" && uri.path.orEmpty().startsWith("/amsoulness/AMBIO/releases/download/")) { "Unexpected download host" }
-        require(info.getString("sha256").matches(Regex("[a-fA-F0-9]{64}"))) { "Missing release checksum" }
+
         main.post {
           if(isDestroyed)return@post
           release=info
-          available.text=if(info.getInt("versionCode")>BuildConfig.VERSION_CODE) "Available: ${info.getString("versionName")} · ${info.optLong("size",0)/1048576} MB" else "You have the latest release"
-          val newer=info.getInt("versionCode")>BuildConfig.VERSION_CODE
-          status.text=if(newer) "Available: ${info.getString("versionName")}" else "You're up to date (${info.getString("versionName")})."
+          releaseNotes.text=info.optString("changelog").take(8000);releaseNotes.visibility=if(releaseNotes.text.isNotBlank())android.view.View.VISIBLE else android.view.View.GONE
+          available.text=if(ambioReleaseComparison(info)>0) "Available: ${info.getString("versionName")} · ${info.optLong("size",0)/1048576} MB" else "Installed: ${BuildConfig.VERSION_NAME}"
+          val newer=ambioReleaseComparison(info)>0
+          status.text=echo.music.iad1tya.ui.musicdesign.AmbioUpdatePolicy.status(BuildConfig.VERSION_NAME,BuildConfig.VERSION_CODE.toLong(),echo.music.iad1tya.ui.musicdesign.AmbioRelease(info.getString("versionName"),info.optLong("versionCode").takeIf {it>0},info.getString("downloadUrl")))
           download.isEnabled=newer
           updateProgress()
           if(newer && intent.getBooleanExtra("download_now",false)) { intent.removeExtra("download_now");startDownload() }
         }
-      } catch(e:Exception) { main.post { if(!isDestroyed)status.text="Could not check updates. ${e.message}" } }
+      } catch(e:Exception) { main.post { if(!isDestroyed){release=null;available.text="Check failed · installed ${BuildConfig.VERSION_NAME}";status.text="Could not check updates. ${e.message}. Tap Retry or Download through browser."} } }
     }
   }
   private fun startDownload() {
     val info=release?:return
+    if(!info.optString("sha256").matches(Regex("[a-fA-F0-9]{64}"))){status.text="Release checksum is unavailable. Use Download through browser to update safely.";return}
     if(directDownloading)return
     val previous=saved.getLong("id",-1)
     if(previous!=-1L)downloads.remove(previous)
@@ -179,7 +200,7 @@ class AmbientUpdateActivity : Activity() {
   private fun updateProgress() {
     if(directDownloading)return
     val previous=runCatching { JSONObject(saved.getString("release",null) ?: "{}") }.getOrNull()
-    if(previous != null && previous.optInt("versionCode",0) <= BuildConfig.VERSION_CODE) {
+    if(previous != null && previous.optInt("versionCode",0)>0 && previous.optInt("versionCode",0) <= BuildConfig.VERSION_CODE) {
       AmbientUpdateStorage.clean(this)
       return
     }
@@ -216,9 +237,13 @@ class AmbientUpdateActivity : Activity() {
         val own=packageManager.getPackageInfo(packageName,flags)
         @Suppress("DEPRECATION")
         fun certificates(p:android.content.pm.PackageInfo)=if(Build.VERSION.SDK_INT>=28)p.signingInfo?.apkContentsSigners else p.signatures
+        val archiveCode=if(Build.VERSION.SDK_INT>=28)archive.longVersionCode else archive.versionCode.toLong()
+        require(archiveCode>BuildConfig.VERSION_CODE) { "Downloaded APK is not newer than the installed build" }
+        if(info.optLong("versionCode",0)>0)require(archiveCode==info.getLong("versionCode")) { "APK version does not match release metadata" }
+        info.put("versionCode",archiveCode);saved.edit().putString("release",info.toString()).apply()
         require(archive.packageName==packageName) { "Wrong application package" }
         require(certificates(archive)?.map { it.toCharsString() }?.toSet()==certificates(own)?.map { it.toCharsString() }?.toSet()) { "APK signing key does not match" }
-        main.post { if(!isDestroyed){verified=file;verifying=false;status.text="Update verified. Tap Install update.";install.isEnabled=true;progress.visibility=android.view.View.GONE} }
+        main.post { if(!isDestroyed){verified=file;verifying=false;status.text="Update verified. Tap Install update.";install.isEnabled=true;install.visibility=android.view.View.VISIBLE;progress.visibility=android.view.View.GONE} }
       } catch(e:Exception) { main.post { verifying=false;if(!isDestroyed){status.text="Verification failed: ${e.message}";download.isEnabled=true} } }
     }
   }
@@ -316,7 +341,7 @@ class AmbientUpdateActivity : Activity() {
     val session=if(id>=0)packageManager.packageInstaller.getSessionInfo(id) else null
     val text="AMBIO installation details\nVersion: ${BuildConfig.VERSION_NAME}\nAndroid: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})\nSession: $id; active: ${session?.isActive}; progress: ${session?.progress}\nStatus: ${saved.getInt("install_status",-999)}; legacy: ${saved.getInt("install_legacy_status",0)}\nResult: ${saved.getString("install_raw_message", "No result callback received")}\nPhase: ${saved.getString("install_phase","none")}"
     (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("AMBIO installation details",text))
-    Toast.makeText(this,"Installation details copied",Toast.LENGTH_SHORT).show()
+    echo.music.iad1tya.ui.musicdesign.AmbioPillFeedback.show(this,"Installation details copied")
   }
   private fun openVerifiedInSystemInstaller() {
     val file=verified
@@ -399,10 +424,8 @@ object AmbientUpdatePrompt {
     job.execute {
       try {
         AmbientUpdateStorage.clean(activity.applicationContext)
-        val connection=URL("https://raw.githubusercontent.com/amsoulness/AMBIO/main/updates/android.json").openConnection() as HttpURLConnection
-        connection.connectTimeout=10000;connection.readTimeout=10000;connection.setRequestProperty("Cache-Control","no-cache")
-        val release=try { connection.inputStream.bufferedReader().use { JSONObject(it.readText()) } } finally { connection.disconnect() }
-        if(release.getInt("versionCode")>BuildConfig.VERSION_CODE) activity.runOnUiThread {
+        val release=liveAmbioRelease(activity)
+        if(ambioReleaseComparison(release)>0) activity.runOnUiThread {
           if(!activity.isFinishing && !activity.isDestroyed) android.app.AlertDialog.Builder(activity)
             .setTitle("AMBIO update available")
             .setMessage("${release.getString("versionName")} is ready. Download the update now?")
@@ -487,3 +510,30 @@ class AmbientInstallResultReceiver:BroadcastReceiver() {
     AmbientInstallResult.current?.get()?.installationResult(message)
   }
 }
+
+// Proposed updater-only helper. Requires explicit approval to unlock this file.
+private fun liveAmbioRelease(context:Context): JSONObject {
+  val connection=URL("https://api.github.com/repos/amsoulness/AMBIO/releases?per_page=20").openConnection() as HttpURLConnection
+  connection.connectTimeout=15000;connection.readTimeout=20000;connection.useCaches=false
+  connection.setRequestProperty("Cache-Control","no-cache")
+  connection.setRequestProperty("Accept","application/vnd.github+json")
+  connection.setRequestProperty("User-Agent","AMBIO/${BuildConfig.VERSION_NAME}")
+  val releases=try {
+    check(connection.responseCode==200) { "GitHub HTTP ${connection.responseCode}; retry or open GitHub Releases" }
+    org.json.JSONArray(connection.inputStream.bufferedReader().use {it.readText()})
+  } finally {connection.disconnect()}
+  val candidates=(0 until releases.length()).mapNotNull {i->
+    val release=releases.getJSONObject(i)
+    val version=release.optString("tag_name")
+    val comparator=echo.music.iad1tya.ui.musicdesign.AmbioVersionComparator
+    if(release.optBoolean("draft")||!comparator.valid(version)||(!comparator.isPrerelease(BuildConfig.VERSION_NAME)&&!context.getSharedPreferences("ambio.music.notices",0).getBoolean("prereleases",false)&&(release.optBoolean("prerelease")||comparator.isPrerelease(version))))return@mapNotNull null
+    val assets=release.optJSONArray("assets")?:return@mapNotNull null
+    val apk=(0 until assets.length()).map {assets.getJSONObject(it)}.firstOrNull {
+      it.optString("name").endsWith(".apk",true)&&it.optString("state")=="uploaded"&&it.optLong("size")>0&&it.optString("browser_download_url").startsWith("https://github.com/amsoulness/AMBIO/releases/download/")
+    }?:return@mapNotNull null
+    val code=Regex("""(?im)^versionCode\s*:\s*(\d+)""").find(release.optString("body"))?.groupValues?.get(1)?.toLongOrNull()
+    JSONObject().put("versionName",version.removePrefix("v").removePrefix("V")).put("versionCode",code?:0).put("downloadUrl",apk.getString("browser_download_url")).put("size",apk.getLong("size")).put("sha256",apk.optString("digest").removePrefix("sha256:")).put("changelog",release.optString("body"))
+  }
+  return candidates.maxWithOrNull {a,b->echo.music.iad1tya.ui.musicdesign.AmbioVersionComparator.compare(a.getString("versionName"),b.getString("versionName"),a.optLong("versionCode").takeIf {it>0},b.optLong("versionCode").takeIf {it>0})}?:error("No eligible APK release found")
+}
+private fun ambioReleaseComparison(info:JSONObject)=echo.music.iad1tya.ui.musicdesign.AmbioVersionComparator.compare(info.getString("versionName"),BuildConfig.VERSION_NAME,info.optLong("versionCode").takeIf {it>0},BuildConfig.VERSION_CODE.toLong())

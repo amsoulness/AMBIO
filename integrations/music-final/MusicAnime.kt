@@ -34,20 +34,23 @@ fun rememberAnimeConfig():AnimeConfig {
  return config
 }
 @Composable
-fun AnimeArt(role:String,modifier:Modifier=Modifier) {
+fun AnimeArt(role:String,modifier:Modifier=Modifier,scroll:()->Float={0f}) {
  val c=LocalContext.current;val config=rememberAnimeConfig()
- if(config.intensity=="Off" || (config.intensity=="Subtle" && role in listOf("hero","creator_banner","chibi","watermark")))return
+ if(config.intensity=="Off" || (config.intensity=="Subtle" && role in listOf("chibi","watermark")))return
  val id=when(role){"hero","watermark"->R.drawable.ambio_anime_hero;"creator_banner"->R.drawable.ambio_anime_creator_banner;"empty"->R.drawable.ambio_anime_empty;"update"->R.drawable.ambio_anime_update;"chibi"->R.drawable.ambio_anime_chibi;else->R.drawable.ambio_anime_peek}
  val banner=role in listOf("hero","creator_banner","watermark")
  val file=java.io.File(config.custom)
  val data:Any=if(banner && config.custom.isNotBlank() && file.isFile)file else id
- AsyncImage(model=ImageRequest.Builder(c).data(data).size(if(banner)1200 else 480,if(banner)675 else 480).build(),contentDescription=null,contentScale=if(banner)ContentScale.Crop else ContentScale.Fit,modifier=modifier)
+ val request=remember(c,data,banner){ImageRequest.Builder(c).data(data).size(if(banner)1200 else 480,if(banner)675 else 480).build()}
+ val connection=echo.music.iad1tya.LocalPlayerConnection.current
+ val isPlaying=connection?.isPlaying?.collectAsState()?.value?:false
+ AmbioAnimatedAnimeArt(role,modifier,scroll=scroll,playing={isPlaying}) {artModifier->AsyncImage(model=request,contentDescription=null,contentScale=if(banner)ContentScale.Crop else ContentScale.Fit,modifier=artModifier)}
 }
 @Composable
-fun AnimeHero(title:String,creator:Boolean=false) {
- val config=rememberAnimeConfig();if(config.intensity!="Everywhere")return
+fun AnimeHero(title:String,creator:Boolean=false,scroll:()->Float={0f}) {
+ val config=rememberAnimeConfig();if(config.intensity=="Off")return
  Box(Modifier.fillMaxWidth().height(166.dp).clip(RoundedCornerShape(24.dp))) {
-  AnimeArt(if(creator)"creator_banner" else "hero",Modifier.fillMaxSize())
+  AnimeArt(if(creator)"creator_banner" else "hero",Modifier.fillMaxSize(),scroll)
   Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Color.Black.copy(alpha=.86f),Color.Transparent))))
   Column(Modifier.padding(20.dp)){Text(title,style=MaterialTheme.typography.headlineSmall,color=Color.White);Text("AMSOULNESS / ASLNS",style=MaterialTheme.typography.labelSmall,color=Color(0xFFDAC4FF))}
  }
@@ -68,9 +71,14 @@ fun MusicAnimeSettings() {
  }}
  Column(Modifier.fillMaxWidth().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
   Text("Anime Theme",style=MaterialTheme.typography.titleLarge)
+  val motion=rememberMusicMotionPolicy()
+  var animate by remember {mutableStateOf(p.getBoolean("animate",true))}
+  var reactive by remember {mutableStateOf(p.getBoolean("reactive",true))}
+  Row {Text("Animate Anime Characters",Modifier.weight(1f));Switch(animate&&!motion.reduced,{animate=it;p.edit().putBoolean("animate",it).apply()},enabled=!motion.reduced)}
+  Row {Text("Playback-Reactive Anime Glow",Modifier.weight(1f));Switch(reactive,{reactive=it;p.edit().putBoolean("reactive",it).apply()})}
   AnimeHero("Make it yours")
-  Row {listOf("Off","Subtle","Everywhere").forEach {value->TextButton(onClick={p.edit().putString("intensity",value).apply()}){Text(if(config.intensity==value)"✓ $value" else value)}}}
-  listOf("Obsidian Neon","Sakura Glass","Midnight Cyber").forEach {vibe->TextButton(onClick={p.edit().putString("vibe",vibe).apply()}){Text(if(config.vibe==vibe)"✓ $vibe" else vibe)}}
+  Row {listOf("Off","Subtle","Everywhere").forEach {value->TextButton(onClick={p.edit().putString("intensity",value).apply()}){Text(if(config.intensity==value)"\u2713 $value" else value)}}}
+  listOf("Obsidian Neon","Sakura Glass","Midnight Cyber").forEach {vibe->TextButton(onClick={p.edit().putString("vibe",vibe).apply()}){Text(if(config.vibe==vibe)"\u2713 $vibe" else vibe)}}
   Row {Text("Ambient watermark",Modifier.weight(1f));Switch(config.watermark,{p.edit().putBoolean("watermark",it).apply()})}
   TextButton(onClick={picker.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly))}){Text("Choose custom character / banner")}
   if(config.custom.isNotBlank())TextButton(onClick={p.edit().remove("custom").apply()}){Text("Restore bundled artwork")}

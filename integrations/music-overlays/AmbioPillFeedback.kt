@@ -23,7 +23,7 @@ object AmbioPillFeedback {
     fun install(application:Application) {
         application.registerActivityLifecycleCallbacks(object:Application.ActivityLifecycleCallbacks {
             override fun onActivityResumed(activity:Activity) {
-                if(activity.javaClass.name!="echo.music.iad1tya.MainActivity")return
+                if(activity.javaClass.name !in setOf("echo.music.iad1tya.MainActivity","com.aslns.ambientnoise.CombinedLauncherActivity","com.aslns.ambientnoise.AmbientUpdateActivity"))return
                 foreground=WeakReference(activity)
                 pending?.let { pending=null;show(activity,it) }
             }
@@ -37,7 +37,7 @@ object AmbioPillFeedback {
     }
     fun show(context:Context,message:CharSequence,duration:Int=0,actionLabel:String?=null,action:(()->Unit)?=null) {
         handler.post {
-            val activity=unwrap(context)?.takeIf { it.javaClass.name=="echo.music.iad1tya.MainActivity" }?:foreground.get()
+            val activity=unwrap(context)?.takeIf { it.javaClass.name in setOf("echo.music.iad1tya.MainActivity","com.aslns.ambientnoise.CombinedLauncherActivity","com.aslns.ambientnoise.AmbientUpdateActivity") }?:foreground.get()
             if(activity==null || activity.isFinishing || activity.isDestroyed){pending=message.toString();return@post}
             remove()
             val root=activity.window.decorView as? android.view.ViewGroup?:return@post
