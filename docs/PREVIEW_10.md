@@ -23,3 +23,5 @@ All Preview 9 features and its stated playback/browser limitations remain. This 
 User testing update: ringtone download recovery was confirmed working on Preview 9. The installer patch still requires phone retesting after manual installation.
 
 User testing update: AMBIO naming was also confirmed correct on Preview 9.
+
+User testing update: headset auto-pause was confirmed working. Later Watch Together screenshots still show only a 360p track on a 4K YouTube demo, an ExoPlayer unsupported-container error, and a KitePlayer invalid-media-data error. Video quality and link playback remain unresolved.

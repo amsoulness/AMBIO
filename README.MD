@@ -110,6 +110,8 @@ All Preview 9 improvements are retained, including ringtone download retries, re
 
 [Full Preview 10 notes](docs/PREVIEW_10.md)
 
+**Watch playback remains under investigation:** user screenshots still show missing YouTube resolution choices and container errors. [Verified results and investigation](docs/WATCH_PLAYBACK_STATUS.md).
+
 ## Your default settings
 
 The preset is based on the 23 latest screenshots supplied for this project. It is applied **once** on a fresh install or upgrade, then all settings remain editable.

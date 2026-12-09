@@ -18,3 +18,5 @@ Browser room entry was confirmed by the user on Preview 8. Synchronization betwe
 The Preview 8 default preset is retained, including Automix debug overlay OFF, without another preset reset. Install over Preview 8 with the same signing key, or use App updates after the feed is published.
 
 User testing update: AMBIO naming was also confirmed correct on Preview 9.
+
+User testing update: headset auto-pause was confirmed working. Later Watch Together screenshots still show only a 360p track on a 4K YouTube demo, an ExoPlayer unsupported-container error, and a KitePlayer invalid-media-data error. Video quality and link playback remain unresolved.
