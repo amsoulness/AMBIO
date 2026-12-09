@@ -122,7 +122,7 @@ UI smoothness, the reported lyric freeze at 2:39, phone storage reclamation and 
 
 ## Your default settings
 
-The preset is based on the 23 latest supplied for this project. It is applied **once** on a fresh install or upgrade, then all settings remain editable.
+The preset is based on the latest settings archive supplied for this project. It is applied **once** on a fresh install or upgrade, then all settings remain editable.
 
 | Area | Preset highlights |
 | --- | --- |
