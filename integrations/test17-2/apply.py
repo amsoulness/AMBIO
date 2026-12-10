@@ -31,6 +31,10 @@ defaults_test.write_text(defaults_test_text, encoding='utf-8')
 shutil.copyfile(source / 'app.gradle.kts', build / 'app/build.gradle.kts')
 shutil.copyfile(source / 'AmbioHeadOfficeClient.kt', app_src / 'AmbioHeadOfficeClient.kt')
 shutil.copyfile(source / 'AmbioAnnouncementHost.kt', app_src / 'AmbioAnnouncementHost.kt')
+shutil.copyfile(source / 'AudioResampler.kt', app_src / 'recognition/AudioResampler.kt')
+resampler_test = build / 'app/src/test/kotlin/echo/music/iad1tya/recognition/AudioResamplerTest.kt'
+resampler_test.parent.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(source / 'AudioResamplerTest.kt', resampler_test)
 shutil.copyfile(repo / 'integrations/original-apps/CombinedLauncherActivity.kt', launcher)
 
 design = app_src / 'ui/musicdesign'

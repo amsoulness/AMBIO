@@ -133,7 +133,7 @@ class AmbientUpdateActivity : androidx.activity.ComponentActivity() {
   }
   private fun check() {
     if(directDownloading||verifying)return
-    status.text="Checking GitHub…";download.isEnabled=false
+    status.text="Checking for updates…";available.text="Checking for updates…";download.isEnabled=false
     echo.music.iad1tya.ui.musicdesign.AmbioPillFeedback.show(this,"Checking for updates…")
     worker.execute {
       try {
@@ -145,14 +145,14 @@ class AmbientUpdateActivity : androidx.activity.ComponentActivity() {
           if(isDestroyed)return@post
           release=info
           releaseNotes.text=info.optString("changelog").take(8000);releaseNotes.visibility=if(releaseNotes.text.isNotBlank())android.view.View.VISIBLE else android.view.View.GONE
-          available.text=if(ambioReleaseComparison(info)>0) "Available: ${info.getString("versionName")} · ${info.optLong("size",0)/1048576} MB" else "Installed: ${BuildConfig.VERSION_NAME}"
+          available.text=echo.music.iad1tya.ui.musicdesign.AmbioUpdateHeadline.checked(ambioReleaseComparison(info),info.getString("versionName"),info.optLong("size",0))
           val newer=ambioReleaseComparison(info)>0
           status.text=echo.music.iad1tya.ui.musicdesign.AmbioUpdatePolicy.status(BuildConfig.VERSION_NAME,BuildConfig.VERSION_CODE.toLong(),echo.music.iad1tya.ui.musicdesign.AmbioRelease(info.getString("versionName"),info.optLong("versionCode").takeIf {it>0},info.getString("downloadUrl")))
           download.isEnabled=newer
           updateProgress()
           if(newer && intent.getBooleanExtra("download_now",false)) { intent.removeExtra("download_now");startDownload() }
         }
-      } catch(e:Exception) { main.post { if(!isDestroyed){release=null;available.text="Check failed · installed ${BuildConfig.VERSION_NAME}";status.text="Could not check updates. ${e.message}. Tap Retry or Download through browser."} } }
+      } catch(e:Exception) { main.post { if(!isDestroyed){release=null;available.text=echo.music.iad1tya.ui.musicdesign.AmbioUpdateHeadline.failed(BuildConfig.VERSION_NAME);status.text="Could not check updates. ${e.message.orEmpty().trimEnd('.')}. Tap Retry or Download through browser."} } }
     }
   }
   private fun startDownload() {

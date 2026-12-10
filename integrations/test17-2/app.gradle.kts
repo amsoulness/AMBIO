@@ -44,8 +44,8 @@ android {
     targetSdk = 36
     val masterApiUrl=providers.gradleProperty("AMBIO_MASTER_API_URL").orNull?:System.getenv("AMBIO_MASTER_API_URL")?:localProperties.getProperty("AMBIO_MASTER_API_URL", "")
     buildConfigField("String","AMBIO_MASTER_API_URL","\""+masterApiUrl.replace("\\","\\\\").replace("\"","\\\"")+"\"")
-    versionCode = 197
-    versionName = "0.1.0-test.17.5"
+    versionCode = 198
+    versionName = "0.1.0-test.17.6"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     vectorDrawables.useSupportLibrary = true

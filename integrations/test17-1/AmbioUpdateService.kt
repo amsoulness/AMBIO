@@ -22,6 +22,7 @@ class AmbioReleaseRepository(private val transport:UpdateTransport=GitHubUpdateT
  companion object {
   const val RELEASES="https://api.github.com/repos/amsoulness/AMBIO/releases?per_page=25"
   const val LEGACY_FEED="https://raw.githubusercontent.com/amsoulness/AMBIO/main/updates/android.json"
+  const val CONTROL_CONFIG="https://ambio-master-control.vercel.app/api/control-config"
   private val hash=Regex("[a-fA-F0-9]{64}")
  }
  private fun read(url:String,manual:Boolean):String {
@@ -48,6 +49,17 @@ class AmbioReleaseRepository(private val transport:UpdateTransport=GitHubUpdateT
   }
  }
  fun fetch(current:String,currentCode:Long,includePrereleases:Boolean,manual:Boolean):AmbioRelease {
+  val errors=mutableListOf<Exception>()
+  for(source in listOf(LEGACY_FEED,CONTROL_CONFIG)) try {
+   val json=JSONObject(read(source,true))
+   val metadata=if(source==CONTROL_CONFIG) json.optJSONObject("latestRelease") ?: json.optJSONObject("update") ?: json else json
+   val version=metadata.optString("versionName")
+   val url=metadata.optString("downloadUrl")
+   val release=AmbioRelease(version,metadata.optLong("versionCode").takeIf {it>0},url,metadata.optString("changelog"),size=metadata.optLong("size"),sha256=metadata.optString("sha256"),notesUrl=metadata.optString("notesUrl"))
+   if(!AmbioVersionComparator.valid(version)||!AmbioUpdatePolicy.isMainApk(url)||release.size<=0||!hash.matches(release.sha256))throw IllegalArgumentException("Incomplete update metadata")
+   if(!includePrereleases&&!AmbioVersionComparator.isPrerelease(current)&&AmbioVersionComparator.isPrerelease(version))throw IllegalArgumentException("Prerelease excluded")
+   return release
+  } catch(error:Exception){errors.add(error)}
   try {
    var release=AmbioUpdatePolicy.select(parseReleases(read(RELEASES,manual)),includePrereleases||AmbioVersionComparator.isPrerelease(current))
     ?:throw AmbioUpdateException(null,"No eligible main AMBIO APK release was found. Open GitHub Releases.")
@@ -57,15 +69,7 @@ class AmbioReleaseRepository(private val transport:UpdateTransport=GitHubUpdateT
     if(digest!=null)release=release.copy(sha256=digest.lowercase())
    }
    return release
-  } catch(e:Exception) {
-   val fallback=runCatching {
-    val json=JSONObject(read(LEGACY_FEED,true))
-    val r=AmbioRelease(json.getString("versionName"),json.optLong("versionCode").takeIf {it>0},json.getString("downloadUrl"),json.optString("changelog"),size=json.optLong("size"),sha256=json.optString("sha256"),notesUrl=json.optString("notesUrl"))
-    if(!AmbioUpdatePolicy.isMainApk(r.url)||!hash.matches(r.sha256)||r.size<=0||AmbioVersionComparator.compare(r.version,current,r.code,currentCode)<=0)throw e
-    r.copy(warning="GitHub lookup failed; using the verified updater feed.")
-   }.getOrNull()
-   return fallback?:throw e
-  }
+  } catch(e:Exception) {throw AmbioUpdateException((e as? AmbioUpdateException)?.statusCode,"Update sources failed: ${errors.size} feed errors; ${e.message}")}
  }
 }
 object AmbioUpdateService {

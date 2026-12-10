@@ -1,3 +1,12 @@
+# AMBIO Changelog
+
+## AMBIO 0.1.0-test.17.6 (Build 198)
+
+- Recognize Music uses a pure Kotlin PCM16 resampler, removing the Media3 flush crash.
+- Updates prefer the verified raw android.json feed and recover cleanly from GitHub API rate limits.
+- Live Master Control notices refresh in the foreground and support repeat-on-launch delivery.
+- Watch core changes: 0.
+
 # Changelog
 
 Written for people who use the app. The full engineering history is in the commit log.

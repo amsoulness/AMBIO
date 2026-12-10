@@ -40,6 +40,7 @@ p=base/'ui/theme/Theme.kt';s=p.read_text(encoding='utf-8').replace('ui.musicdesi
 
 for name in ['AmbioVersionComparator','AmbioUpdateService','MusicNotices']:
  shutil.copyfile(here/(name+'.kt'),design/(name+'.kt'))
+shutil.copyfile(here/'AmbioUpdateHeadline.kt',design/'AmbioUpdateHeadline.kt')
 shutil.copyfile(here/'AmbientUpdateActivity.kt',root/'.ambient-build/echo/app/src/main/kotlin/com/aslns/ambientnoise/AmbientUpdateActivity.kt')
 shutil.copyfile(here/'AmbioVersionComparator.kt',root/'.ambient-build/echo/core/src/test/kotlin/echo/music/iad1tya/musicupgrade/AmbioVersionComparator.kt')
 p=root/'.ambient-build/echo/core/src/test/kotlin/echo/music/iad1tya/musicupgrade/AmbioUpdaterTest.kt'

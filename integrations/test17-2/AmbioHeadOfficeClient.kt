@@ -42,12 +42,13 @@ object AmbioHeadOfficeClient : Application.ActivityLifecycleCallbacks {
   private val _remoteConfig = MutableStateFlow<JSONObject?>(null)
   val remoteConfig: StateFlow<JSONObject?> = _remoteConfig.asStateFlow()
   private var periodic: Runnable? = null
+  private const val CONFIG_POLL_INTERVAL_MS = 20_000L
 
   fun start(application: Application) {
     app = application
     application.registerActivityLifecycleCallbacks(this)
     application.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("public_config", null)?.let { cached ->
-      runCatching { JSONObject(cached).let { config -> _remoteConfig.value=config; applyRemoteFlags(application, config.optJSONObject("flags")); config.optJSONArray("announcements")?.let { items -> _announcement.value=(0 until items.length()).mapNotNull { items.optJSONObject(it) }.firstOrNull { it.optBoolean("active") } } } }
+      runCatching { JSONObject(cached).let { config -> _remoteConfig.value=config; applyRemoteFlags(application, config.optJSONObject("flags")); config.optJSONArray("announcements")?.let { items -> _announcement.value=(0 until items.length()).mapNotNull { items.optJSONObject(it) }.firstOrNull { it.optBoolean("enabled", it.optBoolean("active")) } } } }
     }
     if (baseUrl().isNotBlank()) worker.execute { pollConfig(application); if (enabled(application)) heartbeat(application, "hub") }
   }
@@ -97,8 +98,10 @@ object AmbioHeadOfficeClient : Application.ActivityLifecycleCallbacks {
     val connection = (URL(baseUrl() + path).openConnection() as HttpURLConnection).apply {
       connectTimeout = 5000
       readTimeout = 5000
+      useCaches = false
       setRequestProperty("Accept", "application/json")
-      setRequestProperty("Cache-Control", "no-cache")
+      setRequestProperty("Cache-Control", "no-store, max-age=0")
+      setRequestProperty("Pragma", "no-cache")
       if (body != null) { requestMethod = "POST"; doOutput = true; setRequestProperty("Content-Type", "application/json") }
     }
     if (body != null) connection.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
@@ -143,7 +146,7 @@ object AmbioHeadOfficeClient : Application.ActivityLifecycleCallbacks {
         _remoteConfig.value = value
         applyRemoteFlags(context, value.optJSONObject("flags"))
         val items = value.optJSONArray("announcements") ?: JSONArray()
-        _announcement.value = (0 until items.length()).mapNotNull { items.optJSONObject(it) }.firstOrNull { it.optBoolean("active") }
+        _announcement.value = (0 until items.length()).mapNotNull { items.optJSONObject(it) }.firstOrNull { it.optBoolean("enabled", it.optBoolean("active")) }
       }
     }
   }
@@ -197,10 +200,10 @@ object AmbioHeadOfficeClient : Application.ActivityLifecycleCallbacks {
         override fun run() {
           val application = app ?: return
           if (foreground > 0 && baseUrl().isNotBlank()) worker.execute { pollConfig(application); if (enabled(application) && System.currentTimeMillis()-lastHeartbeatAt>=5*60_000L) heartbeat(application, surface) }
-          main.postDelayed(this, 30_000L)
+          main.postDelayed(this, CONFIG_POLL_INTERVAL_MS)
         }
       }
-      main.postDelayed(periodic!!, 30_000L)
+      main.postDelayed(periodic!!, CONFIG_POLL_INTERVAL_MS)
     }
   }
   override fun onActivityPaused(activity: Activity) { foreground = (foreground - 1).coerceAtLeast(0) }
@@ -213,3 +216,6 @@ object AmbioHeadOfficeClient : Application.ActivityLifecycleCallbacks {
 
 internal fun shouldSendTelemetry(consentEnabled: Boolean, configuredApiUrl: String): Boolean =
   consentEnabled && configuredApiUrl.isNotBlank()
+
+internal fun shouldShowRemoteAnnouncement(active: Boolean, id: String, lastDismissedId: String, showEveryTime: Boolean, sessionDismissedId: String = ""): Boolean =
+  active && id.isNotBlank() && if (showEveryTime) sessionDismissedId != id else lastDismissedId != id

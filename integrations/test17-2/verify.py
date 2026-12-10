@@ -45,7 +45,7 @@ with zipfile.ZipFile(apk) as current, zipfile.ZipFile(old) as previous:
     bundled = [current.read(name) for name in current.namelist() if name.startswith('res/') and name.endswith('.webp')]
     assert all(asset.read_bytes() in bundled for asset in assets), 'Anime bytes changed'
 
-proof = {**counts, 'versionName': '0.1.0-test.17.5', 'versionCode': 197, 'bytes': apk.stat().st_size,
+proof = {**counts, 'versionName': '0.1.0-test.17.6', 'versionCode': 198, 'bytes': apk.stat().st_size,
          'sha256': digest(apk), 'assetCount': 6, 'watchCoreChanges': 0,
          'watchEntryLocked': True, 'backendUrl': 'https://ambio-master-control.vercel.app',
          'nativeFilesVerified': len(native), 'watchResourcesVerified': len(watch),

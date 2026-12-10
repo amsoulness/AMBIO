@@ -36,6 +36,7 @@ fun AmbioAnnouncementHost() {
   val config by AmbioHeadOfficeClient.remoteConfig.collectAsState()
   val prefs = remember(context) { context.getSharedPreferences("ambio_public_announcements", 0) }
   var dismissedId by remember { mutableStateOf(prefs.getString("dismissed_id", "").orEmpty()) }
+  var sessionDismissedId by remember { mutableStateOf("") }
   val required = config?.optInt("minimumVersionCode", 0) ?: 0
   val recommended = config?.optInt("recommendedVersionCode", 0) ?: 0
   val maintenanceTargets = config?.optJSONArray("maintenanceVersionCodes")
@@ -70,8 +71,19 @@ fun AmbioAnnouncementHost() {
     else -> null
   } ?: return
   val id = item.optString("id") + ":" + item.optString("revision", item.optString("title") + item.optString("body"))
-  if (id == dismissedId) return
+  val showEveryTime = item.optBoolean("showEveryTime", false)
+  if (!shouldShowRemoteAnnouncement(
+      active = item.optBoolean("enabled", item.optBoolean("active", true)),
+      id = id,
+      lastDismissedId = dismissedId,
+      showEveryTime = showEveryTime,
+      sessionDismissedId = sessionDismissedId,
+    )) return
   val dismissible = item.optBoolean("dismissible", true) && !hardBlock
+  val dismiss: () -> Unit = {
+    if (showEveryTime) sessionDismissedId = id
+    else { dismissedId = id; prefs.edit().putString("dismissed_id", id).apply() }
+  }
   val transition = rememberInfiniteTransition(label = "announcement-pulse")
   val pulse by transition.animateFloat(
     initialValue = .78f, targetValue = 1f,
@@ -80,7 +92,7 @@ fun AmbioAnnouncementHost() {
   )
 
   Dialog(
-    onDismissRequest = { if (dismissible) { dismissedId = id; prefs.edit().putString("dismissed_id", id).apply() } },
+    onDismissRequest = { if (dismissible) dismiss() },
     properties = DialogProperties(dismissOnBackPress = dismissible, dismissOnClickOutside = dismissible, usePlatformDefaultWidth = false)
   ) {
     Column(
@@ -106,7 +118,7 @@ fun AmbioAnnouncementHost() {
         Text("${BuildConfig.VERSION_NAME}  →  $targetVersion", color = Color(0xFFCDAEFF), style = MaterialTheme.typography.labelLarge)
       }
       Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-        if (dismissible) TextButton(onClick = { dismissedId = id; prefs.edit().putString("dismissed_id", id).apply() }) { Text("${item.optString("dismissLabel", "Dismiss")}") }
+        if (dismissible) TextButton(onClick = dismiss) { Text("${item.optString("dismissLabel", "Dismiss")}") }
         val link = item.optString("url")
         val isUpdate = item.optString("severity").equals("Update", true)
         val actionLabel = item.optString("actionLabel", if (isUpdate) "Download & install" else "Open")
