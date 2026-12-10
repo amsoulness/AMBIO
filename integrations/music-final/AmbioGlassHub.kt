@@ -17,19 +17,32 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
-/** Music-owned Hub surface, awaiting the explicit frozen launcher wiring approval. */
+/** AMBIO Hub; Watch Together is locked until the room entry is ready again. */
 @Composable
-fun AmbioGlassHub(onMusic:()->Unit,onWatch:()->Unit,onUpdates:()->Unit,onNotifications:()->Unit) {
+fun AmbioGlassHub(onMusic:()->Unit,onUpdates:()->Unit,onNotifications:()->Unit,showWatchNoticeOnStart:Boolean=false,onWatchNoticeConsumed:()->Unit={}) {
  val c=LocalContext.current
  val scroll=rememberScrollState()
  var showWatchConstruction by remember { mutableStateOf(false) }
- var watchJoke by remember { mutableIntStateOf(0) }
+ var watchJoke by remember { mutableIntStateOf(-1) }
  val watchNotes=listOf(
   "Watch Together is under construction. The tiny sync goblins asked for one more coffee break.",
   "This room is locked while we tighten the bolts. No videos were harmed in the meantime.",
   "Watch Together is getting a backstage pass to the workshop. Please enjoy the music lounge meanwhile.",
   "Construction update: the pixels are wearing hard hats and will be back after their safety meeting."
  )
+ fun rotateWatchMessage():Int {
+  val prefs=c.getSharedPreferences("ambio_watch_construction",android.content.Context.MODE_PRIVATE)
+  val next=WatchConstructionCycle.nextIndex(prefs.getInt("last_index",-1),watchNotes.size)
+  prefs.edit().putInt("last_index",next).apply()
+  return next
+ }
+ LaunchedEffect(showWatchNoticeOnStart) {
+  if(showWatchNoticeOnStart) {
+   watchJoke=rotateWatchMessage()
+   showWatchConstruction=true
+   onWatchNoticeConsumed()
+  }
+ }
  MaterialTheme(colorScheme=darkColorScheme(primary=Color(0xFFE6C78A),secondary=Color(0xFF38BDF8),background=Color(0xFF090812),surface=Color(0xFF191422))) {
   Column(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF21102F),Color(0xFF090812)))).safeDrawingPadding().verticalScroll(scroll).padding(24.dp),verticalArrangement=Arrangement.spacedBy(18.dp)) {
    AnimeHero("AMBIO",scroll={scroll.value.toFloat()})
@@ -37,7 +50,7 @@ fun AmbioGlassHub(onMusic:()->Unit,onWatch:()->Unit,onUpdates:()->Unit,onNotific
    Text("by Aslns",color=Color(0xFFE6C78A))
    Text("Make the moment yours.",style=MaterialTheme.typography.headlineSmall,color=Color.White)
    Text("Your music. Your people. One place.",color=Color(0xFFCAC0D9))
-   listOf(Triple("Music","Find your sound. Keep it playing.",onMusic),Triple("Watch Together · Under construction","Room playback is temporarily locked while we work on it.",{showWatchConstruction=true;watchJoke++})).forEachIndexed {index,(title,detail,action)->
+   listOf(Triple("Music","Find your sound. Keep it playing.",onMusic),Triple("Watch Together · Under construction","Room playback is temporarily locked while we work on it.",{watchJoke=rotateWatchMessage();showWatchConstruction=true})).forEachIndexed {index,(title,detail,action)->
     val source=remember {MutableInteractionSource()}
     Surface(onClick=action,interactionSource=source,modifier=Modifier.fillMaxWidth().musicOverlayEntrance(index*18L).musicPress(source),shape=RoundedCornerShape(28.dp),color=Color.White.copy(alpha=.055f),border=BorderStroke(1.dp,Color.White.copy(alpha=.14f))) {
      Column(Modifier.padding(24.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){Text(title,style=MaterialTheme.typography.titleLarge,color=Color.White);Text(detail,color=Color(0xFFCAC0D9))}
@@ -57,7 +70,7 @@ fun AmbioGlassHub(onMusic:()->Unit,onWatch:()->Unit,onUpdates:()->Unit,onNotific
      Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
       TextButton(onClick={showWatchConstruction=false}){Text("Close")}
       Spacer(Modifier.weight(1f))
-      TextButton(onClick={watchJoke++}){Text("Another update")}
+      TextButton(onClick={watchJoke=rotateWatchMessage()}){Text("Another update")}
      }
      TextButton(onClick={showWatchConstruction=false;onMusic()}) { Text("Open Music") }
     }

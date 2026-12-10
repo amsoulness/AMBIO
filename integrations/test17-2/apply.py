@@ -33,6 +33,56 @@ shutil.copyfile(source / 'AmbioHeadOfficeClient.kt', app_src / 'AmbioHeadOfficeC
 shutil.copyfile(source / 'AmbioAnnouncementHost.kt', app_src / 'AmbioAnnouncementHost.kt')
 shutil.copyfile(repo / 'integrations/original-apps/CombinedLauncherActivity.kt', launcher)
 
+design = app_src / 'ui/musicdesign'
+shutil.copyfile(repo / 'integrations/music-final/AmbioGlassHub.kt', design / 'AmbioGlassHub.kt')
+shutil.copyfile(source / 'WatchConstructionCycle.kt', design / 'WatchConstructionCycle.kt')
+construction_test = build / 'app/src/test/kotlin/echo/music/iad1tya/ui/musicdesign/WatchConstructionCycleTest.kt'
+construction_test.parent.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(source / 'WatchConstructionCycleTest.kt', construction_test)
+
+# Stop direct, notification and shortcut launches at the Android Activity boundary before room
+# setup. The room synchronization/playback/service implementation files remain untouched.
+watch_activity = repo / '.ambient-build/synkplay/shared/src@android/app/SyncplayActivity.kt'
+watch_text = watch_activity.read_text(encoding='utf-8')
+create_marker = '    override fun onCreate(savedInstanceState: Bundle?) {\n'
+create_end_marker = '        // The splash screen shows on cold starts only.'
+create_start = watch_text.find(create_marker)
+create_end = watch_text.find(create_end_marker, create_start)
+if create_start < 0 or create_end < 0:
+    raise SystemExit('SyncplayActivity onCreate insertion point changed')
+create_body = '''    override fun onCreate(savedInstanceState: Bundle?) {
+        // WATCH_ENTRY_LOCK_FORWARDER blocks launcher, notification, shortcut and invite entry.
+        super.onCreate(savedInstanceState)
+        val lockIntent = Intent().setClassName(this, "com.aslns.ambientnoise.CombinedLauncherActivity").apply {
+            putExtra("ambio.show_watch_construction_notice", true)
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        }
+        startActivity(lockIntent)
+        finish()
+        return
+'''
+watch_text = watch_text[:create_start] + create_body + watch_text[create_end:]
+old_new_intent = '''    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleLaunchIntent(intent)
+    }'''
+new_new_intent = '''    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val lockIntent = Intent().setClassName(this, "com.aslns.ambientnoise.CombinedLauncherActivity").apply {
+            putExtra("ambio.show_watch_construction_notice", true)
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        }
+        startActivity(lockIntent)
+        finish()
+    }'''
+if old_new_intent in watch_text:
+    watch_text = watch_text.replace(old_new_intent, new_new_intent, 1)
+elif 'override fun onNewIntent(intent: Intent)' not in watch_text or 'ambio.show_watch_construction_notice' not in watch_text:
+    raise SystemExit('SyncplayActivity onNewIntent insertion point changed')
+watch_activity.write_text(watch_text, encoding='utf-8')
+
 lyrics = build / 'lyrics/src/main/kotlin/echo/music/iad1tya/lyrics'
 shutil.copyfile(source / 'AutoLyricsRanking.kt', lyrics / 'AutoLyricsRanking.kt')
 shutil.copyfile(source / 'LyricsHelper.kt', lyrics / 'LyricsHelper.kt')
@@ -168,4 +218,4 @@ if 'AmbioHeadOfficeClient.recordCrash(applicationContext)' not in text:
     text = text.replace(marker, '      com.music.echo.AmbioHeadOfficeClient.recordCrash(applicationContext)\n' + marker, 1)
     crash.write_text(text, encoding='utf-8')
 
-print('Applied public AMBIO Test 17.3 client, updater version, recording matching and strict lyrics ranking patches.')
+print('Applied public AMBIO Test 17.4 client, updater version, Watch entry lock, recording matching and strict lyrics ranking patches.')

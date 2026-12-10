@@ -2,6 +2,13 @@
 
 Written for people who use the app. The full engineering history is in the commit log.
 
+## AMBIO 0.1.0-test.17.4 (Build 196)
+
+- Watch Together is now hard-locked across the Hub tile and direct Activity, notification, shortcut and deep-link launches. Each attempt returns to the Hub with an under-construction notice; its humorous line rotates without repeating consecutively.
+- The lock runs before Watch Together room initialization. Playback/sync engines, room services, native libraries and bundled Watch resources are unchanged (`watchCoreChanges: 0`).
+- Test 17.3 original-song matching, strict word-synced → line-synced → plain lyric selection, available-first provider ordering and screenshot-based defaults are retained.
+- AMBIO updater metadata and the private Master Control companion target 0.1.0-test.17.4 / build 196.
+
 ## AMBIO 0.1.0-test.17.3 (Build 195)
 
 - Lyrics Auto now selects word-synchronized results first, line-synchronized results second and plain lyrics last; available sources for the current track appear first in the provider picker.

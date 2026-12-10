@@ -10,6 +10,10 @@ try {
   if(-not $jdk){throw 'JDK 21 not found'}
   $env:JAVA_HOME=$jdk.Directory.Parent.FullName
   $env:ANDROID_HOME=[IO.Path]::GetFullPath((Join-Path $repo '../android-sdk'))
+  & ./.ambient-build/synkplay/kotlin.bat build -m shared -p android -v release --project-dir ./.ambient-build/synkplay
+  if($LASTEXITCODE -ne 0){throw 'Locked Watch Together entry wrapper build failed'}
+  python integrations/original-apps/package-watch.py
+  if($LASTEXITCODE -ne 0){throw 'Locked Watch Together Android library packaging failed'}
   & ./.ambient-build/echo/gradlew.bat -p .ambient-build/echo :app:testUniversalFossDebugUnitTest :audio-dsp:testDebugUnitTest :canvas:test :core:testDebugUnitTest :domain:test :dsp-core:test :innertube:testDebugUnitTest :lrclib:testDebugUnitTest :lyrics:testDebugUnitTest :metadata:test :playback:testFossDebugUnitTest :usbaudio:testDebugUnitTest :app:assembleRelease :app:ambientVerifyUiCompatibility --continue --console=plain --max-workers=2
-  if($LASTEXITCODE -ne 0){throw 'Test 17.3 verification failed'}
+  if($LASTEXITCODE -ne 0){throw 'Test 17.4 verification failed'}
 } finally {Pop-Location}
