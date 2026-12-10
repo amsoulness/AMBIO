@@ -6,12 +6,12 @@
   <p>Music and shared listening in one Android app.</p>
   <p>
     <img alt="Android 8.0 and newer" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white"/>
-    <img alt="Test 17.4 · build 196" src="https://img.shields.io/badge/Release-Test%2017.4%20%7C%20196-FFD52A?style=for-the-badge"/>
+    <img alt="Test 17.5 · build 197" src="https://img.shields.io/badge/Release-Test%2017.5%20%7C%20197-FFD52A?style=for-the-badge"/>
     <img alt="Kotlin" src="https://img.shields.io/badge/Built%20with-Kotlin-7F52FF?style=for-the-badge&amp;logo=kotlin&amp;logoColor=white"/>
   </p>
   <p>
-    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.17.4/AMBIO-v0.1.0-test.17.4.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
-    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.17.4"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.17.5/AMBIO-v0.1.0-test.17.5.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.17.5"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
     <a href="https://discord.com/users/990879802686840842"><img alt="Discord contact amsoulness" src="https://img.shields.io/badge/Discord-amsoulness-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"/></a>
   </p>
 </div>
@@ -22,7 +22,7 @@
 
 ## Overview
 
-**AMBIO by AMSOULNESS / ASLNS** combines a full music experience based on Echo Music with a Watch Together interface based on Synkplay. Test 17.4 locks every Watch Together activity launch behind a rotating under-construction notice, without starting a room or changing playback/sync services.
+**AMBIO by AMSOULNESS / ASLNS** combines a full music experience based on Echo Music with a Watch Together interface based on Synkplay. Test 17.5 connects the app to the live AMBIO Master Control receiver and retains the Watch Together lock and Test 17.4 Music fixes.
 
 AMBIO is created by **Emmanuel Cherian**, a BCA student from Kerala, India. [AMSOULNESS / ASLNS](https://aslns.online) builds web projects, explores automation and creates cinematic video edits. AMBIO has its own identity, logo, opening screen and screenshot-based settings preset. Original projects remain credited, with their source revisions pinned in this repository.
 
@@ -33,8 +33,8 @@ AMBIO is created by **Emmanuel Cherian**, a BCA student from Kerala, India. [AMS
 
 | Download | Details |
 | --- | --- |
-| **[AMBIO - Test 17.4 by Aslns](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.17.4/AMBIO-v0.1.0-test.17.4.apk)** | One signed APK; approximately 265 MB |
-| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.17.4) | Changes, validation and checksum |
+| **[AMBIO - Test 17.5 by Aslns](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.17.5/AMBIO-v0.1.0-test.17.5.apk)** | One signed APK; approximately 265 MB |
+| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.17.5) | Changes, validation and checksum |
 | [All releases](https://github.com/amsoulness/AMBIO/releases) | Previous builds and version history |
 
 **Requires Android 8.0 or newer.** Includes `arm64-v8a`, `armeabi-v7a` and `x86_64` native libraries. Android TV and Windows releases are deferred.
@@ -80,7 +80,7 @@ Do not uninstall the previous preview unless you intend to remove its local app 
 
 ## Watch Together
 
-Watch Together is **temporarily locked under construction** in Test 17.4. Tapping the Hub tile or launching its Activity from a notification, shortcut or invite opens the rotating notice; room creation is not started. Playback and synchronization engines and services are carried forward without core changes.
+Watch Together is **temporarily locked under construction** in Test 17.5. Tapping the Hub tile or launching its Activity from a notification, shortcut or invite opens the rotating notice; room creation is not started. Playback and synchronization engines and services are carried forward without core changes.
 
 - Integrated room controls, chat and shared playback features from Synkplay.
 - Video engines and native libraries packaged in the same APK as Music.
@@ -92,7 +92,13 @@ Watch Together is **temporarily locked under construction** in Test 17.4. Tappin
 > [!NOTE]
 > YouTube, Google Drive, network-share playback and long-video stability still need phone testing. Private files, quota limits, site changes and unsupported players can prevent playback. **Test 13 includes an experimental synchronized browser; website compatibility varies.**
 
-## What's new in Test 17.4
+## What's new in Test 17.5
+
+Test 17.5 / build 197 connects AMBIO to the production Master Control backend at `https://ambio-master-control.vercel.app`. The admin key remains on the server and is not included in the app. GitHub prerelease sync now reports the current AMBIO release through the live backend. Test 17.4's Watch Together lock, rotating notice, original-song selection and synced-lyrics priority remain intact (`watchCoreChanges: 0`).
+
+See [Test 17.5 release notes](integrations/test17-5/RELEASE-NOTES.md) and [verification checklist](docs/TEST_17_5.md). Install the signed APK from the release link above.
+
+## What's new in Test 17.4 (historical)
 
 Test 17.4 / build 196 carries forward original-recording matching and strict word-synced → line-synced → plain lyrics selection, with available lyric providers first. Every Watch Together entry is locked: Hub taps and direct activity/notification/shortcut launches show a rotating, non-repeating humorous construction notice and cannot enter a room. Room playback and synchronization services are unchanged (`watchCoreChanges: 0`). The screenshot-based defaults remain, including crossfade and Automix off by default.
 
@@ -162,10 +168,10 @@ Crossfade, manual-skip smoothing and Automix default to off. **Automix debug ove
 
 | Item | Current state |
 | --- | --- |
-| Combined Android APK | Test 17.4 / build 196 |
+| Combined Android APK | Test 17.5 / build 197 |
 | Source, README & APK downloads | Public GitHub repository |
-| Settings migration | Included in Test 17.4 build gate |
-| Release build, UI compatibility & APK integrity | Test 17.4 verification proof |
+| Settings migration | Included in Test 17.5 build gate |
+| Release build, UI compatibility & APK integrity | Test 17.5 verification proof |
 | Signature, selected logo, certificate bundle, Watch resources & single launcher | Checked in the APK |
 | Physical-phone and two-device verification | Needs testing |
 | Direct in-app updater | Prerelease-aware; checks published GitHub releases |

@@ -44,15 +44,19 @@ android {
     targetSdk = 36
     val masterApiUrl=providers.gradleProperty("AMBIO_MASTER_API_URL").orNull?:System.getenv("AMBIO_MASTER_API_URL")?:localProperties.getProperty("AMBIO_MASTER_API_URL", "")
     buildConfigField("String","AMBIO_MASTER_API_URL","\""+masterApiUrl.replace("\\","\\\\").replace("\"","\\\"")+"\"")
-    versionCode = 196
-    versionName = "0.1.0-test.17.4"
+    versionCode = 197
+    versionName = "0.1.0-test.17.5"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     vectorDrawables.useSupportLibrary = true
 
-    // LastFM API keys from GitHub Secrets
-    val lastFmKey = "266d77b5790e413ada7e41ef100d017a"
-    val lastFmSecret = "41d3ae3b039ddac06c37fb30055bf93b"
+    // Supply Last.fm credentials through local Gradle properties or the environment.
+    val lastFmKey = providers.gradleProperty("LASTFM_API_KEY").orNull
+      ?: System.getenv("LASTFM_API_KEY")
+      ?: localProperties.getProperty("LASTFM_API_KEY", "")
+    val lastFmSecret = providers.gradleProperty("LASTFM_SECRET").orNull
+      ?: System.getenv("LASTFM_SECRET")
+      ?: localProperties.getProperty("LASTFM_SECRET", "")
 
     buildConfigField("String", "LASTFM_API_KEY", "\"$lastFmKey\"")
     buildConfigField("String", "LASTFM_SECRET", "\"$lastFmSecret\"")

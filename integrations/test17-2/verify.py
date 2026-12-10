@@ -1,4 +1,4 @@
-"""Verify Test 17.4 source boundaries, regression results and final APK contents."""
+"""Verify Test 17.5 source boundaries, regression results and final APK contents."""
 from pathlib import Path
 import hashlib, json, sys, zipfile, xml.etree.ElementTree as E
 
@@ -35,6 +35,7 @@ old = root.parent.parent / 'outputs/AMBIO-v0.1.0-test.16.apk'
 with zipfile.ZipFile(apk) as current, zipfile.ZipFile(old) as previous:
     dex = b''.join(current.read(name) for name in current.namelist() if name.endswith('.dex'))
     assert b'ambio.show_watch_construction_notice' in dex, 'Watch Together direct-entry lock missing from APK'
+    assert b'https://ambio-master-control.vercel.app' in dex, 'Live Master Control API URL missing from APK'
     native = [name for name in previous.namelist() if name.startswith('lib/') and name.endswith('.so')]
     assert all(current.read(name) == previous.read(name) for name in native), 'Native ABI bytes changed'
     watch = [name for name in previous.namelist() if 'composeResources/syncplaymobile.shared.generated.resources/' in name]
@@ -44,9 +45,9 @@ with zipfile.ZipFile(apk) as current, zipfile.ZipFile(old) as previous:
     bundled = [current.read(name) for name in current.namelist() if name.startswith('res/') and name.endswith('.webp')]
     assert all(asset.read_bytes() in bundled for asset in assets), 'Anime bytes changed'
 
-proof = {**counts, 'versionName': '0.1.0-test.17.4', 'versionCode': 196, 'bytes': apk.stat().st_size,
+proof = {**counts, 'versionName': '0.1.0-test.17.5', 'versionCode': 197, 'bytes': apk.stat().st_size,
          'sha256': digest(apk), 'assetCount': 6, 'watchCoreChanges': 0,
-         'watchEntryLocked': True,
+         'watchEntryLocked': True, 'backendUrl': 'https://ambio-master-control.vercel.app',
          'nativeFilesVerified': len(native), 'watchResourcesVerified': len(watch),
          'authorizedOriginalFileChanges': changed, 'deviceInstallTested': False, 'frameProfilingPerformed': False}
 print(json.dumps(proof, indent=2))

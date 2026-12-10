@@ -2,6 +2,14 @@
 
 Written for people who use the app. The full engineering history is in the commit log.
 
+## AMBIO 0.1.0-test.17.5 (Build 197)
+
+- The signed Android release is wired to the live AMBIO Master Control backend at `https://ambio-master-control.vercel.app`.
+- The Vercel-backed updater and control-config receiver are enabled in this build; the admin key stays server-side and is not bundled in AMBIO.
+- Test 17.4 protections and Music fixes are retained: Watch Together remains locked behind the rotating notice, original recordings are prioritized, and Lyrics Auto selects word-synced → line-synced → plain lyrics.
+- Watch Together playback/sync services and shared core sources are unchanged (`watchCoreChanges: 0`).
+- Release signing remains compatible with Test 16 / 17.4.
+
 ## AMBIO 0.1.0-test.17.4 (Build 196)
 
 - Watch Together is now hard-locked across the Hub tile and direct Activity, notification, shortcut and deep-link launches. Each attempt returns to the Hub with an under-construction notice; its humorous line rotates without repeating consecutively.

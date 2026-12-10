@@ -14,6 +14,6 @@ try {
   if($LASTEXITCODE -ne 0){throw 'Locked Watch Together entry wrapper build failed'}
   python integrations/original-apps/package-watch.py
   if($LASTEXITCODE -ne 0){throw 'Locked Watch Together Android library packaging failed'}
-  & ./.ambient-build/echo/gradlew.bat -p .ambient-build/echo :app:testUniversalFossDebugUnitTest :audio-dsp:testDebugUnitTest :canvas:test :core:testDebugUnitTest :domain:test :dsp-core:test :innertube:testDebugUnitTest :lrclib:testDebugUnitTest :lyrics:testDebugUnitTest :metadata:test :playback:testFossDebugUnitTest :usbaudio:testDebugUnitTest :app:assembleRelease :app:ambientVerifyUiCompatibility --continue --console=plain --max-workers=2
-  if($LASTEXITCODE -ne 0){throw 'Test 17.4 verification failed'}
+  & ./.ambient-build/echo/gradlew.bat -p .ambient-build/echo -PAMBIO_MASTER_API_URL=https://ambio-master-control.vercel.app :app:testUniversalFossDebugUnitTest :audio-dsp:testDebugUnitTest :canvas:test :core:testDebugUnitTest :domain:test :dsp-core:test :innertube:testDebugUnitTest :lrclib:testDebugUnitTest :lyrics:testDebugUnitTest :metadata:test :playback:testFossDebugUnitTest :usbaudio:testDebugUnitTest :app:assembleRelease :app:ambientVerifyUiCompatibility --continue --console=plain --max-workers=2
+  if($LASTEXITCODE -ne 0){throw 'Test 17.5 verification failed'}
 } finally {Pop-Location}
