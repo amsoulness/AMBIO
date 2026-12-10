@@ -14,6 +14,7 @@ class CombinedLauncherActivity:ComponentActivity() {
     onUpdates={startActivity(Intent(this,AmbientUpdateActivity::class.java))},
     onNotifications={startActivity(Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE,packageName))}
    )
+   com.music.echo.AmbioAnnouncementHost()
   }
   }
   AmbientUpdatePrompt.check(this)
