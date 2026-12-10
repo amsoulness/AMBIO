@@ -18,6 +18,9 @@ class MusicUpgradeRegressionTest {
   assertEquals(listOf("Local","LrcLib","YouLyPlus"),ProviderPolicy.order(listOf("Local","YouLyPlus","LrcLib"),"Local,LrcLib,LrcLib,unknown","Auto",emptySet()))
   assertEquals(listOf("LrcLib","Local"),ProviderPolicy.order(listOf("Local","YouLyPlus","LrcLib"),"Local,YouLyPlus,LrcLib","LrcLib",setOf("YouLyPlus")))
  }
+ @Test fun currentlyAvailableLyricsProvidersAreGroupedFirstWithoutChangingSavedOrder() {
+  assertEquals(listOf("Local","YouLyPlus","LrcLib","BetterLyrics"), ProviderPolicy.availableFirst(listOf("Local","YouLyPlus","LrcLib","BetterLyrics"),setOf("YouLyPlus","Local")))
+ }
  @Test fun explicitLookupBypassesStaleCachedChoice(){val c=LyricSelectionCache<String,String>(2);c.put("song","old");assertEquals("old",c.get("song"));assertNull(c.get("song",true));c.put("song","new");assertEquals("new",c.get("song"))}
  @Test fun rateLimitAndInnerTimeoutFallBackWithoutLosingRows()=runTest {
   val pipeline=AlignedTranslation(listOf({_,_,_,_->error("HTTP 429")},{_,_,_,_->withTimeout(1){delay(20);emptyList()}},{lines,_,_,_->lines.map {"translated:$it"}}))

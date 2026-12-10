@@ -187,9 +187,9 @@ for relative,anchor in [('ui/component/Lyrics.kt','modifier = modifier.fillMaxSi
 p=base/'ui/player/Queue.kt'
 edit(p,lambda s:s.replace('  LaunchedEffect(sleepTimerEnabled) {','  LaunchedEffect(sleepTimerEnabled) {\n    if(sleepTimerEnabled)echo.music.iad1tya.ui.musicdesign.MusicNotices.show(echo.music.iad1tya.ui.musicdesign.MusicNotice("sleep","Sleep timer active","Music will pause at the selected time."))',1) if 'MusicNotice("sleep"' not in s else s)
 p=base/'playback/MusicService.kt'
-edit(p,lambda s:s.replace('.map { it[CrossfadeManualSkipKey] ?: false }','.map { it[CrossfadeManualSkipKey] ?: true }'))
+edit(p,lambda s:s.replace('.map { it[CrossfadeManualSkipKey] ?: false }','.map { it[CrossfadeManualSkipKey] ?: false }'))
 p=base/'ui/screens/settings/PlayerSettings.kt'
-edit(p,lambda s:s.replace('rememberPreference(CrossfadeManualSkipKey, defaultValue = false)','rememberPreference(CrossfadeManualSkipKey, defaultValue = true)').replace('                      valueRange = 1f..15f,\n                      steps = 14,','                      valueRange = 1f..12f,\n                      steps = 10,'))
+edit(p,lambda s:s.replace('rememberPreference(CrossfadeManualSkipKey, defaultValue = false)','rememberPreference(CrossfadeManualSkipKey, defaultValue = false)').replace('                      valueRange = 1f..15f,\n                      steps = 14,','                      valueRange = 1f..12f,\n                      steps = 10,'))
 # Real code copied to JVM regression tests, without changing any shared dependencies.
 tests=echo/'core/src/test/kotlin/echo/music/iad1tya/musicupgrade';tests.mkdir(parents=True,exist_ok=True)
 for source in [here/'AnimeMotionPolicy.kt',here/'AnimeMotionPolicyTest.kt',here/'AmbioVersionComparator.kt',here/'AmbioUpdaterTest.kt',here/'ProviderPolicy.kt',here/'AlignedTranslation.kt',here/'LyricSelectionCache.kt',here/'SafeVolumeRamp.kt',here/'MusicUpgradeRegressionTest.kt',root/'integrations/music-overlays/ArtworkRetention.kt']:

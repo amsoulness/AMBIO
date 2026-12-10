@@ -11,5 +11,5 @@ try {
   $env:JAVA_HOME=$jdk.Directory.Parent.FullName
   $env:ANDROID_HOME=[IO.Path]::GetFullPath((Join-Path $repo '../android-sdk'))
   & ./.ambient-build/echo/gradlew.bat -p .ambient-build/echo :app:testUniversalFossDebugUnitTest :audio-dsp:testDebugUnitTest :canvas:test :core:testDebugUnitTest :domain:test :dsp-core:test :innertube:testDebugUnitTest :lrclib:testDebugUnitTest :lyrics:testDebugUnitTest :metadata:test :playback:testFossDebugUnitTest :usbaudio:testDebugUnitTest :app:assembleRelease :app:ambientVerifyUiCompatibility --continue --console=plain --max-workers=2
-  if($LASTEXITCODE -ne 0){throw 'Test 17.2 verification failed'}
+  if($LASTEXITCODE -ne 0){throw 'Test 17.3 verification failed'}
 } finally {Pop-Location}

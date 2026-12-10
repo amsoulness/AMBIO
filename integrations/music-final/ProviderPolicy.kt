@@ -7,4 +7,6 @@ object ProviderPolicy {
   val ordered=(valid+known).distinct().filter {it !in disabled}
   return if(primary in ordered)listOf(primary)+ordered.filter {it!=primary} else ordered
  }
+ fun availableFirst(order:List<String>,available:Set<String>):List<String> =
+  order.filter { it in available } + order.filterNot { it in available }
 }

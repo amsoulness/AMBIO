@@ -9,9 +9,9 @@ class AutoLyricsRankingTest {
  @Test fun explicitSourceSurvivesHigherTier(){assertEquals("chosen",pick(listOf(Result("chosen",1,0),Result("word",3,1)),"chosen")?.source)}
  @Test fun orderBreaksTiesRegardlessOfCompletionOrder(){assertEquals("first",pick(listOf(Result("second",3,1),Result("first",3,0)))?.source)}
  @Test fun noAnswersAreNotCachedAsAProvider(){assertNull(pick(emptyList()))}
- @Test fun disablingSyncPreferenceUsesProviderOrder(){
+ @Test fun disablingLegacySyncPreferenceStillUsesStrictSyncTier(){
   val values=listOf(Result("first",1,0),Result("word",3,4))
-  assertEquals("first",AutoLyricsRanking.select(values,"Auto",{it.source to (it.tier to it.order)},false)?.source)
+  assertEquals("word",AutoLyricsRanking.select(values,"Auto",{it.source to (it.tier to it.order)},false)?.source)
  }
  @Test fun explicitProviderIsStillHonoredWhenSyncPreferenceIsOff(){
   val values=listOf(Result("first",1,0),Result("chosen",2,4))

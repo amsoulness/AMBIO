@@ -30,6 +30,21 @@ fun MusicProviderManager(perTrack:Boolean=false) {
  var order by remember {mutableStateOf(ProviderPolicy.order(listOf("Local")+LyricsProviderRegistry.providerNames,p.getString("order","").orEmpty(),"Auto",emptySet()))}
  var disabled by remember {mutableStateOf(p.getStringSet("disabled",emptySet()).orEmpty().toSet())}
  var busy by remember {mutableStateOf<String?>(null)}
+ var available by remember {mutableStateOf<Set<String>>(emptySet())}
+ var checkingAvailability by remember {mutableStateOf(false)}
+ val currentTrack=connection?.mediaMetadata?.value
+ LaunchedEffect(open,perTrack,currentTrack?.id) {
+  if(open && perTrack && currentTrack!=null) {
+   checkingAvailability=true
+   available=emptySet()
+   try {
+    val helper=dagger.hilt.android.EntryPointAccessors.fromApplication(context,echo.music.iad1tya.di.LyricsHelperEntryPoint::class.java).lyricsHelper()
+    available=withContext(Dispatchers.IO){helper.fetchCandidates(currentTrack).map { it.providerName }.toSet()}
+   } catch(e:kotlinx.coroutines.CancellationException){throw e}
+     catch(_:Exception){available=emptySet()}
+   finally{checkingAvailability=false}
+  }
+ }
  var sources by remember {mutableStateOf(p.getString("sources","apple,lyricsplus,spotify,qq,musixmatch").orEmpty())}
  var language by rememberPreference(TranslateLanguageKey,java.util.Locale.getDefault().language)
  var importFor by remember {mutableStateOf<String?>(null)}
@@ -47,20 +62,24 @@ fun MusicProviderManager(perTrack:Boolean=false) {
   Column(Modifier.fillMaxWidth().heightIn(max=620.dp).verticalScroll(rememberScrollState()).padding(horizontal=20.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
    Text("Lyrics Source / Provider",style=MaterialTheme.typography.headlineSmall)
    Text("Imported .lrc files stay on-device and take priority. Choose a live source for this track, or set automatic lookup order.",style=MaterialTheme.typography.bodySmall)
+   if(perTrack)Text(if(checkingAvailability)"Checking sources for this track…" else "Available for this track · ${available.size}",style=MaterialTheme.typography.labelMedium,color=MaterialTheme.colorScheme.primary)
    TextButton(onClick={primary="Auto";save()}){Text(if(primary=="Auto")"✓ Auto (Priority Order)" else "Auto (Priority Order)")}
-   order.forEachIndexed { index,name ->
+   val shownOrder=if(perTrack)ProviderPolicy.availableFirst(order,available) else order
+   if(perTrack && available.isNotEmpty())Text("AVAILABLE NOW",style=MaterialTheme.typography.labelSmall,color=MaterialTheme.colorScheme.primary)
+   shownOrder.forEachIndexed { index,name ->
     Surface(shape=MaterialTheme.shapes.large,color=MaterialTheme.colorScheme.surfaceContainerHigh) {
      Column(Modifier.fillMaxWidth().padding(12.dp)) {
       Row {
        Column(Modifier.weight(1f)) {
         Text(if(name=="Local")"Local .lrc" else LyricsProviderRegistry.getDisplayName(name),style=MaterialTheme.typography.titleSmall)
-        Text(when(name){"YouLyPlus","BetterLyrics","Paxsenix","Unison"->"Word-Synced · Line-Synced · Plain";"YouTubeMusic"->"Plain";else->"Line-Synced · Plain"},style=MaterialTheme.typography.labelSmall)
+        Text(buildString { append(when(name){"YouLyPlus","BetterLyrics","Paxsenix","Unison"->"Word-Synced · Line-Synced · Plain";"YouTubeMusic"->"Plain";else->"Line-Synced · Plain"});if(perTrack)append(if(name in available)" · Available" else " · Not found") },style=MaterialTheme.typography.labelSmall)
        }
        Switch(checked=name !in disabled,onCheckedChange={on->disabled=if(on)disabled-name else disabled+name;save()})
       }
       Row(horizontalArrangement=Arrangement.spacedBy(4.dp)) {
-       TextButton(enabled=index>0,onClick={order=order.toMutableList().apply {add(index-1,removeAt(index))};save()}){Text("↑")}
-       TextButton(enabled=index<order.lastIndex,onClick={order=order.toMutableList().apply {add(index+1,removeAt(index))};save()}){Text("↓")}
+       val savedIndex=order.indexOf(name)
+       TextButton(enabled=savedIndex>0,onClick={order=order.toMutableList().apply {add(savedIndex-1,removeAt(savedIndex))};save()}){Text("↑")}
+       TextButton(enabled=savedIndex<order.lastIndex,onClick={order=order.toMutableList().apply {add(savedIndex+1,removeAt(savedIndex))};save()}){Text("↓")}
        TextButton(onClick={primary=name;disabled=disabled-name;save()}){Text(if(primary==name)"✓ Primary" else "Primary")}
        if(perTrack)TextButton(enabled=busy==null && name !in disabled,onClick={
         val track=connection?.mediaMetadata?.value?:return@TextButton

@@ -7,6 +7,7 @@ object AutoLyricsRanking {
   attributes:(T)->Pair<String,Pair<Int,Int>>,
   preferSync:Boolean=true,
  ):T? = candidates.firstOrNull { primary != "Auto" && attributes(it).first == primary }
-  ?: if(preferSync) candidates.maxWithOrNull(compareBy<T> { attributes(it).second.first }.thenBy { -attributes(it).second.second })
-  else candidates.minByOrNull { attributes(it).second.second }
+  // Auto is always quality-ranked. The legacy preference argument remains source-compatible,
+  // but cannot demote timed lyrics and leave a static result selected over a synced one.
+  ?: candidates.maxWithOrNull(compareBy<T> { attributes(it).second.first }.thenBy { -attributes(it).second.second })
 }

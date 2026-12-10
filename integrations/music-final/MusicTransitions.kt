@@ -26,7 +26,7 @@ fun MusicTransitionSettings() {
  var crossfade by rememberPreference(CrossfadeEnabledKey,false)
  var seconds by rememberPreference(CrossfadeDurationKey,5f)
  var gapless by rememberPreference(CrossfadeGaplessKey,true)
- var skip by rememberPreference(CrossfadeManualSkipKey,true)
+ var skip by rememberPreference(CrossfadeManualSkipKey,false)
  Column(Modifier.fillMaxWidth().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
   Text("Playback · Transitions",style=MaterialTheme.typography.titleLarge)
   Row {Text("Pause / Resume Smooth Fade",Modifier.weight(1f));Switch(smooth,{smooth=it;p.edit().putBoolean("smooth",it).apply()})}

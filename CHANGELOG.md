@@ -2,6 +2,14 @@
 
 Written for people who use the app. The full engineering history is in the commit log.
 
+## AMBIO 0.1.0-test.17.3 (Build 195)
+
+- Lyrics Auto now selects word-synchronized results first, line-synchronized results second and plain lyrics last; available sources for the current track appear first in the provider picker.
+- Matching favors the requested original recording over unrequested live, cover, remix, slowed or sped-up editions, with artist and duration checks retained.
+- Watch Together entry is temporarily locked behind a rotating, humorous construction notice. Watch Together core services, playback and sync are unchanged (`watchCoreChanges: 0`).
+- Screenshot-based defaults start with crossfade, manual-skip smoothing and Automix off; saved user settings are retained.
+- Updater metadata and private Master Control compatibility target Test 17.3 / build 195.
+
 ## 0.27.1
 
 - When you join the same room again, the room opens with the cards and panels that you left open, such as the shared playlist or the room settings. The app remembers the last room only, and keeps it when the app restarts. Any other room opens with the user info card, as before. This needs "Remember joining info" to be on.

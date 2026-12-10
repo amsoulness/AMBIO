@@ -1,4 +1,4 @@
-"""Verify Test 17.2 source boundaries, regression results and final APK contents."""
+"""Verify Test 17.3 source boundaries, regression results and final APK contents."""
 from pathlib import Path
 import hashlib, json, sys, zipfile, xml.etree.ElementTree as E
 
@@ -40,7 +40,7 @@ with zipfile.ZipFile(apk) as current, zipfile.ZipFile(old) as previous:
     bundled = [current.read(name) for name in current.namelist() if name.startswith('res/') and name.endswith('.webp')]
     assert all(asset.read_bytes() in bundled for asset in assets), 'Anime bytes changed'
 
-proof = {**counts, 'versionName': '0.1.0-test.17.2', 'versionCode': 194, 'bytes': apk.stat().st_size,
+proof = {**counts, 'versionName': '0.1.0-test.17.3', 'versionCode': 195, 'bytes': apk.stat().st_size,
          'sha256': digest(apk), 'assetCount': 6, 'watchCoreChanges': 0,
          'nativeFilesVerified': len(native), 'watchResourcesVerified': len(watch),
          'authorizedOriginalFileChanges': changed, 'deviceInstallTested': False, 'frameProfilingPerformed': False}
