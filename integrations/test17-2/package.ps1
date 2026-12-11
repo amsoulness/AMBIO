@@ -19,7 +19,7 @@ try {
   $fingerprint=[regex]::Match($cert,$pattern).Groups[1].Value
   if(-not $fingerprint -or $fingerprint -ne [regex]::Match($previous,$pattern).Groups[1].Value){throw 'Signing certificate changed from Test 16'}
   $manifest=(& "$sdk/aapt2.exe" dump badging $source 2>&1 | Out-String)
-  if($LASTEXITCODE -ne 0 -or $manifest -notmatch "package: name='com.aslns.ambientnoise' versionCode='200' versionName='0.1.0-test.17.8'"){throw 'Wrong version/package'}
+  if($LASTEXITCODE -ne 0 -or $manifest -notmatch "package: name='com.aslns.ambientnoise' versionCode='201' versionName='0.1.0-test.17.9'"){throw 'Wrong version/package'}
   if($manifest -match "testOnly='true'"){throw 'Release APK is marked testOnly'}
   python integrations/original-apps/verify-apk.py $source
   if($LASTEXITCODE -ne 0){throw 'Combined APK integrity failed'}
@@ -30,14 +30,14 @@ try {
   $proof | Add-Member -NotePropertyName signingMatchesTest16 -NotePropertyValue $true
   $proof | Add-Member -NotePropertyName passed -NotePropertyValue $true
   New-Item -ItemType Directory -Path $out -Force | Out-Null
-  $apk=Join-Path $out 'AMBIO-v0.1.0-test.17.8.apk'
+  $apk=Join-Path $out 'AMBIO-v0.1.0-test.17.9.apk'
   Copy-Item -LiteralPath $source -Destination $apk -Force
   $hash=(Get-FileHash -Algorithm SHA256 -LiteralPath $apk).Hash.ToLowerInvariant()
   [IO.File]::WriteAllText($apk+'.sha256',$hash+'  '+[IO.Path]::GetFileName($apk)+"`n")
   $proof | Add-Member -NotePropertyName sha256 -NotePropertyValue $hash -Force
-  $proof | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $out 'AMBIO-Test17.8-verification.json') -Encoding utf8
-  $proof | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $work 'test178-publish-gate.json') -Encoding utf8
-  $cert | Set-Content (Join-Path $work 'test178-signing.txt') -Encoding utf8
-  $manifest | Set-Content (Join-Path $work 'test178-manifest.txt') -Encoding utf8
+  $proof | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $out 'AMBIO-Test17.9-verification.json') -Encoding utf8
+  $proof | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $work 'test179-publish-gate.json') -Encoding utf8
+  $cert | Set-Content (Join-Path $work 'test179-signing.txt') -Encoding utf8
+  $manifest | Set-Content (Join-Path $work 'test179-manifest.txt') -Encoding utf8
   $proof | ConvertTo-Json -Depth 6
 } finally {Pop-Location}

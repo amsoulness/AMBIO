@@ -6,12 +6,12 @@
   <p>Music and shared listening in one Android app.</p>
   <p>
     <img alt="Android 8.0 and newer" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white"/>
-    <img alt="Test 17.8 · build 200" src="https://img.shields.io/badge/Release-Test%2017.8%20%7C%20200-FFD52A?style=for-the-badge"/>
+    <img alt="Test 17.9 · build 201" src="https://img.shields.io/badge/Release-Test%2017.9%20%7C%20201-FFD52A?style=for-the-badge"/>
     <img alt="Kotlin" src="https://img.shields.io/badge/Built%20with-Kotlin-7F52FF?style=for-the-badge&amp;logo=kotlin&amp;logoColor=white"/>
   </p>
   <p>
-    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.17.8/AMBIO-v0.1.0-test.17.8.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
-    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.17.8"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.17.9/AMBIO-v0.1.0-test.17.9.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.17.9"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
     <a href="https://discord.com/users/990879802686840842"><img alt="Discord contact amsoulness" src="https://img.shields.io/badge/Discord-amsoulness-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"/></a>
   </p>
 </div>
@@ -22,7 +22,7 @@
 
 ## Overview
 
-**AMBIO by AMSOULNESS / ASLNS** combines a full music experience based on Echo Music with a Watch Together interface based on Synkplay. Test 17.8 adds consented device-audio music recognition and English/Malayalam maintenance and force-update locks; it retains official song/video matching and connects to the live Master Control receiver. to the live AMBIO Master Control receiver and retains the Watch Together lock and Test 17.4 Music fixes.
+**AMBIO by AMSOULNESS / ASLNS** combines a full music experience based on Echo Music with a Watch Together interface based on Synkplay. Test 17.9 adds consented device-audio music recognition and English/Malayalam maintenance and force-update locks; it retains official song/video matching and connects to the live Master Control receiver and retains the Watch Together lock and Test 17.4 Music fixes.
 
 AMBIO is created by **Emmanuel Cherian**, a BCA student from Kerala, India. [AMSOULNESS / ASLNS](https://aslns.online) builds web projects, explores automation and creates cinematic video edits. AMBIO has its own identity, logo, opening screen and screenshot-based settings preset. Original projects remain credited, with their source revisions pinned in this repository.
 
@@ -33,8 +33,8 @@ AMBIO is created by **Emmanuel Cherian**, a BCA student from Kerala, India. [AMS
 
 | Download | Details |
 | --- | --- |
-| **[AMBIO - Test 17.8 by Aslns](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.17.8/AMBIO-v0.1.0-test.17.8.apk)** | Single signed APK · exact size and SHA-256 are recorded in the release feed |
-| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.17.8) | Changes, validation and checksum |
+| **[AMBIO - Test 17.9 by Aslns](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.17.9/AMBIO-v0.1.0-test.17.9.apk)** | Single signed APK · exact size and SHA-256 are recorded in the release feed |
+| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.17.9) | Changes, validation and checksum |
 | [All releases](https://github.com/amsoulness/AMBIO/releases) | Previous builds and version history |
 
 **Requires Android 8.0 or newer.** Includes `arm64-v8a` and `armeabi-v7a` native libraries. Android TV and Windows releases are deferred.
@@ -50,7 +50,7 @@ Do not uninstall the previous preview unless you intend to remove its local app 
 
 ## Explore
 
-[Music](#music) | [Watch Together](#watch-together) | [What's new](#whats-new-in-test-17.8) | [Default settings](#your-default-settings) | [Project status](#project-status) | [Build](#build-from-source) | [Support](#support--feedback) | [Credits](#credits--licenses)
+[Music](#music) | [Watch Together](#watch-together) | [What's new](#whats-new-in-test-17.9) | [Default settings](#your-default-settings) | [Project status](#project-status) | [Build](#build-from-source) | [Support](#support--feedback) | [Credits](#credits--licenses)
 
 ## Music
 
@@ -80,7 +80,7 @@ Do not uninstall the previous preview unless you intend to remove its local app 
 
 ## Watch Together
 
-Watch Together is **temporarily locked under construction** in Test 17.8. Tapping the Hub tile or launching its Activity from a notification, shortcut or invite opens the rotating notice; room creation is not started. Playback and synchronization engines and services are carried forward without core changes.
+Watch Together is **temporarily locked under construction** in Test 17.9. Tapping the Hub tile or launching its Activity from a notification, shortcut or invite opens the rotating notice; room creation is not started. Playback and synchronization engines and services are carried forward without core changes.
 
 - Integrated room controls, chat and shared playback features from Synkplay.
 - Video engines and native libraries packaged in the same APK as Music.
@@ -92,11 +92,11 @@ Watch Together is **temporarily locked under construction** in Test 17.8. Tappin
 > [!NOTE]
 > YouTube, Google Drive, network-share playback and long-video stability still need phone testing. Private files, quota limits, site changes and unsupported players can prevent playback. **Test 13 includes an experimental synchronized browser; website compatibility varies.**
 
-## What's new in Test 17.8
+## What's new in Test 17.9
 
-Test 17.8 / build 200 adds Android 10+ device-audio recognition with the system's one-time MediaProjection prompt, a foreground notification with Stop, and microphone fallback when capture is unavailable. Maintenance and hard-update screens now provide English and Malayalam defaults and block app navigation until the server disables the lock or the user installs the required update. Test 17.7's official-song and linked official-video matching is retained. Watch Together sync/playback engines remain unchanged (`watchCoreChanges: 0`).
+Test 17.9 / build 201 binds playback resolution to canonical track identity, prioritizes official studio matches with title, artist and duration checks, and keeps the exact canonical video ID throughout stream extraction. Playlist matching now fails closed rather than substituting a different playlist or queue item. Video mode accepts only a linked or verified official music-video counterpart (OMV) and keeps artwork plus studio audio visible when no match is safe. Canonical metadata uses a fixed WEB_REMIX context; the persistent streamed-byte cache is cleared once for schema v201. Master Control blocks versions through build 197 with a bilingual update lock. Watch Together playback/sync core unchanged (`watchCoreChanges: 0`).
 
-See [Test 17.8 release notes](integrations/test17-2/RELEASE-NOTES-17.8.md) and [verification checklist](docs/TEST_17_8.md). Install the signed APK from the release link above. The release APK is **163,052,016 bytes**, SHA-256 `9eccb726bf0292ccff5fc2d28c75dd1be8a9875a06353e4fc7948585fac5d2d2`.
+See [Test 17.9 release notes](integrations/test17-2/RELEASE-NOTES-17.9.md) and [verification checklist](docs/TEST_17_9.md). Install the signed APK from the release link above. APK: **163,052,464 bytes**, SHA-256 `dd8b7be3b12f75fa9bb3f67be00247e7194c3cae8cbae6fc3b6d63d9f81c86e2`.
 
 ## What's new in Test 17.4 (historical)
 
@@ -168,10 +168,10 @@ Crossfade, manual-skip smoothing and Automix default to off. **Automix debug ove
 
 | Item | Current state |
 | --- | --- |
-| Combined Android APK | Test 17.8 / build 200 |
+| Combined Android APK | Test 17.9 / build 201 |
 | Source, README & APK downloads | Public GitHub repository |
-| Settings migration | Included in Test 17.8 build gate |
-| Release build, UI compatibility & APK integrity | Test 17.8 verification proof |
+| Settings migration | Included in Test 17.9 build gate |
+| Release build, UI compatibility & APK integrity | Test 17.9 verification proof |
 | Signature, selected logo, certificate bundle, Watch resources & single launcher | Checked in the APK |
 | Physical-phone and two-device verification | Needs testing |
 | Direct in-app updater | Prerelease-aware; checks published GitHub releases |

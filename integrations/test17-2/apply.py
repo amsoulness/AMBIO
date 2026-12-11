@@ -197,6 +197,7 @@ official_video_test_target.parent.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(official_video_test, official_video_test_target)
 video_screen = app_src / 'ui/screens/podcast/PodcastVideoScreen.kt'
 text = video_screen.read_text(encoding='utf-8')
+text = text.replace('text = "Video unavailable for this track"', 'text = "Official video unavailable · your studio audio and artwork remain available"', 1)
 video_effect_start = text.find('  LaunchedEffect(videoId) {')
 video_effect_end = text.find('  val videoAlpha by', video_effect_start)
 if video_effect_start < 0 or video_effect_end < 0:

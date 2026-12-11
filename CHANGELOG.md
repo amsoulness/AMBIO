@@ -1,3 +1,10 @@
+## AMBIO 0.1.0-test.17.9 (Build 201)
+
+- Canonical WEB_REMIX identity, official recording scoring, strict same-ID stream resolution, playlist item identity, and OMV-only video matching.
+- Versioned v201 stream cache migration clears legacy streamed bytes while preserving downloaded tracks.
+- Master Control enforces the hard minimum supported build 198 and blocks builds 197 and older with bilingual lock copy.
+- Watch Together core changes: 0.
+
 ## AMBIO 0.1.0-test.17.8 (Build 200)
 
 - Recognize Music can capture external app playback on Android 10+ with consent, includes a notification Stop action, and falls back to microphone recognition when capture is unavailable.

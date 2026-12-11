@@ -26,9 +26,12 @@ internal object OfficialVideoMatching {
         !blocked.containsMatchIn(c.title) &&
         words(c.title).toSet().containsAll(wantedTitle) &&
         c.artists.flatMap(::words).toSet().containsAll(wantedArtists)
-    }.maxByOrNull { c ->
+    }.map { c ->
       val titleWords=words(c.title).toSet(); val artistWords=c.artists.flatMap(::words).toSet()
-      (wantedTitle intersect titleWords).size * 10 + (wantedArtists intersect artistWords).size * 20 - kotlin.math.abs(c.durationSeconds!! - durationSeconds)
-    }?.id
+      val officialChannel = c.artists.any { it.contains("- Topic", true) || it.contains("VEVO", true) || it.contains("official", true) }
+      val score = (wantedTitle intersect titleWords).size * 10 + (wantedArtists intersect artistWords).size * 20 - kotlin.math.abs(c.durationSeconds!! - durationSeconds) + if (officialChannel) 3 else 0
+      Triple(c, score, kotlin.math.abs(c.durationSeconds!! - durationSeconds))
+    }.sortedWith(compareByDescending<Triple<OfficialVideoCandidate, Int, Int>> { it.second }.thenBy { it.third }.thenBy { it.first.id })
+      .firstOrNull()?.first?.id
   }
 }

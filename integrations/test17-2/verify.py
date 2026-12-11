@@ -30,7 +30,7 @@ for path in (root / '.ambient-build/echo').glob('*/build/test-results/*/TEST-*.x
     if 'Release' in path.parent.name: continue
     attributes = E.parse(path).getroot().attrib
     for key in counts: counts[key] += int(attributes.get(key, 0))
-assert counts['tests'] >= 437 and counts['failures'] == counts['errors'] == counts['skipped'] == 0, counts
+assert counts['tests'] >= 439 and counts['failures'] == counts['errors'] == counts['skipped'] == 0, counts
 
 apk = Path(sys.argv[1])
 old = root.parent.parent / 'outputs/AMBIO-v0.1.0-test.16.apk'
@@ -51,7 +51,7 @@ with zipfile.ZipFile(apk) as current, zipfile.ZipFile(old) as previous:
     bundled = [current.read(name) for name in current.namelist() if name.startswith('res/') and name.endswith('.webp')]
     assert all(asset.read_bytes() in bundled for asset in assets), 'Anime bytes changed'
 
-proof = {**counts, 'versionName': '0.1.0-test.17.8', 'versionCode': 200, 'bytes': apk.stat().st_size,
+proof = {**counts, 'versionName': '0.1.0-test.17.9', 'versionCode': 201, 'bytes': apk.stat().st_size,
          'sha256': digest(apk), 'assetCount': 6, 'watchCoreChanges': 0,
          'watchEntryLocked': True, 'backendUrl': 'https://ambio-master-control.vercel.app',
          'nativeFilesVerified': len(native), 'watchResourcesVerified': len(watch),
