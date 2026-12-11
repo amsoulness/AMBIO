@@ -128,3 +128,7 @@ __pycache__/
 !integrations/original-apps/full-mochy-lyrics.py
 
 !integrations/original-apps/test15.py
+
+# Private Master Control workspace artifacts are never part of the public repository
+/master-control/
+/integrations/master-control/
