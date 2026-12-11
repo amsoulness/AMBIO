@@ -19,5 +19,5 @@ try {
   $props=$props -replace 'kotlin\.daemon\.jvmargs=-Xmx\d+g','kotlin.daemon.jvmargs=-Xmx5g'
   Set-Content -Path $gradleProps -Value $props -NoNewline
   & ./.ambient-build/echo/gradlew.bat -p .ambient-build/echo -PAMBIO_MASTER_API_URL=https://ambio-master-control.vercel.app :app:testUniversalFossDebugUnitTest :audio-dsp:testDebugUnitTest :canvas:test :core:testDebugUnitTest :domain:test :dsp-core:test :innertube:testDebugUnitTest :lrclib:testDebugUnitTest :lyrics:testDebugUnitTest :metadata:test :playback:testFossDebugUnitTest :usbaudio:testDebugUnitTest :app:assembleRelease :app:ambientVerifyUiCompatibility --continue --console=plain --max-workers=1
-  if($LASTEXITCODE -ne 0){throw 'Test 17.9 verification failed'}
+  if($LASTEXITCODE -ne 0){throw 'Test 18 verification failed'}
 } finally {Pop-Location}

@@ -1,4 +1,4 @@
-"""Verify Test 17.8 source boundaries, regression results and final APK contents."""
+"""Verify Test 18 source boundaries, regression results and final APK contents."""
 from pathlib import Path
 import hashlib, json, sys, zipfile, xml.etree.ElementTree as E
 
@@ -15,6 +15,7 @@ allowed = {
     '.ambient-build/synkplay/shared/src@android/app/SyncplayActivity.kt',  # Activity entry wrapper; no room code runs
     'integrations/original-apps/CombinedLauncherActivity.kt',
     'integrations/original-apps/brand/AmbientUpdateActivity.kt',
+    'integrations/original-apps/brand/AboutScreen.kt',  # Buy Me a Coffee action only; no Watch Together logic
     'integrations/original-apps/verify-apk.py',  # packaging verifier only; no runtime Watch code
 }
 changed = []
@@ -51,7 +52,7 @@ with zipfile.ZipFile(apk) as current, zipfile.ZipFile(old) as previous:
     bundled = [current.read(name) for name in current.namelist() if name.startswith('res/') and name.endswith('.webp')]
     assert all(asset.read_bytes() in bundled for asset in assets), 'Anime bytes changed'
 
-proof = {**counts, 'versionName': '0.1.0-test.17.9', 'versionCode': 201, 'bytes': apk.stat().st_size,
+proof = {**counts, 'versionName': '0.1.0-test.18', 'versionCode': 202, 'bytes': apk.stat().st_size,
          'sha256': digest(apk), 'assetCount': 6, 'watchCoreChanges': 0,
          'watchEntryLocked': True, 'backendUrl': 'https://ambio-master-control.vercel.app',
          'nativeFilesVerified': len(native), 'watchResourcesVerified': len(watch),

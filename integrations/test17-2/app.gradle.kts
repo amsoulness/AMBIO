@@ -44,8 +44,8 @@ android {
     targetSdk = 36
     val masterApiUrl=providers.gradleProperty("AMBIO_MASTER_API_URL").orNull?:System.getenv("AMBIO_MASTER_API_URL")?:localProperties.getProperty("AMBIO_MASTER_API_URL", "")
     buildConfigField("String","AMBIO_MASTER_API_URL","\""+masterApiUrl.replace("\\","\\\\").replace("\"","\\\"")+"\"")
-    versionCode = 201
-    versionName = "0.1.0-test.17.9"
+    versionCode = 202
+    versionName = "0.1.0-test.18"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     vectorDrawables.useSupportLibrary = true
@@ -326,8 +326,6 @@ dependencies {
   implementation(libs.media3.hls)
   implementation(libs.media3.ui)
   implementation(libs.media3.okhttp)
-  implementation(libs.media3.cronet)
-  implementation("com.google.android.gms:play-services-cronet:18.0.1")
 
   // Google Cast - only included in GMS flavor (not available in F-Droid/FOSS builds)
   "gmsImplementation"(libs.mediarouter)
@@ -377,7 +375,6 @@ dependencies {
   coreLibraryDesugaring(libs.desugaring)
   implementation(libs.timber)
   implementation(libs.smoothCorner)
-  implementation(libs.lottie.compose)
   implementation("androidx.compose.material:material-icons-extended:1.7.8")
   implementation(libs.work.runtime.ktx)
   implementation(libs.androidx.core.splashscreen)

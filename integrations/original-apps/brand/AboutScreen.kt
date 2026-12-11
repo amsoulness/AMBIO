@@ -41,6 +41,9 @@ fun AboutScreen(navController: NavController, scrollBehavior: TopAppBarScrollBeh
       Text(BuildConfig.VERSION_NAME, style = MaterialTheme.typography.bodySmall)
       Text("Music and watch-together, together.")
       Button(onClick = { uri.openUri("https://github.com/amsoulness/AMBIO") }, modifier = Modifier.fillMaxWidth()) { Text("AMBIO on GitHub") }
+      OutlinedButton(onClick = {
+        context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://buymeacoffee.com/amsoulness")))
+      }, modifier = Modifier.fillMaxWidth()) { Text("Support / Tip AMBIO") }
       OutlinedButton(onClick = { uri.openUri("https://github.com/amsoulness") }, modifier = Modifier.fillMaxWidth()) { Text("Aslns · GitHub profile") }
       OutlinedButton(onClick = {
         (context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager)

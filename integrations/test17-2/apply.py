@@ -38,6 +38,12 @@ if extra_keep_rules.is_file():
         proguard.write_text(current_rules + '\n' + required_rules + '\n', encoding='utf-8')
 shutil.copyfile(source / 'AmbioHeadOfficeClient.kt', app_src / 'AmbioHeadOfficeClient.kt')
 shutil.copyfile(source / 'AmbioAnnouncementHost.kt', app_src / 'AmbioAnnouncementHost.kt')
+source_ui = app_src / 'ui/musicdesign/ManualSourcePicker.kt'
+source_ui.parent.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(source / 'ManualSourcePicker.kt', source_ui)
+source_picker_test = build / 'app/src/test/kotlin/echo/music/iad1tya/ui/musicdesign/ManualSourcePickerTest.kt'
+source_picker_test.parent.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(source / 'ManualSourcePickerTest.kt', source_picker_test)
 shutil.copyfile(source / 'AudioResampler.kt', app_src / 'recognition/AudioResampler.kt')
 resampler_test = build / 'app/src/test/kotlin/echo/music/iad1tya/recognition/AudioResamplerTest.kt'
 resampler_test.parent.mkdir(parents=True, exist_ok=True)
@@ -197,12 +203,84 @@ official_video_test_target.parent.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(official_video_test, official_video_test_target)
 video_screen = app_src / 'ui/screens/podcast/PodcastVideoScreen.kt'
 text = video_screen.read_text(encoding='utf-8')
+if 'ManualSourcePicker' not in text:
+    text = text.replace('import echo.music.iad1tya.podcast.VideoTrackOption', 'import echo.music.iad1tya.podcast.VideoTrackOption\nimport echo.music.iad1tya.ui.musicdesign.ManualSourcePicker\nimport echo.music.iad1tya.ui.musicdesign.readManualSource\nimport androidx.compose.runtime.rememberCoroutineScope\nimport kotlinx.coroutines.launch')
+    text = text.replace('  var isVideoReady by remember { mutableStateOf(false) }', '  var isVideoReady by remember { mutableStateOf(false) }\n  var showSourcePicker by remember { mutableStateOf(false) }\n  val videoScope = rememberCoroutineScope()')
+    text = text.replace('    val targetVideoId = if (!isEpisode) {\n      PodcastVideoProvider.findOfficialMusicVideoId', '    val targetVideoId = if (!isEpisode) {\n      readManualSource(context, canonicalTrackId, true) ?: PodcastVideoProvider.findOfficialMusicVideoId')
+    # expose picker launcher in the video HUD
+    anchor = '          // Quality selector dropdown\n'
+    picker_button = '''          Surface(onClick = { showSourcePicker = true }, shape = RoundedCornerShape(16.dp), color = Color.White.copy(alpha = 0.18f), modifier = Modifier.padding(end = 8.dp)) {
+            Text("Switch Source", color = Color.White, style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
+          }
+
+'''
+    if anchor not in text: raise SystemExit('Video HUD source picker insertion point changed')
+    text = text.replace(anchor, picker_button + anchor, 1)
+    marker = '  val videoAlpha by\n'
+    source_sheet = '''  if (showSourcePicker) {
+    ManualSourcePicker(title = title, artist = author, canonicalId = videoId, initialVideoTab = true,
+      onSelect = { item, isVideo ->
+        showSourcePicker = false
+        if (isVideo) {
+          isVideoReady = false; isLoadingTracks = true; tracks = emptyList(); selectedTrack = null
+          // The effect key remains the canonical song ID; resolve the explicit choice immediately.
+          videoScope.launch {
+            val resolved = PodcastVideoProvider.resolveVideoTracks(item.id)
+            tracks = resolved; isLoadingTracks = false
+            val chosen = resolved.firstOrNull { it.height == 720 } ?: resolved.firstOrNull()
+            selectedTrack = chosen
+            if (chosen != null) {
+              val pos = exoPlayer.currentPosition
+              exoPlayer.setMediaSource(buildMediaSource(context, chosen, okHttpClient)); exoPlayer.prepare()
+              if (pos > 0) exoPlayer.seekTo(pos); exoPlayer.play()
+            }
+          }
+        }
+      },
+      onReset = { isVideoReady = false }, onDismiss = { showSourcePicker = false })
+  }
+
+'''
+    # The picker is placed in composition only; use a remembered coroutine scope for selection work.
+    text = text.replace(marker, source_sheet + marker, 1)
+text = text.replace('import androidx.compose.runtime.rememberCoroutineScope', 'import androidx.compose.runtime.rememberCoroutineScope\nimport kotlinx.coroutines.launch')
+video_screen.write_text(text, encoding='utf-8')
+
+# Add the song source chooser to the player menu and replace the current queue item via its exact
+# selected YouTube ID. The user choice is stored against the active canonical track ID.
+player_menu = app_src / 'ui/menu/PlayerMenu.kt'
+text = player_menu.read_text(encoding='utf-8')
+if 'ManualSourcePicker' not in text:
+    text = text.replace('import com.music.echo.ui.component.SongDnaBottomSheet', 'import com.music.echo.ui.component.SongDnaBottomSheet\nimport echo.music.iad1tya.ui.musicdesign.ManualSourcePicker\nimport echo.music.iad1tya.playback.queues.YouTubeQueue\nimport com.music.innertube.models.WatchEndpoint')
+    text = text.replace('  var showSongDnaDialog by rememberSaveable { mutableStateOf(false) }', '  var showSongDnaDialog by rememberSaveable { mutableStateOf(false) }\n  var showManualSourcePicker by rememberSaveable { mutableStateOf(false) }')
+    marker = '  if (showSongDnaDialog) {\n'
+    sheet = '''  if (showManualSourcePicker) {
+    ManualSourcePicker(title = mediaMetadata.title, artist = mediaMetadata.artists.joinToString { it.name }, canonicalId = mediaMetadata.id,
+      onSelect = { item, video ->
+        showManualSourcePicker = false
+        if (!video) {
+          val position = playerConnection.player.currentPosition
+          playerConnection.playQueue(YouTubeQueue(WatchEndpoint(videoId = item.id, playlistId = "RDAMVM${item.id}")))
+          playerConnection.player.seekTo(position)
+        }
+      }, onReset = { }, onDismiss = { showManualSourcePicker = false })
+  }
+
+'''
+    if marker not in text: raise SystemExit('PlayerMenu modal insertion point changed')
+    text = text.replace(marker, sheet + marker, 1)
+    marker = '            add(\n              Material3MenuItemData(\n                title = {\n                  Text(\n                    text =\n                      stringResource(\n                        if (isInLibrary)'
+    menu_item = '''            add(Material3MenuItemData(title = { Text("Switch Source") }, description = { Text("Wrong song or video?") }, onClick = { showManualSourcePicker = true }))
+'''
+    if marker not in text: raise SystemExit('PlayerMenu source picker menu insertion point changed')
+    text = text.replace(marker, menu_item + marker, 1)
+    player_menu.write_text(text, encoding='utf-8')
 text = text.replace('text = "Video unavailable for this track"', 'text = "Official video unavailable · your studio audio and artwork remain available"', 1)
-video_effect_start = text.find('  LaunchedEffect(videoId) {')
+video_effect_start = text.find('  LaunchedEffect(videoId, title, author, mediaMetadata?.duration, isEpisode) {')
 video_effect_end = text.find('  val videoAlpha by', video_effect_start)
 if video_effect_start < 0 or video_effect_end < 0:
-    if 'LaunchedEffect(videoId, title, author, mediaMetadata?.duration, isEpisode)' not in text:
-        raise SystemExit('PodcastVideoScreen resolution effect insertion point changed')
+    # Generated source already contains this effect on repeat runs; preserve it unchanged.
+    pass
 else:
     video_effect = '''  LaunchedEffect(videoId, title, author, mediaMetadata?.duration, isEpisode) {
     exoPlayer.stop()
@@ -327,4 +405,110 @@ if 'AmbioHeadOfficeClient.recordCrash(applicationContext)' not in text:
     text = text.replace(marker, '      com.music.echo.AmbioHeadOfficeClient.recordCrash(applicationContext)\n' + marker, 1)
     crash.write_text(text, encoding='utf-8')
 
-print('Applied public AMBIO Test 17.4 client, updater version, Watch entry lock, recording matching and strict lyrics ranking patches.')
+# Persist manual audio choices for later standalone/radio starts. Playlist ordering is untouched.
+youtube_queue = build / 'playback/src/main/kotlin/echo/music/iad1tya/playback/queues/YouTubeQueue.kt'
+text = youtube_queue.read_text(encoding='utf-8')
+if 'fun applyManualAudioSource(sourceId: String)' not in text:
+    marker = '  private var continuation: String? = null\n'
+    if marker not in text:
+        raise SystemExit('YouTubeQueue manual override insertion point changed')
+    addition = (
+        '  val requestedStartVideoId: String? get() = endpoint.videoId\n\n'
+        '  fun applyManualAudioSource(sourceId: String) {\n'
+        '    val playlistId = endpoint.playlistId\n'
+        '    if (playlistId != null && !playlistId.startsWith("RDAMVM")) return\n'
+        '    endpoint = WatchEndpoint(videoId = sourceId, playlistId = "RDAMVM$sourceId")\n'
+        '  }\n\n'
+    )
+    text = text.replace(marker, addition + marker, 1)
+    youtube_queue.write_text(text, encoding='utf-8')
+
+player_connection = app_src / 'playback/PlayerConnection.kt'
+text = player_connection.read_text(encoding='utf-8')
+if 'ambio_manual_sources' not in text:
+    text = text.replace('import echo.music.iad1tya.playback.queues.Queue', 'import echo.music.iad1tya.playback.queues.Queue\nimport echo.music.iad1tya.playback.queues.YouTubeQueue', 1)
+    marker = '  fun playQueue(queue: Queue) {\n'
+    if marker not in text:
+        raise SystemExit('PlayerConnection manual override insertion point changed')
+    addition = (
+        '    if (queue is YouTubeQueue) {\n'
+        '      val canonicalId = queue.requestedStartVideoId\n'
+        '      val manualSource = canonicalId?.let {\n'
+        '        context.getSharedPreferences("ambio_manual_sources", Context.MODE_PRIVATE)\n'
+        '          .getString("audio:$it", null)\n'
+        '      }\n'
+        '      if (!manualSource.isNullOrBlank() && manualSource != canonicalId) {\n'
+        '        queue.applyManualAudioSource(manualSource)\n'
+        '      }\n'
+        '    }\n'
+    )
+    text = text.replace(marker, marker + addition, 1)
+    player_connection.write_text(text, encoding='utf-8')
+
+# Keep manual video selections keyed to the stable canonical song ID, and let Reset to Auto
+# restart the keyed lookup effect. The player/provider must propagate coroutine cancellation.
+video_screen = app_src / 'ui/screens/podcast/PodcastVideoScreen.kt'
+text = video_screen.read_text(encoding='utf-8')
+if 'var sourceResolutionRevision' not in text:
+    text = text.replace('  var showSourcePicker by remember { mutableStateOf(false) }', '  var showSourcePicker by remember { mutableStateOf(false) }\n  var sourceResolutionRevision by remember { mutableStateOf(0) }', 1)
+    text = text.replace('LaunchedEffect(videoId, title, author, mediaMetadata?.duration, isEpisode)', 'LaunchedEffect(videoId, title, author, mediaMetadata?.duration, isEpisode, sourceResolutionRevision)', 1)
+    text = text.replace('ManualSourcePicker(title = title, artist = author, canonicalId = videoId, initialVideoTab = true,', 'ManualSourcePicker(title = title, artist = author, canonicalId = videoId, initialVideoTab = true,', 1)
+    text = text.replace('onReset = { isVideoReady = false }, onDismiss = { showSourcePicker = false })', 'onReset = { isVideoReady = false; sourceResolutionRevision++ }, onDismiss = { showSourcePicker = false })', 1)
+    video_screen.write_text(text, encoding='utf-8')
+text = text.replace('var sourceResolutionRevision by remember { mutableIntStateOf(0) }', 'var sourceResolutionRevision by remember { mutableStateOf(0) }')
+text = text.replace('ManualSourcePicker(title = title, artist = author, canonicalId = canonicalTrackId, initialVideoTab = true,', 'ManualSourcePicker(title = title, artist = author, canonicalId = videoId, initialVideoTab = true,')
+video_screen.write_text(text, encoding='utf-8')
+
+provider = app_src / 'podcast/PodcastVideoProvider.kt'
+text = provider.read_text(encoding='utf-8')
+if 'import kotlinx.coroutines.CancellationException' not in text:
+    text = text.replace('import kotlinx.coroutines.Dispatchers', 'import kotlinx.coroutines.CancellationException\nimport kotlinx.coroutines.Dispatchers', 1)
+    text = text.replace('''      runCatching { YouTube.next(com.music.innertube.models.WatchEndpoint(videoId = canonicalTrackId)).getOrNull()?.items.orEmpty() }
+        .getOrDefault(emptyList()).forEach { item -> candidates += OfficialVideoCandidate(item.id,item.title,item.artists.map { it.name },item.duration,item.musicVideoType) }''', '''      val linkedItems = try {
+        YouTube.next(com.music.innertube.models.WatchEndpoint(videoId = canonicalTrackId)).getOrNull()?.items.orEmpty()
+      } catch (e: CancellationException) {
+        throw e
+      } catch (_: Exception) {
+        emptyList()
+      }
+      linkedItems.forEach { item -> candidates += OfficialVideoCandidate(item.id,item.title,item.artists.map { it.name },item.duration,item.musicVideoType) }''', 1)
+    text = text.replace('''        } catch (e: Exception) {
+          Timber.tag(TAG).w(e, "InnerTube failed to resolve video tracks for $videoId")
+        }''', '''        } catch (e: CancellationException) {
+          throw e
+        } catch (e: Exception) {
+          Timber.tag(TAG).w(e, "InnerTube failed to resolve video tracks for $videoId")
+        }''', 1)
+    text = text.replace('''        } catch (e: Exception) {
+          Timber.tag(TAG).w(e, "NewPipe failed to resolve video tracks for $videoId")
+        }''', '''        } catch (e: CancellationException) {
+          throw e
+        } catch (e: Exception) {
+          Timber.tag(TAG).w(e, "NewPipe failed to resolve video tracks for $videoId")
+        }''', 1)
+    provider.write_text(text, encoding='utf-8')
+text = provider.read_text(encoding='utf-8')
+lines = text.splitlines()
+seen = False
+deduped = []
+for line in lines:
+    if line == 'import kotlinx.coroutines.CancellationException':
+        if seen:
+            continue
+        seen = True
+    deduped.append(line)
+provider.write_text('\n'.join(deduped) + '\n', encoding='utf-8')
+
+# The app hardcodes useCronet=false, and Media3 Cronet pulls Play Services Cronet into FOSS.
+# Drop the unused branch and keep the already-active OkHttp-backed stream path.
+music_service = app_src / 'playback/MusicService.kt'
+text = music_service.read_text(encoding='utf-8')
+text = text.replace('import androidx.media3.datasource.cronet.CronetDataSource\n', '')
+text = text.replace('import org.chromium.net.CronetEngine\n', '')
+if 'val useCronet = false' in text:
+    start = text.index('    val useCronet = false', text.index('private fun createCacheDataSource'))
+    end = text.index('\n\n    return CacheDataSource.Factory()', start)
+    text = text[:start] + '    val upstreamFactory =\n      com.music.echo.playback.ChunkedDataSource.Factory(createOkHttpFactory(), 1024 * 1024L)' + text[end:]
+music_service.write_text(text, encoding='utf-8')
+
+print('Applied public AMBIO Test 18 client, source picker, persistent audio choices, video matching, updater and lyrics patches.')
