@@ -1,4 +1,4 @@
-"""Verify Test 17.7 source boundaries, regression results and final APK contents."""
+"""Verify Test 17.8 source boundaries, regression results and final APK contents."""
 from pathlib import Path
 import hashlib, json, sys, zipfile, xml.etree.ElementTree as E
 
@@ -9,6 +9,7 @@ baseline = json.loads((root / 'integrations/music-overlays/frozen-watch-shared.s
 allowed = {
     '.ambient-build/echo/app/build.gradle.kts',
     '.ambient-build/echo/app/src/main/kotlin/com/music/echo/MainActivity.kt',
+    '.ambient-build/echo/app/src/main/AndroidManifest.xml',  # Recognition service permissions only; no Watch service declarations changed
     '.ambient-build/echo/settings.gradle.kts',  # public build intentionally omits private companion module
     '.ambient-build/maven/com/aslns/ambientnoise/synkplay-android/0.27.1/synkplay-android-0.27.1.aar',  # regenerated solely to gate the Activity entry point
     '.ambient-build/synkplay/shared/src@android/app/SyncplayActivity.kt',  # Activity entry wrapper; no room code runs
@@ -50,7 +51,7 @@ with zipfile.ZipFile(apk) as current, zipfile.ZipFile(old) as previous:
     bundled = [current.read(name) for name in current.namelist() if name.startswith('res/') and name.endswith('.webp')]
     assert all(asset.read_bytes() in bundled for asset in assets), 'Anime bytes changed'
 
-proof = {**counts, 'versionName': '0.1.0-test.17.7', 'versionCode': 199, 'bytes': apk.stat().st_size,
+proof = {**counts, 'versionName': '0.1.0-test.17.8', 'versionCode': 200, 'bytes': apk.stat().st_size,
          'sha256': digest(apk), 'assetCount': 6, 'watchCoreChanges': 0,
          'watchEntryLocked': True, 'backendUrl': 'https://ambio-master-control.vercel.app',
          'nativeFilesVerified': len(native), 'watchResourcesVerified': len(watch),

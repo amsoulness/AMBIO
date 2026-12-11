@@ -1,3 +1,10 @@
+## AMBIO 0.1.0-test.17.8 (Build 200)
+
+- Recognize Music can capture external app playback on Android 10+ with consent, includes a notification Stop action, and falls back to microphone recognition when capture is unavailable.
+- Maintenance and required-update screens include English and Malayalam defaults and block navigation while active.
+- Preserves official song and linked music-video matching from Test 17.7.
+- Watch Together playback and synchronization core unchanged (`watchCoreChanges: 0`).
+
 # AMBIO Changelog
 
 ## AMBIO 0.1.0-test.17.6 (Build 198)
@@ -8,6 +15,14 @@
 - Watch core changes: 0.
 
 # Changelog
+
+## 0.1.0-test.17.8 (Build 200)
+
+- Added opt-in Android 10+ device-audio recognition using the system MediaProjection consent prompt, a foreground notification with Stop action, and microphone fallback.
+- Added blocking bilingual English/Malayalam maintenance and hard-update screens with default copy.
+- Preserved strict official music-video counterpart validation and the Test 17.7 official-release matching safeguards.
+- Kept Watch Together synchronization and playback engines unchanged (`watchCoreChanges: 0`).
+
 
 Written for people who use the app. The full engineering history is in the commit log.
 

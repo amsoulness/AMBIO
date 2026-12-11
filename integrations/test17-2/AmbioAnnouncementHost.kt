@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.activity.compose.BackHandler
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,6 +28,7 @@ import androidx.compose.ui.window.DialogProperties
 import echo.music.iad1tya.BuildConfig
 import echo.music.iad1tya.ui.musicdesign.AnimeArt
 import org.json.JSONObject
+import echo.music.iad1tya.LocalPlayerConnection
 
 /** Native, inset-safe receiver for public announcements and version controls. */
 @Composable
@@ -48,21 +50,25 @@ fun AmbioAnnouncementHost() {
   } == true
   val retired = blocked || required > BuildConfig.VERSION_CODE
   val hardBlock = retired && (blocked || forceMode == "hard")
+  val lockScreen = maintenance || hardBlock
+  val playerConnection = LocalPlayerConnection.current
+  BackHandler(enabled = lockScreen) { }
+  LaunchedEffect(lockScreen) { if (lockScreen) playerConnection?.player?.pause() }
   val updateUrl = config?.optString("updateUrl")?.takeIf { it.startsWith("https://") }
     ?: "https://github.com/amsoulness/AMBIO/releases"
   val item = when {
     retired -> JSONObject().put("id", "required-update-$required-${BuildConfig.VERSION_CODE}")
-      .put("title", "Update required")
+      .put("title", "Update Required · അപ്‌ഡേറ്റ് ആവശ്യമാണ്")
       .put("body", config?.optString("shutdownMessage")?.takeIf { it.isNotBlank() }
-        ?: "This AMBIO version has been retired. Install the latest update to continue.")
+        ?: "This version of AMBIO is no longer supported. Please update to the latest build to continue using the app.\nAMBIO-യുടെ ഈ പതിപ്പ് ഇപ്പോൾ പിന്തുണയ്ക്കുന്നില്ല. ആപ്പ് തുടർന്നും ഉപയോഗിക്കാൻ പുതിയ അപ്‌ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്യുക.")
       .put("severity", "Update").put("url", updateUrl).put("actionLabel", "Update AMBIO")
       .put("version", config?.optString("targetVersion", "").orEmpty()).put("dismissible", !hardBlock)
     maintenance -> JSONObject().put("id", "remote-maintenance-${config?.optInt("revision", 0)}")
-      .put("title", "AMBIO maintenance")
+      .put("title", "Under Maintenance · അറ്റകുറ്റപ്പണി നടക്കുന്നു")
       .put("body", listOfNotNull(
-        config?.optString("maintenanceMessage")?.takeIf { it.isNotBlank() } ?: "Some app services may be temporarily unavailable.",
+        config?.optString("maintenanceMessage")?.takeIf { it.isNotBlank() } ?: "AMBIO is currently under maintenance and temporarily locked while we push fixes and upgrades. Please check back shortly.\nഅറ്റകുറ്റപ്പണികൾ നടക്കുന്നതിനാൽ AMBIO താൽക്കാലികമായി ലോക്ക് ചെയ്തിരിക്കുന്നു. ദയവായി അൽപ്പസമയത്തിനു ശേഷം വീണ്ടും ശ്രമിക്കുക.",
         config?.optString("maintenanceEta")?.takeIf { it.isNotBlank() }?.let { "Status: $it" }
-      ).joinToString("\n\n")).put("severity", "Maintenance").put("dismissible", true)
+      ).joinToString("\n\n")).put("severity", "Maintenance").put("dismissible", false)
     announcement != null -> announcement
     recommended > BuildConfig.VERSION_CODE -> JSONObject().put("id", "recommended-update-$recommended")
       .put("title", "AMBIO update available").put("body", "A newer AMBIO build is recommended.")
@@ -72,7 +78,7 @@ fun AmbioAnnouncementHost() {
   } ?: return
   val id = item.optString("id") + ":" + item.optString("revision", item.optString("title") + item.optString("body"))
   val showEveryTime = item.optBoolean("showEveryTime", false)
-  if (!shouldShowRemoteAnnouncement(
+  if (!lockScreen && !shouldShowRemoteAnnouncement(
       active = item.optBoolean("enabled", item.optBoolean("active", true)),
       id = id,
       lastDismissedId = dismissedId,
@@ -96,7 +102,7 @@ fun AmbioAnnouncementHost() {
     properties = DialogProperties(dismissOnBackPress = dismissible, dismissOnClickOutside = dismissible, usePlatformDefaultWidth = false)
   ) {
     Column(
-      Modifier.fillMaxWidth().padding(horizontal = 20.dp).imePadding()
+      (if (lockScreen) Modifier.fillMaxSize() else Modifier.fillMaxWidth().padding(horizontal = 20.dp)).imePadding()
         .clip(RoundedCornerShape(28.dp))
         .background(Brush.linearGradient(listOf(Color(0xF52D2042), Color(0xF713111B), Color(0xF51B1925))))
         .padding(18.dp).verticalScroll(rememberScrollState()),
@@ -118,7 +124,7 @@ fun AmbioAnnouncementHost() {
         Text("${BuildConfig.VERSION_NAME}  →  $targetVersion", color = Color(0xFFCDAEFF), style = MaterialTheme.typography.labelLarge)
       }
       Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-        if (dismissible) TextButton(onClick = dismiss) { Text("${item.optString("dismissLabel", "Dismiss")}") }
+        if (dismissible && !lockScreen) TextButton(onClick = dismiss) { Text("${item.optString("dismissLabel", "Dismiss")}") }
         val link = item.optString("url")
         val isUpdate = item.optString("severity").equals("Update", true)
         val actionLabel = item.optString("actionLabel", if (isUpdate) "Download & install" else "Open")
