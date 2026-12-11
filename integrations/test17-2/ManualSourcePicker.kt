@@ -47,14 +47,14 @@ fun ManualSourcePicker(
   title: String,
   artist: String,
   canonicalId: String,
-  initialVideoTab: Boolean = false,
+  videoSources: Boolean = false,
   onSelect: (SongItem, Boolean) -> Unit,
   onReset: (Boolean) -> Unit,
   onDismiss: () -> Unit,
 ) {
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
-  var videoTab by remember { mutableStateOf(initialVideoTab) }
+  val videoTab = videoSources
   var query by remember { mutableStateOf("$title $artist") }
   var candidates by remember { mutableStateOf<List<SongItem>>(emptyList()) }
   var loading by remember { mutableStateOf(false) }
@@ -74,11 +74,7 @@ fun ManualSourcePicker(
   LaunchedEffect(videoTab) { search() }
   ModalBottomSheet(onDismissRequest = onDismiss) {
     Column(Modifier.fillMaxWidth().navigationBarsPadding().imePadding().padding(horizontal = 18.dp)) {
-      Text("Switch Source", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-      TabRow(selectedTabIndex = if (videoTab) 1 else 0) {
-        Tab(!videoTab, { videoTab = false }, text = { Text("Audio Sources") })
-        Tab(videoTab, { videoTab = true }, text = { Text("Video Sources") })
-      }
+      Text(if (videoTab) "Video Sources" else "Audio Sources", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
       Row(verticalAlignment = Alignment.CenterVertically) {
         OutlinedTextField(query, { query = it }, Modifier.weight(1f), singleLine = true, label = { Text("Search title or artist") })
         TextButton(onClick = ::search, enabled = !loading) { Text("Search") }

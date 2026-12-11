@@ -1,14 +1,14 @@
 {
-  "versionName": "0.1.0-test.18",
-  "versionCode": 202,
-  "size": 162793388,
-  "sha256": "92403affa4ccf3920e93a53611bc218da8bd1e378513e130bb8e7ce48a410669",
-  "notesUrl": "https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.18",
-  "downloadUrl": "https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.18/AMBIO-v0.1.0-test.18.apk",
+  "versionName": "0.1.0-test.19",
+  "versionCode": 203,
+  "size": 162786340,
+  "sha256": "353d4d95b6a78a32f83c3ec8a81ad940ac0de598a3eedf5e769054eb2ebe4874",
+  "notesUrl": "https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.19",
+  "downloadUrl": "https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.19/AMBIO-v0.1.0-test.19.apk",
   "mandatory": true,
   "forceUpdate": true,
   "required": true,
-  "minVersionCode": 198,
-  "minSupportedVersionCode": 198,
+  "minVersionCode": 203,
+  "minSupportedVersionCode": 203,
   "blocking": true
 }

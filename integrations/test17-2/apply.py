@@ -218,7 +218,7 @@ if 'ManualSourcePicker' not in text:
     text = text.replace(anchor, picker_button + anchor, 1)
     marker = '  val videoAlpha by\n'
     source_sheet = '''  if (showSourcePicker) {
-    ManualSourcePicker(title = title, artist = author, canonicalId = videoId, initialVideoTab = true,
+    ManualSourcePicker(title = title, artist = author, canonicalId = videoId, videoSources = true,
       onSelect = { item, isVideo ->
         showSourcePicker = false
         if (isVideo) {
@@ -255,7 +255,7 @@ if 'ManualSourcePicker' not in text:
     text = text.replace('  var showSongDnaDialog by rememberSaveable { mutableStateOf(false) }', '  var showSongDnaDialog by rememberSaveable { mutableStateOf(false) }\n  var showManualSourcePicker by rememberSaveable { mutableStateOf(false) }')
     marker = '  if (showSongDnaDialog) {\n'
     sheet = '''  if (showManualSourcePicker) {
-    ManualSourcePicker(title = mediaMetadata.title, artist = mediaMetadata.artists.joinToString { it.name }, canonicalId = mediaMetadata.id,
+    ManualSourcePicker(title = mediaMetadata.title, artist = mediaMetadata.artists.joinToString { it.name }, canonicalId = mediaMetadata.id, videoSources = false,
       onSelect = { item, video ->
         showManualSourcePicker = false
         if (!video) {
@@ -452,15 +452,39 @@ text = video_screen.read_text(encoding='utf-8')
 if 'var sourceResolutionRevision' not in text:
     text = text.replace('  var showSourcePicker by remember { mutableStateOf(false) }', '  var showSourcePicker by remember { mutableStateOf(false) }\n  var sourceResolutionRevision by remember { mutableStateOf(0) }', 1)
     text = text.replace('LaunchedEffect(videoId, title, author, mediaMetadata?.duration, isEpisode)', 'LaunchedEffect(videoId, title, author, mediaMetadata?.duration, isEpisode, sourceResolutionRevision)', 1)
-    text = text.replace('ManualSourcePicker(title = title, artist = author, canonicalId = videoId, initialVideoTab = true,', 'ManualSourcePicker(title = title, artist = author, canonicalId = videoId, initialVideoTab = true,', 1)
+    text = text.replace('ManualSourcePicker(title = title, artist = author, canonicalId = videoId, initialVideoTab = true,', 'ManualSourcePicker(title = title, artist = author, canonicalId = videoId, videoSources = true,', 1)
     text = text.replace('onReset = { isVideoReady = false }, onDismiss = { showSourcePicker = false })', 'onReset = { isVideoReady = false; sourceResolutionRevision++ }, onDismiss = { showSourcePicker = false })', 1)
     video_screen.write_text(text, encoding='utf-8')
 text = text.replace('var sourceResolutionRevision by remember { mutableIntStateOf(0) }', 'var sourceResolutionRevision by remember { mutableStateOf(0) }')
-text = text.replace('ManualSourcePicker(title = title, artist = author, canonicalId = canonicalTrackId, initialVideoTab = true,', 'ManualSourcePicker(title = title, artist = author, canonicalId = videoId, initialVideoTab = true,')
+text = text.replace('ManualSourcePicker(title = title, artist = author, canonicalId = canonicalTrackId, initialVideoTab = true,', 'ManualSourcePicker(title = title, artist = author, canonicalId = videoId, videoSources = true,')
+text = text.replace('initialVideoTab = true,', 'videoSources = true,')
 video_screen.write_text(text, encoding='utf-8')
 
 provider = app_src / 'podcast/PodcastVideoProvider.kt'
 text = provider.read_text(encoding='utf-8')
+text = text.replace('''          YouTubeClient.VISIONOS,
+          YouTubeClient.TVHTML5,
+          YouTubeClient.ANDROID_VR_1_65_10,''', '''          YouTubeClient.WEB_REMIX,
+          YouTubeClient.ANDROID_VR_NO_AUTH,
+          YouTubeClient.IOS,
+          YouTubeClient.TVHTML5_SIMPLY_EMBEDDED_PLAYER,
+          YouTubeClient.VISIONOS,
+          YouTubeClient.TVHTML5,
+          YouTubeClient.ANDROID_VR_1_65_10,''', 1)
+text = text.replace('''        } catch (e: CancellationException) {
+          throw e
+        } catch (e: CancellationException) {
+          throw e
+        } catch (e: Exception) {''', '''        } catch (e: CancellationException) {
+          throw e
+        } catch (e: Exception) {''')
+text = text.replace('''      } catch (e: CancellationException) {
+        throw e
+      } catch (e: CancellationException) {
+        throw e
+      } catch (_: Exception) {''', '''      } catch (e: CancellationException) {
+        throw e
+      } catch (_: Exception) {''')
 if 'import kotlinx.coroutines.CancellationException' not in text:
     text = text.replace('import kotlinx.coroutines.Dispatchers', 'import kotlinx.coroutines.CancellationException\nimport kotlinx.coroutines.Dispatchers', 1)
     text = text.replace('''      runCatching { YouTube.next(com.music.innertube.models.WatchEndpoint(videoId = canonicalTrackId)).getOrNull()?.items.orEmpty() }
@@ -499,6 +523,50 @@ for line in lines:
     deduped.append(line)
 provider.write_text('\n'.join(deduped) + '\n', encoding='utf-8')
 
+text = provider.read_text(encoding='utf-8')
+text = text.replace('''          YouTubeClient.VISIONOS,
+          YouTubeClient.TVHTML5,
+          YouTubeClient.ANDROID_VR_1_65_10,''', '''          YouTubeClient.WEB_REMIX,
+          YouTubeClient.ANDROID_VR_NO_AUTH,
+          YouTubeClient.IOS,
+          YouTubeClient.TVHTML5_SIMPLY_EMBEDDED_PLAYER,
+          YouTubeClient.MWEB,
+          YouTubeClient.VISIONOS,
+          YouTubeClient.TVHTML5,
+          YouTubeClient.ANDROID_VR_1_65_10,''', 1)
+text = text.replace('''        } catch (e: CancellationException) {
+          throw e
+        } catch (e: CancellationException) {
+          throw e
+        } catch (e: Exception) {''', '''        } catch (e: CancellationException) {
+          throw e
+        } catch (e: Exception) {''')
+text = text.replace('''      } catch (e: CancellationException) {
+        throw e
+      } catch (e: CancellationException) {
+        throw e
+      } catch (_: Exception) {''', '''      } catch (e: CancellationException) {
+        throw e
+      } catch (_: Exception) {''')
+provider.write_text(text, encoding='utf-8')
+
+client_model = build / 'innertube/src/main/kotlin/com/music/innertube/models/YouTubeClient.kt'
+client_text = client_model.read_text(encoding='utf-8')
+if 'val MWEB =' not in client_text:
+    marker = '    val WEB_REMIX =\n'
+    if marker not in client_text: raise SystemExit('InnerTube WEB_REMIX client insertion point changed')
+    client_text = client_text.replace(marker, '''    val MWEB = YouTubeClient(
+        clientName = "MWEB",
+        clientVersion = "2.20260213.00.00",
+        clientId = "2",
+        userAgent = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36",
+        osName = "Android",
+        osVersion = "14",
+    )
+
+''' + marker, 1)
+    client_model.write_text(client_text, encoding='utf-8')
+
 # The app hardcodes useCronet=false, and Media3 Cronet pulls Play Services Cronet into FOSS.
 # Drop the unused branch and keep the already-active OkHttp-backed stream path.
 music_service = app_src / 'playback/MusicService.kt'
@@ -511,4 +579,4 @@ if 'val useCronet = false' in text:
     text = text[:start] + '    val upstreamFactory =\n      com.music.echo.playback.ChunkedDataSource.Factory(createOkHttpFactory(), 1024 * 1024L)' + text[end:]
 music_service.write_text(text, encoding='utf-8')
 
-print('Applied public AMBIO Test 18 client, source picker, persistent audio choices, video matching, updater and lyrics patches.')
+print('Applied public AMBIO Test 19 client, separate source pickers, video fallback, persistent audio choices, updater and lyrics patches.')

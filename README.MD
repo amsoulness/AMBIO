@@ -6,12 +6,12 @@
   <p>Music and shared listening in one Android app.</p>
   <p>
     <img alt="Android 8.0 and newer" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white"/>
-    <img alt="Test 18 · build 202" src="https://img.shields.io/badge/Release-Test%2018%20%7C%20202-FFD52A?style=for-the-badge"/>
+    <img alt="Test 19 · build 203" src="https://img.shields.io/badge/Release-Test%2019%20%7C%20203-FFD52A?style=for-the-badge"/>
     <img alt="Kotlin" src="https://img.shields.io/badge/Built%20with-Kotlin-7F52FF?style=for-the-badge&amp;logo=kotlin&amp;logoColor=white"/>
   </p>
   <p>
-    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.18/AMBIO-v0.1.0-test.18.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
-    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.18"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.19/AMBIO-v0.1.0-test.19.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-12CFEA?style=for-the-badge&amp;logo=android&amp;logoColor=white"/></a>
+    <a href="https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.19"><img alt="Release notes" src="https://img.shields.io/badge/Read-Release%20notes-FF6A19?style=for-the-badge&amp;logo=github&amp;logoColor=white"/></a>
     <a href="https://discord.com/users/990879802686840842"><img alt="Discord contact amsoulness" src="https://img.shields.io/badge/Discord-amsoulness-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"/></a>
   </p>
 </div>
@@ -22,7 +22,7 @@
 
 ## Overview
 
-**AMBIO by AMSOULNESS / ASLNS** combines a full music experience based on Echo Music with a Watch Together interface based on Synkplay. Test 18 adds manual audio/video source selection with per-track overrides and reset-to-auto, fixes featured-artist official video matching, and includes a Buy Me a Coffee support link. It retains Test 17.9 canonical track/playlist resolution, the Watch Together lock, and the live Master Control receiver.
+**AMBIO by AMSOULNESS / ASLNS** combines a full music experience based on Echo Music with a Watch Together interface based on Synkplay. Test 19 separates the Audio Sources and Video Sources pickers, improves manual video playback fallbacks and stream matching, and updates release metadata. Test 17.9 canonical track/playlist identity, the Watch Together lock, and the live Master Control receiver remain in place.
 
 AMBIO is created by **Emmanuel Cherian**, a BCA student from Kerala, India. [AMSOULNESS / ASLNS](https://aslns.online) builds web projects, explores automation and creates cinematic video edits. AMBIO has its own identity, logo, opening screen and screenshot-based settings preset. Original projects remain credited, with their source revisions pinned in this repository.
 
@@ -33,8 +33,8 @@ AMBIO is created by **Emmanuel Cherian**, a BCA student from Kerala, India. [AMS
 
 | Download | Details |
 | --- | --- |
-| **[AMBIO - Test 18 by Aslns](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.18/AMBIO-v0.1.0-test.18.apk)** | Single signed APK · **162,793,388 bytes** · SHA-256: `92403affa4ccf3920e93a53611bc218da8bd1e378513e130bb8e7ce48a410669` |
-| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.18) | Changes, validation and checksum |
+| **[AMBIO - Test 19 by Aslns](https://github.com/amsoulness/AMBIO/releases/download/v0.1.0-test.19/AMBIO-v0.1.0-test.19.apk)** | Single signed APK · **162,786,340 bytes · SHA-256 `353d4d95b6a78a32f83c3ec8a81ad940ac0de598a3eedf5e769054eb2ebe4874`.** |
+| [Release notes & SHA-256](https://github.com/amsoulness/AMBIO/releases/tag/v0.1.0-test.19) | Changes, validation and checksum |
 | [All releases](https://github.com/amsoulness/AMBIO/releases) | Previous builds and version history |
 
 **Requires Android 8.0 or newer.** Includes `arm64-v8a` and `armeabi-v7a` native libraries. Android TV and Windows releases are deferred.
@@ -50,7 +50,7 @@ Do not uninstall the previous preview unless you intend to remove its local app 
 
 ## Explore
 
-[Music](#music) | [Watch Together](#watch-together) | [What's new](#whats-new-in-test-18) | [Default settings](#your-default-settings) | [Project status](#project-status) | [Build](#build-from-source) | [Support](#support--feedback) | [Credits](#credits--licenses)
+[Music](#music) | [Watch Together](#watch-together) | [What's new](#whats-new-in-test-19) | [Default settings](#your-default-settings) | [Project status](#project-status) | [Build](#build-from-source) | [Support](#support--feedback) | [Credits](#credits--licenses)
 
 ## Music
 
@@ -96,7 +96,7 @@ Watch Together is **temporarily locked under construction** in Test 18. Tapping 
 
 Test 18 / build 202 adds manual Audio Sources and Video Sources tabs with editable search, source badges, per-canonical-track overrides, and Reset to Auto. Video matching accepts featured-artist title variants such as “Superman (feat. Dina Rae)” and accounts for music-video runtime differences while rejecting obvious covers, lyric uploads, live edits, and mismatched artists. Test 17.9 canonical song and playlist identity fixes remain in place; Watch Together playback/sync core is unchanged (`watchCoreChanges: 0`).
 
-See [Test 18 release notes](integrations/test17-2/RELEASE-NOTES-18.md) and [verification checklist](docs/TEST_18.md). APK: **162,793,388 bytes** · SHA-256: `92403affa4ccf3920e93a53611bc218da8bd1e378513e130bb8e7ce48a410669`.
+See [Test 18 release notes](integrations/test17-2/RELEASE-NOTES-18.md) and [verification checklist](docs/TEST_18.md). APK: **162,786,340 bytes · SHA-256 `353d4d95b6a78a32f83c3ec8a81ad940ac0de598a3eedf5e769054eb2ebe4874`.**.
 
 ## What's new in Test 17.4 (historical)
 
