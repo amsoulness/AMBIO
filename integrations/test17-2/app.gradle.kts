@@ -44,8 +44,8 @@ android {
     targetSdk = 36
     val masterApiUrl=providers.gradleProperty("AMBIO_MASTER_API_URL").orNull?:System.getenv("AMBIO_MASTER_API_URL")?:localProperties.getProperty("AMBIO_MASTER_API_URL", "")
     buildConfigField("String","AMBIO_MASTER_API_URL","\""+masterApiUrl.replace("\\","\\\\").replace("\"","\\\"")+"\"")
-    versionCode = 198
-    versionName = "0.1.0-test.17.6"
+    versionCode = 199
+    versionName = "0.1.0-test.17.7"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     vectorDrawables.useSupportLibrary = true
@@ -111,7 +111,8 @@ android {
     }
 
     create("universal") {
-      ndk { abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a", "x86_64")) }
+      // Universal phone APK omits emulator-only x86_64 native libraries to reduce download size.
+      ndk { abiFilters.addAll(listOf("arm64-v8a", "armeabi-v7a")) }
       dimension = "abi"
       buildConfigField("String", "ARCHITECTURE", "\"universal\"")
     }
@@ -166,11 +167,11 @@ android {
 
   buildTypes {
     release {
-      isMinifyEnabled = false
-      isShrinkResources = false
+      isMinifyEnabled = true
+      isShrinkResources = true
       isCrunchPngs = false
       isDebuggable = false
-      signingConfig =
+      val releaseSigningConfig =
         if (
           rootProject.file("keystore.jks").exists() || file("keystore/release.keystore").exists()
         ) {
@@ -178,6 +179,9 @@ android {
         } else {
           signingConfigs.getByName("debug")
         }
+      releaseSigningConfig.enableV2Signing = true
+      releaseSigningConfig.enableV3Signing = true
+      signingConfig = releaseSigningConfig
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       buildConfigField("String", "ARCHITECTURE", "\"release\"")
     }

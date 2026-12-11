@@ -2,7 +2,7 @@ $ErrorActionPreference='Stop'
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 Push-Location $repo
 try {
-  foreach($script in @('integrations/music-overlays/apply.py','integrations/music-final/apply.py','integrations/music-final/test17-ui.py','integrations/test17-1/apply.py','integrations/test17-2/apply.py')) {
+  foreach($script in @('integrations/music-overlays/apply.py','integrations/music-final/apply.py','integrations/music-final/test17-ui.py','integrations/test17-1/apply.py','integrations/test17-2/apply.py','integrations/test17-2/background-recognition.py')) {
     python $script
     if($LASTEXITCODE -ne 0){throw "Patch failed: $script"}
   }
@@ -15,5 +15,5 @@ try {
   python integrations/original-apps/package-watch.py
   if($LASTEXITCODE -ne 0){throw 'Locked Watch Together Android library packaging failed'}
   & ./.ambient-build/echo/gradlew.bat -p .ambient-build/echo -PAMBIO_MASTER_API_URL=https://ambio-master-control.vercel.app :app:testUniversalFossDebugUnitTest :audio-dsp:testDebugUnitTest :canvas:test :core:testDebugUnitTest :domain:test :dsp-core:test :innertube:testDebugUnitTest :lrclib:testDebugUnitTest :lyrics:testDebugUnitTest :metadata:test :playback:testFossDebugUnitTest :usbaudio:testDebugUnitTest :app:assembleRelease :app:ambientVerifyUiCompatibility --continue --console=plain --max-workers=2
-  if($LASTEXITCODE -ne 0){throw 'Test 17.5 verification failed'}
+  if($LASTEXITCODE -ne 0){throw 'Test 17.7 verification failed'}
 } finally {Pop-Location}

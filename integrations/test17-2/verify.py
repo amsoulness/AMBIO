@@ -1,4 +1,4 @@
-"""Verify Test 17.5 source boundaries, regression results and final APK contents."""
+"""Verify Test 17.7 source boundaries, regression results and final APK contents."""
 from pathlib import Path
 import hashlib, json, sys, zipfile, xml.etree.ElementTree as E
 
@@ -14,6 +14,7 @@ allowed = {
     '.ambient-build/synkplay/shared/src@android/app/SyncplayActivity.kt',  # Activity entry wrapper; no room code runs
     'integrations/original-apps/CombinedLauncherActivity.kt',
     'integrations/original-apps/brand/AmbientUpdateActivity.kt',
+    'integrations/original-apps/verify-apk.py',  # packaging verifier only; no runtime Watch code
 }
 changed = []
 for raw, value in baseline.items():
@@ -37,7 +38,11 @@ with zipfile.ZipFile(apk) as current, zipfile.ZipFile(old) as previous:
     assert b'ambio.show_watch_construction_notice' in dex, 'Watch Together direct-entry lock missing from APK'
     assert b'https://ambio-master-control.vercel.app' in dex, 'Live Master Control API URL missing from APK'
     native = [name for name in previous.namelist() if name.startswith('lib/') and name.endswith('.so')]
-    assert all(current.read(name) == previous.read(name) for name in native), 'Native ABI bytes changed'
+    native = [name for name in current.namelist() if name.startswith('lib/') and name.endswith('.so')]
+    assert any(name.startswith('lib/arm64-v8a/') for name in native), '64-bit ARM support missing'
+    assert any(name.startswith('lib/armeabi-v7a/') for name in native), '32-bit ARM support missing'
+    assert not any(name.startswith('lib/x86_64/') for name in native), 'Emulator-only x86_64 ABI should be excluded'
+    assert all(current.read(name) == previous.read(name) for name in native), 'Included native library bytes changed'
     watch = [name for name in previous.namelist() if 'composeResources/syncplaymobile.shared.generated.resources/' in name]
     assert all(current.read(name) == previous.read(name) for name in watch), 'Watch resources changed'
     assets = list((root / 'integrations/music-final/assets').glob('ambio_anime_*.webp'))
@@ -45,7 +50,7 @@ with zipfile.ZipFile(apk) as current, zipfile.ZipFile(old) as previous:
     bundled = [current.read(name) for name in current.namelist() if name.startswith('res/') and name.endswith('.webp')]
     assert all(asset.read_bytes() in bundled for asset in assets), 'Anime bytes changed'
 
-proof = {**counts, 'versionName': '0.1.0-test.17.6', 'versionCode': 198, 'bytes': apk.stat().st_size,
+proof = {**counts, 'versionName': '0.1.0-test.17.7', 'versionCode': 199, 'bytes': apk.stat().st_size,
          'sha256': digest(apk), 'assetCount': 6, 'watchCoreChanges': 0,
          'watchEntryLocked': True, 'backendUrl': 'https://ambio-master-control.vercel.app',
          'nativeFilesVerified': len(native), 'watchResourcesVerified': len(watch),

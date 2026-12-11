@@ -45,10 +45,10 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
     assert any(apk.read(n) == master for n in names if n.startswith('res/') and n.endswith('.png') and apk.getinfo(n).file_size == len(master)), 'Missing Music logo'
     for session in (b'ambient.music', b'ambient.watch'):
         assert any(session in data for data in dex), f'Missing distinct media session ID: {session!r}'
-    for abi in ('arm64-v8a', 'armeabi-v7a', 'x86_64'):
+    for abi in ('arm64-v8a', 'armeabi-v7a'):
         for library in ('libmpv.so', 'libambient_avcodec.so', 'libavcodec.so', 'libkitecodec_jni.so'):
             candidates = [f'lib/{abi}/{library}']
             if abi == 'armeabi-v7a' and library == 'libavcodec.so':
                 candidates.append(f'lib/{abi}/libavcodec_neon.so')
             assert any(n in names for n in candidates), f'Missing native library: {abi}/{library}'
-    print('APK integrity, both original activities, watch services/resources, and three native ABIs verified.')
+    print('APK integrity, both original activities, watch services/resources, and both ARM ABIs verified.')

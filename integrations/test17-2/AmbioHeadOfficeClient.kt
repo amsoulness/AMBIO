@@ -42,7 +42,7 @@ object AmbioHeadOfficeClient : Application.ActivityLifecycleCallbacks {
   private val _remoteConfig = MutableStateFlow<JSONObject?>(null)
   val remoteConfig: StateFlow<JSONObject?> = _remoteConfig.asStateFlow()
   private var periodic: Runnable? = null
-  private const val CONFIG_POLL_INTERVAL_MS = 20_000L
+  private const val CONFIG_POLL_INTERVAL_MS = 15_000L
 
   fun start(application: Application) {
     app = application
@@ -120,11 +120,16 @@ object AmbioHeadOfficeClient : Application.ActivityLifecycleCallbacks {
     val payload = JSONObject()
       .put("installId", installId(context))
       .put("versionName", BuildConfig.VERSION_NAME)
+      .put("appVersion", BuildConfig.VERSION_NAME)
       .put("versionCode", BuildConfig.VERSION_CODE)
       .put("androidApi", android.os.Build.VERSION.SDK_INT)
       .put("deviceModel", android.os.Build.MODEL.orEmpty().filter { it.isLetterOrDigit() || it in " ._-" }.take(80))
       .put("activeSurface", if (surface == "hub") activeSurface else surface)
       .put("isPlaying", playing)
+      .put("active", foreground > 0)
+      .put("offline", foreground == 0)
+      .put("listening", playing)
+      .put("homeHubActive", activeSurface == "hub")
       .put("inListenRoom", listenRoom.isNotEmpty())
       .put("inWatchRoom", watchRoom.isNotEmpty())
       .put("listenRoomKey", listenRoom)
@@ -194,7 +199,7 @@ object AmbioHeadOfficeClient : Application.ActivityLifecycleCallbacks {
       val roomCode = activity.intent?.extras?.keySet()?.firstOrNull { it.contains("room", true) }?.let { activity.intent?.getStringExtra(it) }
       setRoom("watch", roomCode)
     } else setRoom("watch", null)
-    if (enabled(context) && baseUrl().isNotBlank()) worker.execute { pollConfig(context); heartbeat(context, surface) }
+    if (baseUrl().isNotBlank()) worker.execute { pollConfig(context); if (enabled(context)) heartbeat(context, surface) }
     if (periodic == null) {
       periodic = object : Runnable {
         override fun run() {

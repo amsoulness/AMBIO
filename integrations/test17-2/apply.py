@@ -29,6 +29,13 @@ defaults_test_text = defaults_test_text.replace(
 defaults_test.write_text(defaults_test_text, encoding='utf-8')
 
 shutil.copyfile(source / 'app.gradle.kts', build / 'app/build.gradle.kts')
+extra_keep_rules = source / 'proguard-rules.pro'
+if extra_keep_rules.is_file():
+    proguard = build / 'app/proguard-rules.pro'
+    current_rules = proguard.read_text(encoding='utf-8')
+    required_rules = extra_keep_rules.read_text(encoding='utf-8')
+    if 'Test 17.7 verified integration entry-point keep rules.' not in current_rules:
+        proguard.write_text(current_rules + '\n' + required_rules + '\n', encoding='utf-8')
 shutil.copyfile(source / 'AmbioHeadOfficeClient.kt', app_src / 'AmbioHeadOfficeClient.kt')
 shutil.copyfile(source / 'AmbioAnnouncementHost.kt', app_src / 'AmbioAnnouncementHost.kt')
 shutil.copyfile(source / 'AudioResampler.kt', app_src / 'recognition/AudioResampler.kt')
@@ -36,6 +43,27 @@ resampler_test = build / 'app/src/test/kotlin/echo/music/iad1tya/recognition/Aud
 resampler_test.parent.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(source / 'AudioResamplerTest.kt', resampler_test)
 shutil.copyfile(repo / 'integrations/original-apps/CombinedLauncherActivity.kt', launcher)
+
+# Bound persistent caches on fresh and existing preferences while retaining the user's
+# explicit no-cache setting. Image cache cap applies to both Coil disk cache paths.
+app_module = build / 'app/src/main/kotlin/com/music/echo/di/AppModule.kt'
+module_text = app_module.read_text(encoding='utf-8')
+module_text = module_text.replace(
+    '    val cacheSize = context.dataStore[MaxSongCacheSizeKey] ?: 1024',
+    '    val requestedCacheSize = context.dataStore[MaxSongCacheSizeKey] ?: 200\n    val cacheSize = if (requestedCacheSize == -1) -1 else requestedCacheSize.coerceAtMost(200)',
+    1,
+)
+app_module.write_text(module_text, encoding='utf-8')
+app_file = build / 'app/src/main/kotlin/com/music/echo/App.kt'
+app_text = app_file.read_text(encoding='utf-8')
+app_text = app_text.replace('            }) ?: 512\n          }\n          .first()', '            }) ?: 80\n          }\n          .first()\n          .coerceAtMost(80)', 1)
+app_text = app_text.replace('              }) ?: 512\n            }\n            .first()', '              }) ?: 80\n            }\n            .first()\n            .coerceAtMost(80)', 1)
+app_file.write_text(app_text, encoding='utf-8')
+storage_settings = build / 'app/src/main/kotlin/com/music/echo/ui/screens/settings/StorageSettings.kt'
+storage_text = storage_settings.read_text(encoding='utf-8')
+storage_text = storage_text.replace('rememberPreference(key = MaxImageCacheSizeKey, defaultValue = 512)', 'rememberPreference(key = MaxImageCacheSizeKey, defaultValue = 80)', 1)
+storage_text = storage_text.replace('rememberPreference(key = MaxSongCacheSizeKey, defaultValue = 1024)', 'rememberPreference(key = MaxSongCacheSizeKey, defaultValue = 200)', 1)
+storage_settings.write_text(storage_text, encoding='utf-8')
 
 design = app_src / 'ui/musicdesign'
 shutil.copyfile(repo / 'integrations/music-final/AmbioGlassHub.kt', design / 'AmbioGlassHub.kt')
@@ -104,20 +132,22 @@ text = text.replace('return titleScore * 0.45 + artistScore * 0.35 + durationSco
 anchor = '  private fun durationScore(spotifyDurationMs: Int, candidateDurationSec: Int?): Double {'
 if 'internal fun originalVersionPenalty(' not in text:
     penalty = '''  internal fun originalVersionPenalty(requestTitle: String, candidateTitle: String): Double {
-    val marker = Regex("""(?i)(?:\\(|\\[|\\s[-–—]\\s|\\s)(live|remix|cover|slowed|sped\\s*up|nightcore|karaoke|8d|bootleg)(?:\\s+(?:version|edit|mix|audio))?(?:\\)|\\])?\\s*$""")
+    val marker = Regex("""(?i)\\b(acoustic\\s+cover|female\\s+version|male\\s+version|cover|reprise|slowed|reverb|lofi|sped\\s*up|8d|karaoke|instrumental|tribute|live|unplugged|mashup|remix|status|ringtone|nightcore|bootleg)\\b""")
     val requested = marker.find(requestTitle)?.groupValues?.getOrNull(1)?.lowercase()
     val candidate = marker.find(candidateTitle)?.groupValues?.getOrNull(1)?.lowercase()
     return when {
       candidate == null -> 0.0
       requested == candidate -> 0.0
-      requested == null -> 0.38
-      else -> 0.48
+      requested == null -> 0.58
+      else -> 0.68
     }
   }
 
 '''
     if anchor not in text: raise SystemExit('SpotifyMapper duration score anchor changed')
     text = text.replace(anchor, penalty + anchor, 1)
+text = text.replace('(?:\\(|\\[|\\s[-–—]\\s|\\s)(live|remix|cover|slowed|sped\\s*up|nightcore|karaoke|8d|bootleg)(?:\\s+(?:version|edit|mix|audio))?(?:\\)|\\])?\\s*$', '\\b(acoustic\\s+cover|female\\s+version|male\\s+version|cover|reprise|slowed|reverb|lofi|sped\\s*up|8d|karaoke|instrumental|tribute|live|unplugged|mashup|remix|status|ringtone|nightcore|bootleg)\\b')
+text = text.replace('requested == null -> 0.38', 'requested == null -> 0.58').replace('else -> 0.48', 'else -> 0.68')
 spotify.write_text(text, encoding='utf-8')
 
 # The add-on resolver already validates title, artist identity and duration; strengthen its
@@ -129,9 +159,83 @@ old = '      else if (wantQualifiers.isEmpty()) score -= gotQualifiers.size * 5'
 new = '      else if (wantQualifiers.isEmpty()) score -= gotQualifiers.size * 70'
 if old in text: text = text.replace(old, new, 1)
 old = '        if (diffMs <= 8_000L) score += 10 else if (diffMs <= 20_000L) score += 3'
-new = '        if (diffMs <= 8_000L) score += 10 else if (diffMs <= 20_000L) score += 3 else if (diffMs > 45_000L) score -= 25'
-if old in text: text = text.replace(old, new, 1)
+new = old + ' else if (diffMs > 45_000L) score -= 25'
+# The overlay is applied on every build. Normalize any earlier duplicated clauses.
+import re
+text = re.sub(re.escape(old) + r'(?: else if \(diffMs > 45_000L\) score -= 25)+', new, text, count=1)
+if new not in text and old in text: text = text.replace(old, new, 1)
 extension.write_text(text, encoding='utf-8')
+
+# Resolve the active audio track's linked official music-video counterpart only. No unverified
+# title-search or original-audio ID fallback may replace the track artwork with a cover upload.
+podcast_provider = app_src / 'podcast/PodcastVideoProvider.kt'
+text = podcast_provider.read_text(encoding='utf-8')
+start = text.index('  suspend fun findOfficialMusicVideoId(')
+end = text.index('  suspend fun resolveVideoTracks(', start)
+replacement = '''  suspend fun findOfficialMusicVideoId(title: String, artist: String, durationSeconds: Int, canonicalTrackId: String): String? =
+    withContext(Dispatchers.IO) {
+      if (title.isBlank() || artist.isBlank() || durationSeconds <= 0 || canonicalTrackId.isBlank()) return@withContext null
+      val candidates = mutableListOf<OfficialVideoCandidate>()
+      // First inspect the track's watch/next queue for the YouTube Music linked counterpart.
+      runCatching { YouTube.next(com.music.innertube.models.WatchEndpoint(videoId = canonicalTrackId)).getOrNull()?.items.orEmpty() }
+        .getOrDefault(emptyList()).forEach { item -> candidates += OfficialVideoCandidate(item.id,item.title,item.artists.map { it.name },item.duration,item.musicVideoType) }
+      // Search is a fallback. Keep only provider-tagged OMVs with exact artist/title and close duration.
+      for (query in listOf("$title $artist official music video", "$title $artist")) {
+        val items = YouTube.search(query, YouTube.SearchFilter.FILTER_VIDEO).getOrNull()?.items?.filterIsInstance<SongItem>().orEmpty()
+        items.forEach { item -> candidates += OfficialVideoCandidate(item.id,item.title,item.artists.map { it.name },item.duration,item.musicVideoType) }
+      }
+      OfficialVideoMatching.select(title, artist, durationSeconds, candidates.distinctBy { it.id })
+    }
+
+'''
+text = text[:start] + replacement + text[end:]
+podcast_provider.write_text(text, encoding='utf-8')
+shutil.copyfile(source / 'OfficialVideoMatching.kt', app_src / 'podcast/OfficialVideoMatching.kt')
+official_video_test = source / 'OfficialVideoMatchingTest.kt'
+official_video_test_target = build / 'app/src/test/kotlin/com/music/echo/podcast/OfficialVideoMatchingTest.kt'
+official_video_test_target.parent.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(official_video_test, official_video_test_target)
+video_screen = app_src / 'ui/screens/podcast/PodcastVideoScreen.kt'
+text = video_screen.read_text(encoding='utf-8')
+video_effect_start = text.find('  LaunchedEffect(videoId) {')
+video_effect_end = text.find('  val videoAlpha by', video_effect_start)
+if video_effect_start < 0 or video_effect_end < 0:
+    if 'LaunchedEffect(videoId, title, author, mediaMetadata?.duration, isEpisode)' not in text:
+        raise SystemExit('PodcastVideoScreen resolution effect insertion point changed')
+else:
+    video_effect = '''  LaunchedEffect(videoId, title, author, mediaMetadata?.duration, isEpisode) {
+    exoPlayer.stop()
+    exoPlayer.clearMediaItems()
+    isVideoReady = false
+    isLoadingTracks = true
+    tracks = emptyList()
+    selectedTrack = null
+    val canonicalTrackId = videoId
+    val targetVideoId = if (!isEpisode) {
+      PodcastVideoProvider.findOfficialMusicVideoId(title, author, mediaMetadata?.duration ?: 0, canonicalTrackId)
+    } else canonicalTrackId
+    // Do not play the audio ID or an unverified candidate as a video. Album artwork remains visible.
+    if (targetVideoId == null) { isLoadingTracks = false; return@LaunchedEffect }
+    val resolved = PodcastVideoProvider.resolveVideoTracks(targetVideoId)
+    tracks = resolved
+    isLoadingTracks = false
+    val defaultTrack = resolved.firstOrNull { it.height == 720 }
+      ?: resolved.firstOrNull { it.height == 1080 }
+      ?: resolved.firstOrNull()
+    selectedTrack = defaultTrack
+    if (defaultTrack != null) {
+      val mediaSource = buildMediaSource(context, defaultTrack, okHttpClient)
+      exoPlayer.setMediaSource(mediaSource)
+      exoPlayer.prepare()
+      val currentAudioPos = playerConnection.player.currentPosition
+      if (currentAudioPos > 0) exoPlayer.seekTo(currentAudioPos)
+      exoPlayer.play()
+    }
+  }
+
+'''
+    text = text[:video_effect_start] + video_effect + text[video_effect_end:]
+    video_screen.write_text(text, encoding='utf-8')
 
 matching_test = source / 'SpotifyMapperMatchingTest.kt'
 target_test = build / 'app/src/test/kotlin/com/music/echo/spotify/SpotifyMapperMatchingTest.kt'
