@@ -35,7 +35,9 @@ fun AboutScreen(navController: NavController, scrollBehavior: TopAppBarScrollBeh
       .verticalScroll(rememberScrollState()).padding(24.dp),
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.spacedBy(16.dp)) {
-      Image(painterResource(R.drawable.ambient_logo), null, Modifier.size(96.dp))
+      // Compose painterResource accepts raster or vector resources. ambient_logo is a
+      // platform bitmap XML alias, so load the underlying raster directly to avoid a crash.
+      Image(painterResource(R.drawable.ambient_logo_v2), null, Modifier.size(96.dp))
       Text("AMBIO", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
       Text("by ASLNS", style = MaterialTheme.typography.titleMedium)
       Text(BuildConfig.VERSION_NAME, style = MaterialTheme.typography.bodySmall)

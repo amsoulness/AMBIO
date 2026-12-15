@@ -1,4 +1,9 @@
 # AMBIO Changelog
+## 5.0.1 (Build 306)
+
+- Fixed version identity in the updater, in-app version labels, changelog state, and crash report metadata so installs no longer offer the same release repeatedly.
+- Fixed the About screen logo crash by loading the underlying PNG resource instead of a bitmap XML wrapper through Compose `painterResource`.
+- Preserves the package name and signing identity so v1.0.1 and v5.0.0 installations can update in place.
 
 ## 5.0.0 (Build 305)
 
@@ -13,3 +18,8 @@
 - Kept package identity and release signing compatible with the existing AMBIO installation.
 
 Release build and publication status are recorded in the release metadata.
+## AMBIO release sync — v5.0.1 (build 306)
+
+- GitHub sync recognizes v5.0.1 / build 306 and sorts it above older AMBIO releases.
+- Updated the updater feed and release metadata to 5.0.1 / build 306.
+- Updated app source version settings and build output naming for the new release.

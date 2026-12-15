@@ -16,7 +16,7 @@ fun WelcomeDialog(onDismissRequest: () -> Unit) {
   val uri = LocalUriHandler.current
   AlertDialog(
     onDismissRequest = onDismissRequest,
-    icon = { Image(painterResource(R.drawable.ambient_logo), null, Modifier.size(72.dp)) },
+    icon = { Image(painterResource(R.drawable.ambient_logo_v2), null, Modifier.size(72.dp)) },
     title = { Text("AMBIO") },
     text = {
       Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

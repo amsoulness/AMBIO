@@ -6,7 +6,7 @@
   <p>Music for Android, built with Kotlin.</p>
   <p>
     <img alt="Android 8.0 and newer" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white"/>
-    <img alt="5.0.0 · build 305" src="https://img.shields.io/badge/Release-5.0.0%20%7C%20305-FFD52A?style=for-the-badge"/>
+    <img alt="5.0.1 · build 306" src="https://img.shields.io/badge/Release-5.0.1%20%7C%20306-FFD52A?style=for-the-badge"/>
     <img alt="Kotlin" src="https://img.shields.io/badge/Built%20with-Kotlin-7F52FF?style=for-the-badge&amp;logo=kotlin&amp;logoColor=white"/>
   </p>
   <p>
@@ -22,13 +22,13 @@
 
 **AMBIO by AMSOULNESS / ASLNS** is an Android music app created by **Emmanuel Cherian**, a BCA student from Kerala, India. [AMSOULNESS / ASLNS](https://aslns.online) builds web projects, explores automation and creates cinematic video edits. The project builds on the credited Echo Music codebase and retains upstream notices and licenses.
 
-Version **5.0.0 (build 305)** is based on the full AMBIO 1.0.1 APK. It updates the release identity and changes the support payment link to [kulhad.co/amsoulness](https://kulhad.co/amsoulness).
+Version **5.0.1 (build 306)** is based on the full AMBIO 1.0.1 APK. It updates the release identity and changes the support payment link to [kulhad.co/amsoulness](https://kulhad.co/amsoulness).
 
 ## Download & install
 
 | Download | Details |
 | --- | --- |
-| [AMBIO 5.0.0 APK](https://github.com/amsoulness/AMBIO/releases/download/v5.0.0/AMBIO-v5.0.0.apk) | Full universal APK · Build 305. |
+| [AMBIO 5.0.1 APK](https://github.com/amsoulness/AMBIO/releases/download/v5.0.1/AMBIO-v5.0.1.apk) | Full universal APK · Build 306. |
 | [All releases](https://github.com/amsoulness/AMBIO/releases) | Previous builds and version history. |
 
 **Requires Android 8.0 or newer.** Includes `arm64-v8a` and `armeabi-v7a` native libraries.
@@ -36,7 +36,7 @@ Version **5.0.0 (build 305)** is based on the full AMBIO 1.0.1 APK. It updates t
 1. Download the APK on your phone.
 2. Open it and allow installation from your browser or file manager when Android asks.
 3. Install over your current AMBIO build to retain app data. The package name and signing identity are unchanged.
-4. Download the [v5.0.0 APK](https://github.com/amsoulness/AMBIO/releases/download/v5.0.0/AMBIO-v5.0.0.apk) from GitHub.
+4. Download the [v5.0.1 APK](https://github.com/amsoulness/AMBIO/releases/download/v5.0.1/AMBIO-v5.0.1.apk) from GitHub.
 
 If installation says the package conflicts with another signature, do not uninstall unless you are willing to erase local app data; contact the maintainer with the exact message.
 

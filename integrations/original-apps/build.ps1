@@ -81,7 +81,7 @@ try {
     }
     if ($OutputDirectory) {
         New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
-        $destination = Join-Path $OutputDirectory 'AMBIO-v4.0.0.apk'
+        $destination = Join-Path $OutputDirectory 'AMBIO-v5.0.1.apk'
         Copy-Item -LiteralPath $apk.FullName -Destination $destination -Force
         (Get-FileHash $destination -Algorithm SHA256).Hash | Set-Content ($destination + '.sha256')
     }
