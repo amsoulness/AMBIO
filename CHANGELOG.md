@@ -1,4 +1,8 @@
 # AMBIO Changelog
+## 5.0.4 (Build 309)
+- Locked the Watch Together entry behind its existing rotating under-construction screen; Watch Together implementation and services remain packaged.
+- Kept the existing AMBIO app and update identity; no Music-only pruning was applied.
+
 ## 5.0.3 (Build 308)
 - Fixed the persistent full-screen update lock: startup, telemetry, reports, update checks, and lock-screen version gates now use the installed package manifest instead of stale inlined 1.0.1 / build 301 constants.
 - Removed the automatic test-build notice on first launch; What's New remains user-controlled.

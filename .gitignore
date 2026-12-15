@@ -125,6 +125,7 @@ __pycache__/
 !integrations/original-apps/test15.py
 !integrations/original-apps/music-prune.py
 !integrations/original-apps/video-stability.py
+!integrations/original-apps/verify-watch-lock.py
 
 # Private Master Control workspace artifacts are never part of the public repository
 /master-control/
