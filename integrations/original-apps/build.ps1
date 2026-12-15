@@ -56,6 +56,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Release compatibility integration failed.' }
     & python (Join-Path $root 'integrations/test17-2/release204.py')
     if ($LASTEXITCODE -ne 0) { throw 'Music video recovery integration failed.' }
+    & python (Join-Path $PSScriptRoot 'video-stability.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Native video stall recovery integration failed.' }
     & python (Join-Path $PSScriptRoot 'preview-version.py')
     & python (Join-Path $PSScriptRoot 'music-prune.py')
     if ($LASTEXITCODE -ne 0) { throw 'Music package pruning failed.' }
@@ -79,7 +81,7 @@ try {
     }
     if ($OutputDirectory) {
         New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
-        $destination = Join-Path $OutputDirectory 'AMBIO-v3.0.0.apk'
+        $destination = Join-Path $OutputDirectory 'AMBIO-v4.0.0.apk'
         Copy-Item -LiteralPath $apk.FullName -Destination $destination -Force
         (Get-FileHash $destination -Algorithm SHA256).Hash | Set-Content ($destination + '.sha256')
     }

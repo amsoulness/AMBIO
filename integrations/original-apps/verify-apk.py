@@ -11,6 +11,15 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
     assert len(names) == len(set(names)), 'Duplicate APK entries'
     assert apk.testzip() is None, 'Corrupt APK entry'
     dex = [apk.read(n) for n in names if n.endswith('.dex')]
+    watch_signatures = (
+        b'Lapp/SyncplayActivity;', b'Lapp/SyncplayViewmodel;',
+        b'Lapp/server/SyncplayServerService;', b'WatchBrowserActivity',
+        b'watchTogetherEnabled', b'inWatchRoom', b'watchRoomKey', b'watch_together',
+    )
+    for signature in watch_signatures:
+        assert not any(signature in data for data in dex), f'Retired Watch Together runtime remains: {signature!r}'
+    watch_assets = [n for n in names if any(term in n.lower() for term in ('syncplay', 'synkplay', 'watch_together'))]
+    assert not watch_assets, f'Retired Watch Together assets remain: {watch_assets[:5]}'
     for name in (
         b'Lcom/aslns/ambientnoise/CombinedLauncherActivity;',
         b'Lcom/aslns/ambientnoise/AmbientDefaultSettings;',
