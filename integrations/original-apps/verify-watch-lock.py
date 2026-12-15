@@ -57,7 +57,10 @@ require("versionCode: 310" in metadata and "versionName: 5.0.5" in metadata, "Re
 updater = (root / "smali/com/aslns/ambientnoise/AmbientUpdateActivity.smali").read_text(encoding="utf-8")
 require(r'"You\'re up to date (5.0.5)"' in updater, "Updater status still carries a stale version label")
 require('"5.0.5"' in updater, "Updater does not use the current app version")
+require('"5.0.5 \\u00b7 Build 310"' in updater, "Updater build label is stale")
 require("5.0.3" not in updater and "5.0.1" not in updater, "Old version labels remain in updater bytecode")
+hub_updater = (root / "smali_classes2/dagger/internal/Preconditions.smali").read_text(encoding="utf-8")
+require('const-wide/16 v1, 0x136' in hub_updater, "Hub update comparator still uses an older build code")
 
 reporter = (root / "smali/com/music/echo/BugReporter.smali").read_text(encoding="utf-8")
 settings = (root / "smali_classes2/com/google/common/primitives/Longs.smali").read_text(encoding="utf-8")

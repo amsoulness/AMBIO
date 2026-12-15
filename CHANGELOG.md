@@ -1,6 +1,7 @@
 # AMBIO Changelog
 ## 5.0.5 (Build 310)
-- Replaced stale in-app `5.0.1` / `5.0.3` release labels with the installed `5.0.5` identity across the Hub, About, and updater surfaces.
+- Fixed the Hub release comparator that still used installed build 308, causing it to offer 5.0.5 again after build 310 was installed.
+- Corrected the updater page build label to 310 and aligned its release metadata with the installed package identity.
 - Updated support actions to Buy Me a Shake.
 
 ## 5.0.4 (Build 309)
