@@ -42,9 +42,9 @@ body:
   - type: input
     id: server
     attributes:
-      label: Server
-      description: The official server, your own, or someone else's. No addresses or passwords needed.
-      placeholder: "syncplay.pl:8997"
+      label: Music source or server
+      description: Describe the music source, official room server, or custom server. Do not include passwords.
+      placeholder: "For example: source name or playback issue"
   - type: textarea
     id: logs
     attributes:
