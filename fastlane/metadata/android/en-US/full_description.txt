@@ -1,0 +1,5 @@
+AMBIO is a music player for Android, built on open-source projects and maintained by Emmanuel Cherian (AMSOULNESS / ASLNS).
+
+Search artists, albums, songs and playlists. Stream audio, view music videos, organize your library, download tracks, follow synchronized lyrics and control playback with themes and widgets.
+
+AMBIO requires Android 8.0 or later. Source, privacy information and release downloads are available at https://github.com/amsoulness/AMBIO.

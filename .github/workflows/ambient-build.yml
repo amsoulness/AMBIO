@@ -1,0 +1,30 @@
+name: AMBIO Android APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: windows-latest
+    steps:
+      - run: git config --global core.longpaths true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Fetch original Android sources
+        run: git submodule update --init --depth 1 upstream/echo-android upstream/synkplay
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install native packaging dependency
+        run: python -m pip install lief==1.0.0
+      - name: Build combined original-app APK
+        shell: pwsh
+        run: ./integrations/original-apps/build.ps1 -OutputDirectory ./artifacts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: AMBIO-Android-preview
+          path: artifacts/*
+          if-no-files-found: error

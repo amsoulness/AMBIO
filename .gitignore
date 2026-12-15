@@ -1,0 +1,131 @@
+*.klib
+*.iml
+.idea
+.DS_Store
+build
+captures
+.externalNativeBuild
+.cxx
+local.properties
+# The release signing details (storeFile, storePassword, keyAlias, keyPassword). Never commit it.
+keystore.properties
+xcuserdata
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+bin/
+gen/
+Thumbs.db
+.classpath
+.project
+.idea/
+build/
+app/build/
+AndroidAppOutput/
+keystore/
+*.jks
+*.pem
+*.so
+Pods/
+*.mychanges
+
+syncplay-pc-src-master
+# Hide python files which i offload into my project for quickly viewing syncplay official code
+*.py
+!art/badges/generate.py
+!VLCASTRA/*.py
+!scripts/*.py
+!integrations/original-apps/release-compat.py
+
+#we should also hide claude hidden dir which is used by Claude Code
+.claude
+# The engineering ledger, the single source of truth for open defects.
+# Local only: it lists unfixed security findings, and this repo is public.
+# Remove this line once the P0 security items in it are fixed, if you want it public.
+MASTER_LEDGER.md
+SSOT.md
+
+# Local-only working folders. Neither belongs to a clone: LEDGER holds issue drafts
+# on their way to the tracker, VLCASTRA holds native probes and their notes.
+LEDGER/
+VLCASTRA/
+
+# Desktop: leftover downloaded player natives from before the KitePlayer-only desktop build.
+# Nothing produces this any more; the entry stays so an old local copy can never be committed.
+# The toolchain packs desktopApp/resources/ into the desktop app, so keep no local copy there.
+desktopApp/resources/
+
+# Android: leftover FFmpeg decoder libraries from before the Media3 FFmpeg extension came from
+# Maven. Nothing produces this any more; the entry stays so an old local copy can never be
+# committed. The Android build packages androidApp/jniLibs/ into the APK, so keep no local copy there.
+androidApp/jniLibs/
+
+# Local backups and state files of KiteConfig, a Gradle plugin. No build step writes them. The
+# entries keep local copies out of git.
+.kiteconfig/
+*.kiteconfig.bak
+
+# Design notes and working documents. Local only, they are not part of the shipped app.
+/DESIGN/
+
+# Plan documents written by local tooling. They are not project documentation and docs/ is published.
+docs/superpowers/
+
+# The iOS handler tests (swift test)
+iosApp/NioHandlerTests/.build/
+iosApp/NioHandlerTests/.swiftpm/
+
+# Ambient Noise local servers and dependencies.
+node_modules/
+.ambient-local/
+.ambient-build/
+
+# Combined Android build tooling.
+artifacts/
+!integrations/original-apps/isolate-mpv.py
+!integrations/original-apps/verify-apk.py
+!integrations/original-apps/branding.py
+!integrations/original-apps/align-ui.py
+!integrations/original-apps/theme-and-notifications.py
+!integrations/original-apps/playback-notifications.py
+!integrations/original-apps/logo-assets.py
+!integrations/original-apps/native-notification.py
+!integrations/original-apps/default-settings.py
+!integrations/original-apps/ambio-branding.py
+__pycache__/
+*.pyc
+!integrations/original-apps/ringtone-fix.py
+!integrations/original-apps/reported-bugs.py
+!integrations/original-apps/notification-controls.py
+!integrations/original-apps/direct-updater.py
+!integrations/original-apps/room-browser.py
+!integrations/original-apps/brand-sweep.py
+!integrations/original-apps/video-quality.py
+
+!integrations/original-apps/ringtone-download.py
+!integrations/original-apps/preview-version.py
+
+!integrations/original-apps/headset-pause.py
+
+!integrations/original-apps/updater-install-fix.py
+
+
+!integrations/original-apps/preview12.py
+
+!integrations/original-apps/public-drive.py
+!integrations/original-apps/music-scroll.py
+!integrations/original-apps/participant-controls.py
+!integrations/original-apps/update-storage.py
+!integrations/original-apps/test14.py
+!integrations/original-apps/info-motion.py
+!integrations/original-apps/lyrics-sync.py
+
+!integrations/original-apps/full-mochy-lyrics.py
+
+!integrations/original-apps/test15.py
+
+# Private Master Control workspace artifacts are never part of the public repository
+/master-control/
+/integrations/master-control/
