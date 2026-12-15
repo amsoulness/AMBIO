@@ -1,5 +1,10 @@
 # AMBIO Changelog
 
+## 5.0.0 (Build 305)
+
+- Rebuilt from the full AMBIO 1.0.1 APK baseline.
+- Updated the app version for an in-place update and changed the support payment link to `https://kulhad.co/amsoulness`.
+
 ## 4.0.0 (Build 304) — local preparation
 
 - Restored the AMBIO 1.0.1 Music app baseline and applied the v4.0.0 version identity, retaining the current AMBIO launcher logo.
