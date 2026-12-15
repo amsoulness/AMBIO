@@ -1,4 +1,9 @@
 # AMBIO Changelog
+## 5.0.3 (Build 308)
+- Fixed the persistent full-screen update lock: startup, telemetry, reports, update checks, and lock-screen version gates now use the installed package manifest instead of stale inlined 1.0.1 / build 301 constants.
+- Removed the automatic test-build notice on first launch; What's New remains user-controlled.
+- Added regression tests proving a manifest build above the support floor is not locked.
+
 ## 5.0.2 (Build 307)
 - Fixed the repeated update offer: the Hub's embedded release comparator retained `1.0.1` / build `301` while the visible app identity was `5.0.1` / build `306`.
 - Added regression coverage for installed-version equality and parsing both `Version code:` and `versionCode:` release-note formats.

@@ -25,7 +25,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import echo.music.iad1tya.BuildConfig
 import echo.music.iad1tya.ui.musicdesign.AnimeArt
 import org.json.JSONObject
 import echo.music.iad1tya.LocalPlayerConnection
@@ -34,6 +33,7 @@ import echo.music.iad1tya.LocalPlayerConnection
 @Composable
 fun AmbioAnnouncementHost() {
   val context = LocalContext.current
+  val installed = remember(context) { context.installedAppVersion() }
   val config by AmbioHeadOfficeClient.remoteConfig.collectAsState()
   val prefs = remember(context) { context.getSharedPreferences("ambio_public_announcements", 0) }
   fun dismissedIds(): Set<String> = prefs.getStringSet("dismissed_ids", emptySet()).orEmpty() +
@@ -48,19 +48,20 @@ fun AmbioAnnouncementHost() {
   val announcement = config?.optJSONArray("announcements")?.let { values ->
     (0 until values.length()).mapNotNull { values.optJSONObject(it) }.firstOrNull { row ->
       shouldShowRemoteAnnouncement(row.optBoolean("enabled",row.optBoolean("active")),row.optString("id"),
-        dismissed,if (row.optString("severity")=="Update") row.optInt("targetVersionCode") else 0,BuildConfig.VERSION_CODE)
+        dismissed,if (row.optString("severity")=="Update") row.optInt("targetVersionCode") else 0,installed.code)
     }
   }
   val required = config?.optInt("minimumVersionCode", 0) ?: 0
   val recommended = config?.optInt("recommendedVersionCode", 0) ?: 0
   val maintenanceTargets = config?.optJSONArray("maintenanceVersionCodes")
   val maintenance = config?.optBoolean("maintenance") == true &&
-    (maintenanceTargets == null || maintenanceTargets.length() == 0 || (0 until maintenanceTargets.length()).any { maintenanceTargets.optInt(it, -1) == BuildConfig.VERSION_CODE })
+    (maintenanceTargets == null || maintenanceTargets.length() == 0 || (0 until maintenanceTargets.length()).any { maintenanceTargets.optInt(it, -1) == installed.code })
   val forceMode = config?.optString("forceUpdateMode", "off") ?: "off"
-  val blocked = config?.optJSONArray("blockedVersions")?.let { values ->
-    (0 until values.length()).any { values.optInt(it, -1) == BuildConfig.VERSION_CODE }
-  } == true
-  val retired = blocked || required > BuildConfig.VERSION_CODE
+  val blockedVersions = config?.optJSONArray("blockedVersions")?.let { values ->
+    (0 until values.length()).mapNotNull { values.optInt(it, -1).takeIf { code -> code >= 0 } }.toSet()
+  }.orEmpty()
+  val blocked = installed.code in blockedVersions
+  val retired = requiresUpdateLock(installed.code, required, blockedVersions)
   val hardBlock = retired && (blocked || forceMode == "hard")
   val lockScreen = maintenance || hardBlock
   val playerConnection = LocalPlayerConnection.current
@@ -69,7 +70,7 @@ fun AmbioAnnouncementHost() {
   val updateUrl = config?.optString("updateUrl")?.takeIf { it.startsWith("https://") }
     ?: "https://github.com/amsoulness/AMBIO/releases"
   val item = when {
-    retired -> JSONObject().put("id", "required-update-$required-${BuildConfig.VERSION_CODE}")
+    retired -> JSONObject().put("id", "required-update-$required-${installed.code}")
       .put("title", "Update Required · അപ്‌ഡേറ്റ് ആവശ്യമാണ്")
       .put("body", config?.optString("shutdownMessage")?.takeIf { it.isNotBlank() }
         ?: "This version of AMBIO is no longer supported. Please update to the latest build to continue using the app.\nAMBIO-യുടെ ഈ പതിപ്പ് ഇപ്പോൾ പിന്തുണയ്ക്കുന്നില്ല. ആപ്പ് തുടർന്നും ഉപയോഗിക്കാൻ പുതിയ അപ്‌ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്യുക.")
@@ -82,7 +83,7 @@ fun AmbioAnnouncementHost() {
         config?.optString("maintenanceEta")?.takeIf { it.isNotBlank() }?.let { "Status: $it" }
       ).joinToString("\n\n")).put("severity", "Maintenance").put("dismissible", false)
     announcement != null -> announcement
-    recommended > BuildConfig.VERSION_CODE -> JSONObject().put("id", "recommended-update-$recommended")
+    recommended > installed.code -> JSONObject().put("id", "recommended-update-$recommended")
       .put("title", "AMBIO update available").put("body", "A newer AMBIO build is recommended.")
       .put("severity", "Update").put("url", updateUrl).put("actionLabel", "Update AMBIO")
       .put("version", config?.optString("targetVersion", "").orEmpty()).put("dismissible", true)
@@ -152,7 +153,7 @@ fun AmbioAnnouncementHost() {
       Text(item.optString("body"), color = Color(0xFFE7E0EF), style = MaterialTheme.typography.bodyMedium)
       val targetVersion = item.optString("version")
       if (targetVersion.isNotBlank() && targetVersion != "null") {
-        Text("${BuildConfig.VERSION_NAME}  →  $targetVersion", color = Color(0xFFCDAEFF), style = MaterialTheme.typography.labelLarge)
+        Text("${installed.name}  →  $targetVersion", color = Color(0xFFCDAEFF), style = MaterialTheme.typography.labelLarge)
       }
       Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
         if (dismissible && !lockScreen) TextButton(onClick = dismiss) { Text("${item.optString("dismissLabel", "Dismiss")}") }

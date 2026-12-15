@@ -171,7 +171,7 @@ object BugReporter : SensorEventListener {
         else {
           val image=automaticImage ?: if(snap.isChecked)runCatching{capture(activity)}.getOrNull() else null
           val data=JSONObject().put("clientId",client(activity)).put("message",message).put("category",category.selectedItem.toString())
-            .put("appVersion",BuildConfig.VERSION_NAME).put("versionCode",BuildConfig.VERSION_CODE)
+            .put("appVersion",activity.installedAppVersion().name).put("versionCode",activity.installedAppVersion().code)
             .put("androidVersion",Build.VERSION.RELEASE).put("deviceModel",Build.MODEL.take(100))
             .put("screenName",location).put("currentTrackContext",listOfNotNull(track,if(automaticLogs) "shake_report=true; device="+Build.MANUFACTURER+" "+Build.MODEL+"; android="+Build.VERSION.RELEASE+"; sdk="+Build.VERSION.SDK_INT else null).joinToString(" · ").take(400))
           status.text="Sending…";sending=true

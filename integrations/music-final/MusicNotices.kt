@@ -10,7 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import echo.music.iad1tya.BuildConfig
+import com.music.echo.installedAppVersion
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.json.JSONObject
@@ -21,10 +21,10 @@ object MusicNotices {
  fun show(notice:MusicNotice){current.value=notice}
  val status=MutableStateFlow("")
  val checking=MutableStateFlow(false)
- private suspend fun loadReleaseInfo(includeTests:Boolean,manual:Boolean):AmbioRelease=withContext(Dispatchers.IO) {
+ private suspend fun loadReleaseInfo(currentVersion:String,includeTests:Boolean,manual:Boolean):AmbioRelease=withContext(Dispatchers.IO) {
   val conn=java.net.URL("https://api.github.com/repos/amsoulness/AMBIO/releases?per_page=20").openConnection() as java.net.HttpURLConnection
   conn.connectTimeout=10000;conn.readTimeout=15000
-  conn.setRequestProperty("User-Agent","AMBIO/${BuildConfig.VERSION_NAME}")
+  conn.setRequestProperty("User-Agent","AMBIO/$currentVersion")
   conn.setRequestProperty("Accept","application/vnd.github+json")
   if(manual){conn.useCaches=false;conn.setRequestProperty("Cache-Control","no-cache");conn.setRequestProperty("Pragma","no-cache")}
   try {
@@ -49,9 +49,10 @@ object MusicNotices {
   checking.value=true;status.value="Checking for updates…"
   val p=c.getSharedPreferences("ambio.music.notices",0)
   try {
-   val info=loadReleaseInfo(AmbioVersionComparator.isPrerelease(BuildConfig.VERSION_NAME)||p.getBoolean("prereleases",false),manual)
-   status.value=AmbioUpdatePolicy.status(BuildConfig.VERSION_NAME,BuildConfig.VERSION_CODE.toLong(),info)
-   val newer=AmbioVersionComparator.compare(info.version,BuildConfig.VERSION_NAME,info.code,BuildConfig.VERSION_CODE.toLong())>0
+   val installed=c.installedAppVersion()
+   val info=loadReleaseInfo(installed.name,AmbioVersionComparator.isPrerelease(installed.name)||p.getBoolean("prereleases",false),manual)
+   status.value=AmbioUpdatePolicy.status(installed.name,installed.code.toLong(),info)
+   val newer=AmbioVersionComparator.compare(info.version,installed.name,info.code,installed.code.toLong())>0
    if(newer&&(manual||p.getString("skip.name",null)!=info.version))show(MusicNotice("update","Music update available",status.value+"\n\n"+info.notes.ifBlank {"A newer build is available."},version=info.code?.toInt()?:0,url=info.url))
    else if(manual)AmbioPillFeedback.show(c,status.value)
   } catch(cancelled:CancellationException){throw cancelled} catch(e:Exception){
@@ -68,11 +69,11 @@ fun MusicNoticeHost() {
  var creator by remember {mutableStateOf(false)}
  val notice by MusicNotices.current.collectAsState()
  LaunchedEffect(Unit) {
+  val installed=c.installedAppVersion()
   val info=c.packageManager.getPackageInfo(c.packageName,0)
-  val previous=p.getInt("seen",if(info.lastUpdateTime>info.firstInstallTime)BuildConfig.VERSION_CODE-1 else BuildConfig.VERSION_CODE)
-  if(previous<BuildConfig.VERSION_CODE && p.getBoolean("whatsnew",true))MusicNotices.show(MusicNotice("whatsnew","What’s new","Lyrics provider control, reliable translation retries, smooth playback transitions and your anime theme.\n\nAMBIO ${BuildConfig.VERSION_NAME}","Continue"))
-  if(previous==BuildConfig.VERSION_CODE && !p.getBoolean("betaShown",false) && !p.getBoolean("hide.beta",false))MusicNotices.show(MusicNotice("beta","AMBIO test build","This build includes new Music features. Please report reproducible problems with the version number."))
-  p.edit().putInt("seen",BuildConfig.VERSION_CODE).putBoolean("betaShown",true).apply()
+  val previous=p.getInt("seen",if(info.lastUpdateTime>info.firstInstallTime)installed.code-1 else installed.code)
+  if(previous<installed.code && p.getBoolean("whatsnew",true))MusicNotices.show(MusicNotice("whatsnew","What’s new","Lyrics provider control, reliable translation retries, smooth playback transitions and your anime theme.\n\nAMBIO ${installed.name}","Continue"))
+  p.edit().putInt("seen",installed.code).putBoolean("betaShown",true).apply()
   if(p.getBoolean("auto",true) && System.currentTimeMillis()-p.getLong("checked",0)>86400000L){delay(1800);if(MusicNotices.current.value==null)MusicNotices.check(c);p.edit().putLong("checked",System.currentTimeMillis()).apply()}
  }
  notice?.let {n->
@@ -101,6 +102,7 @@ fun MusicNoticeHost() {
 @Composable
 fun MusicNoticeSettings() {
  val c=LocalContext.current;val scope=rememberCoroutineScope();val p=remember {c.getSharedPreferences("ambio.music.notices",0)}
+ val installed=remember(c){c.installedAppVersion()}
  var auto by remember {mutableStateOf(p.getBoolean("auto",true))};var whats by remember {mutableStateOf(p.getBoolean("whatsnew",true))}
  Column(Modifier.fillMaxWidth().padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
   Text("Updates & Notices",style=MaterialTheme.typography.titleLarge)
@@ -108,12 +110,12 @@ fun MusicNoticeSettings() {
   Row {Text("Show What’s New",Modifier.weight(1f));Switch(whats,{whats=it;p.edit().putBoolean("whatsnew",it).apply()})}
   val checking by MusicNotices.checking.collectAsState()
   val status by MusicNotices.status.collectAsState()
-  var tests by remember {mutableStateOf(p.getBoolean("prereleases",AmbioVersionComparator.isPrerelease(BuildConfig.VERSION_NAME)))}
-  Row {Text("Include test/prerelease updates",Modifier.weight(1f));Switch(tests,{tests=it;p.edit().putBoolean("prereleases",it).apply()},enabled=!AmbioVersionComparator.isPrerelease(BuildConfig.VERSION_NAME))}
+  var tests by remember {mutableStateOf(p.getBoolean("prereleases",AmbioVersionComparator.isPrerelease(installed.name)))}
+  Row {Text("Include test/prerelease updates",Modifier.weight(1f));Switch(tests,{tests=it;p.edit().putBoolean("prereleases",it).apply()},enabled=!AmbioVersionComparator.isPrerelease(installed.name))}
   if(status.isNotEmpty())Text(status,style=MaterialTheme.typography.bodyMedium)
   TextButton(enabled=!checking,onClick={scope.launch {MusicNotices.check(c,true)}}){Text(if(checking)"Checking…" else "Check for Updates / Retry")}
   TextButton(onClick={try{c.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/amsoulness/AMBIO/releases")))}catch(_:Exception){AmbioPillFeedback.show(c,"No browser is available")}}){Text("Open GitHub Releases")}
-  TextButton(onClick={MusicNotices.show(MusicNotice("update","Update sheet preview","${BuildConfig.VERSION_NAME} → Next build\n\n• Lyric controls\n• Playback polish\n• Anime theme\n\nPreview only — no update is downloaded.",preview=true))}){Text("Preview Update Sheet")}
+  TextButton(onClick={MusicNotices.show(MusicNotice("update","Update sheet preview","${installed.name} → Next build\n\n• Lyric controls\n• Playback polish\n• Anime theme\n\nPreview only — no update is downloaded.",preview=true))}){Text("Preview Update Sheet")}
   listOf("beta" to "Beta / Test build notice","backup" to "Local backup reminder","support" to "Creator support").forEach {(key,label)->
    if(!p.getBoolean("hide.$key",false))TextButton(onClick={MusicNotices.show(MusicNotice(key,label,when(key){"beta"->"This is an AMBIO test build. Please report reproducible issues with the app version.";"backup"->"Back up your library using Music Settings → Backup before reinstalling or changing devices.";else->"Made by Emmanuel Cherian · AMSOULNESS / ASLNS. Find creator links in Music Settings → About."}))}){Text(label)}
   }

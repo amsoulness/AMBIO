@@ -114,12 +114,13 @@ object AmbioHeadOfficeClient : Application.ActivityLifecycleCallbacks {
   private fun heartbeat(context: Context, surface: String) {
     if (!enabled(context) || baseUrl().isBlank()) return
     val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    val installed = context.installedAppVersion()
     val crashes = prefs.getInt("pending_crashes", 0)
     val payload = JSONObject()
       .put("installId", installId(context))
-      .put("versionName", BuildConfig.VERSION_NAME)
-      .put("appVersion", BuildConfig.VERSION_NAME)
-      .put("versionCode", BuildConfig.VERSION_CODE)
+      .put("versionName", installed.name)
+      .put("appVersion", installed.name)
+      .put("versionCode", installed.code)
       .put("androidApi", android.os.Build.VERSION.SDK_INT)
       .put("deviceModel", android.os.Build.MODEL.orEmpty().filter { it.isLetterOrDigit() || it in " ._-" }.take(80))
       .put("activeSurface", if (surface == "hub") activeSurface else surface)
@@ -143,7 +144,8 @@ object AmbioHeadOfficeClient : Application.ActivityLifecycleCallbacks {
     // and feature controls available even when the user opts out of telemetry.
     if (baseUrl().isBlank()) return
     runCatching {
-      val json = request("/api/control-config?versionCode="+BuildConfig.VERSION_CODE+"&versionName="+BuildConfig.VERSION_NAME)
+      val installed = context.installedAppVersion()
+      val json = request("/api/control-config?versionCode=${installed.code}&versionName=${java.net.URLEncoder.encode(installed.name, "UTF-8")}")
       JSONObject(json).let { value ->
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("public_config", value.toString()).apply()
         _remoteConfig.value = value

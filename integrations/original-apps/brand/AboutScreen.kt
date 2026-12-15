@@ -6,6 +6,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -15,7 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import echo.music.iad1tya.R
-import echo.music.iad1tya.BuildConfig
+import com.music.echo.installedAppVersion
 import echo.music.iad1tya.LocalPlayerAwareWindowInsets
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -24,6 +25,7 @@ fun AboutScreen(navController: NavController, scrollBehavior: TopAppBarScrollBeh
                 onBack: (() -> Unit)? = null, highlightKey: String? = null) {
   val uri = LocalUriHandler.current
   val context = LocalContext.current
+  val installed = remember(context) { context.installedAppVersion() }
   Scaffold(
     topBar = {
       TopAppBar(title = { Text("About AMBIO") }, scrollBehavior = scrollBehavior,
@@ -40,7 +42,7 @@ fun AboutScreen(navController: NavController, scrollBehavior: TopAppBarScrollBeh
       Image(painterResource(R.drawable.ambient_logo_v2), null, Modifier.size(96.dp))
       Text("AMBIO", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
       Text("by ASLNS", style = MaterialTheme.typography.titleMedium)
-      Text(BuildConfig.VERSION_NAME, style = MaterialTheme.typography.bodySmall)
+      Text("${installed.name} · Build ${installed.code}", style = MaterialTheme.typography.bodySmall)
       Text("Music, lyrics, and listening experiences—together.")
       Button(onClick = { uri.openUri("https://github.com/amsoulness/AMBIO") }, modifier = Modifier.fillMaxWidth()) { Text("AMBIO on GitHub") }
       Button(onClick = { com.music.echo.BugReporter.coffee(context) }, modifier = Modifier.fillMaxWidth()) { Text("Support AMBIO · Buy Me a Coffee") }

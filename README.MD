@@ -6,7 +6,7 @@
   <p>Music for Android, built with Kotlin.</p>
   <p>
     <img alt="Android 8.0 and newer" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white"/>
-    <img alt="5.0.2 · build 307" src="https://img.shields.io/badge/Release-5.0.2%20%7C%20307-FFD52A?style=for-the-badge"/>
+    <img alt="5.0.3 · build 308" src="https://img.shields.io/badge/Release-5.0.3%20%7C%20308-FFD52A?style=for-the-badge"/>
     <img alt="Kotlin" src="https://img.shields.io/badge/Built%20with-Kotlin-7F52FF?style=for-the-badge&amp;logo=kotlin&amp;logoColor=white"/>
   </p>
   <p>
@@ -22,13 +22,13 @@
 
 **AMBIO by AMSOULNESS / ASLNS** is an Android music app created by **Emmanuel Cherian**, a BCA student from Kerala, India. [AMSOULNESS / ASLNS](https://aslns.online) builds web projects, explores automation and creates cinematic video edits. The project builds on the credited Echo Music codebase and retains upstream notices and licenses.
 
-Version **5.0.2 (build 307)** fixes repeated update prompts by aligning the Hub's embedded release comparator with the installed app version, and hardens APK metadata parsing in the updater. It keeps the full AMBIO 1.0.1 app baseline and support link.
+Version **5.0.3 (build 308)** fixes a stale startup version identity that kept showing the full-screen update lock after updating, and uses the installed package version consistently in update checks, notices, and reports. It keeps the full AMBIO 1.0.1 app baseline and support link.
 
 ## Download & install
 
 | Download | Details |
 | --- | --- |
-| [AMBIO 5.0.2 APK](https://github.com/amsoulness/AMBIO/releases/download/v5.0.2/AMBIO-v5.0.2.apk) | Full universal APK · Build 307. |
+| [AMBIO 5.0.3 APK](https://github.com/amsoulness/AMBIO/releases/download/v5.0.3/AMBIO-v5.0.3.apk) | Full universal APK · Build 308. |
 | [All releases](https://github.com/amsoulness/AMBIO/releases) | Previous builds and version history. |
 
 **Requires Android 8.0 or newer.** Includes `arm64-v8a` and `armeabi-v7a` native libraries.

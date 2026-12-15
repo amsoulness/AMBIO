@@ -12,7 +12,7 @@ import android.provider.Settings
 import android.view.Gravity
 import android.widget.*
 import androidx.core.content.FileProvider
-import echo.music.iad1tya.BuildConfig
+import com.music.echo.installedAppVersion
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
@@ -44,6 +44,7 @@ class AmbientUpdateActivity : androidx.activity.ComponentActivity() {
   }
   override fun onCreate(state: Bundle?) {
     super.onCreate(state)
+    val installed = installedAppVersion()
     window.statusBarColor=Color.rgb(6,9,18)
     window.navigationBarColor=Color.rgb(6,9,18)
     fun dp(n:Int)=(n*resources.displayMetrics.density).toInt()
@@ -62,7 +63,7 @@ class AmbientUpdateActivity : androidx.activity.ComponentActivity() {
     gap(22)
     val versionCard=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL;background=shape(Color.rgb(18,24,39));setPadding(dp(20),dp(16),dp(20),dp(16)) }
     versionCard.addView(text("CURRENT VERSION",11f,Color.rgb(145,163,191)))
-    versionCard.addView(text("${BuildConfig.VERSION_NAME} · Build ${BuildConfig.VERSION_CODE}",18f).apply { setTypeface(typeface,android.graphics.Typeface.BOLD) })
+    versionCard.addView(text("${installed.name} · Build ${installed.code}",18f).apply { setTypeface(typeface,android.graphics.Typeface.BOLD) })
     available=text("Checking for a newer release…",14f,Color.rgb(49,211,233));versionCard.addView(available)
     column.addView(versionCard)
     gap(14)
@@ -145,15 +146,16 @@ class AmbientUpdateActivity : androidx.activity.ComponentActivity() {
           if(isDestroyed)return@post
           release=info
           releaseNotes.text=info.optString("changelog").take(8000);releaseNotes.visibility=if(releaseNotes.text.isNotBlank())android.view.View.VISIBLE else android.view.View.GONE
-          available.text=if(ambioReleaseComparison(info)>0) "Available: ${info.getString("versionName")} · ${info.optLong("size",0)/1048576} MB" else "Installed: ${BuildConfig.VERSION_NAME}"
-          val newer=ambioReleaseComparison(info)>0
-          status.text=echo.music.iad1tya.ui.musicdesign.AmbioUpdatePolicy.status(BuildConfig.VERSION_NAME,BuildConfig.VERSION_CODE.toLong(),echo.music.iad1tya.ui.musicdesign.AmbioRelease(info.getString("versionName"),info.optLong("versionCode").takeIf {it>0},info.getString("downloadUrl")))
+          val installed=installedAppVersion()
+          val newer=ambioReleaseComparison(info,installed)>0
+          available.text=if(newer) "Available: ${info.getString("versionName")} · ${info.optLong("size",0)/1048576} MB" else "Installed: ${installed.name}"
+          status.text=echo.music.iad1tya.ui.musicdesign.AmbioUpdatePolicy.status(installed.name,installed.code.toLong(),echo.music.iad1tya.ui.musicdesign.AmbioRelease(info.getString("versionName"),info.optLong("versionCode").takeIf {it>0},info.getString("downloadUrl")))
           download.isEnabled=newer
           echo.music.iad1tya.ui.musicdesign.AmbioPillFeedback.show(this,if(newer) "Update available" else "Up to date")
           updateProgress()
           if(newer && intent.getBooleanExtra("download_now",false)) { intent.removeExtra("download_now");startDownload() }
         }
-      } catch(e:Exception) { main.post { if(!isDestroyed){release=null;available.text="Check failed · installed ${BuildConfig.VERSION_NAME}";status.text="Could not check updates. ${e.message}. Tap Retry or Download through browser.";echo.music.iad1tya.ui.musicdesign.AmbioPillFeedback.show(this,"Check failed") } } }
+      } catch(e:Exception) { main.post { if(!isDestroyed){release=null;available.text="Check failed · installed ${installedAppVersion().name}";status.text="Could not check updates. ${e.message}. Tap Retry or Download through browser.";echo.music.iad1tya.ui.musicdesign.AmbioPillFeedback.show(this,"Check failed") } } }
     }
   }
   private fun startDownload() {
@@ -201,7 +203,7 @@ class AmbientUpdateActivity : androidx.activity.ComponentActivity() {
   private fun updateProgress() {
     if(directDownloading)return
     val previous=runCatching { JSONObject(saved.getString("release",null) ?: "{}") }.getOrNull()
-    if(previous != null && previous.optInt("versionCode",0)>0 && previous.optInt("versionCode",0) <= BuildConfig.VERSION_CODE) {
+    if(previous != null && previous.optInt("versionCode",0)>0 && previous.optInt("versionCode",0) <= installedAppVersion().code) {
       AmbientUpdateStorage.clean(this)
       return
     }
@@ -245,7 +247,7 @@ class AmbientUpdateActivity : androidx.activity.ComponentActivity() {
         @Suppress("DEPRECATION")
         fun certificates(p:android.content.pm.PackageInfo)=if(Build.VERSION.SDK_INT>=28)(p.signingInfo?.apkContentsSigners ?: p.signatures) else p.signatures
         val archiveCode=if(Build.VERSION.SDK_INT>=28)archive.longVersionCode else archive.versionCode.toLong()
-        require(archiveCode>BuildConfig.VERSION_CODE) { "Downloaded APK is not newer than the installed build" }
+        require(archiveCode>installedAppVersion().code) { "Downloaded APK is not newer than the installed build" }
         if(info.optLong("versionCode",0)>0)require(archiveCode==info.getLong("versionCode")) { "APK version does not match release metadata" }
         info.put("versionCode",archiveCode);saved.edit().putString("release",info.toString()).apply()
         require(archive.packageName==packageName) { "Wrong application package" }
@@ -346,7 +348,7 @@ class AmbientUpdateActivity : androidx.activity.ComponentActivity() {
   private fun copyInstallDetails() {
     val id=saved.getInt("install_session",-1)
     val session=if(id>=0)packageManager.packageInstaller.getSessionInfo(id) else null
-    val text="AMBIO installation details\nVersion: ${BuildConfig.VERSION_NAME}\nAndroid: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})\nSession: $id; active: ${session?.isActive}; progress: ${session?.progress}\nStatus: ${saved.getInt("install_status",-999)}; legacy: ${saved.getInt("install_legacy_status",0)}\nResult: ${saved.getString("install_raw_message", "No result callback received")}\nPhase: ${saved.getString("install_phase","none")}"
+    val text="AMBIO installation details\nVersion: ${installedAppVersion().name}\nAndroid: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})\nSession: $id; active: ${session?.isActive}; progress: ${session?.progress}\nStatus: ${saved.getInt("install_status",-999)}; legacy: ${saved.getInt("install_legacy_status",0)}\nResult: ${saved.getString("install_raw_message", "No result callback received")}\nPhase: ${saved.getString("install_phase","none")}"
     (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("AMBIO installation details",text))
     echo.music.iad1tya.ui.musicdesign.AmbioPillFeedback.show(this,"Installation details copied")
   }
@@ -432,7 +434,7 @@ object AmbientUpdatePrompt {
       try {
         AmbientUpdateStorage.clean(activity.applicationContext)
         val release=liveAmbioRelease(activity)
-        if(ambioReleaseComparison(release)>0) activity.runOnUiThread {
+        if(ambioReleaseComparison(release,activity.installedAppVersion())>0) activity.runOnUiThread {
           if(!activity.isFinishing && !activity.isDestroyed) android.app.AlertDialog.Builder(activity)
             .setTitle("AMBIO update available")
             .setMessage("${release.getString("versionName")} is ready. Download the update now?")
@@ -451,7 +453,7 @@ object AmbientUpdateStorage {
     runCatching {
       val saved=context.getSharedPreferences("ambio_updates",Context.MODE_PRIVATE)
       val info=runCatching { JSONObject(saved.getString("release",null)?:"{}") }.getOrNull()
-      val pending=info?.optInt("versionCode",0)?.takeIf { it>BuildConfig.VERSION_CODE }
+      val pending=info?.optInt("versionCode",0)?.takeIf { it>context.installedAppVersion().code }
       val directory=File(context.getExternalFilesDir(null),"updates").canonicalFile
       val keep=pending?.let { "AMBIO-$it.apk" }
       directory.listFiles()?.forEach { file ->
@@ -463,7 +465,7 @@ object AmbientUpdateStorage {
         if(file.isFile && file.canonicalFile.parentFile==legacy && file.extension.equals("apk",true)) {
           val archive=context.packageManager.getPackageArchiveInfo(file.absolutePath,0)
           val version=archive?.let { if(Build.VERSION.SDK_INT>=28)it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong() }
-          if(archive?.packageName==context.packageName && version!=null && version<=BuildConfig.VERSION_CODE.toLong())file.delete()
+          if(archive?.packageName==context.packageName && version!=null && version<=context.installedAppVersion().code.toLong())file.delete()
         }
       }
       if(pending==null) {
@@ -524,7 +526,7 @@ private fun liveAmbioRelease(context:Context): JSONObject {
   connection.connectTimeout=15000;connection.readTimeout=20000;connection.useCaches=false
   connection.setRequestProperty("Cache-Control","no-cache")
   connection.setRequestProperty("Accept","application/vnd.github+json")
-  connection.setRequestProperty("User-Agent","AMBIO/${BuildConfig.VERSION_NAME}")
+  connection.setRequestProperty("User-Agent","AMBIO/${context.installedAppVersion().name}")
   val releases=try {
     check(connection.responseCode==200) { "GitHub HTTP ${connection.responseCode}; retry or open GitHub Releases" }
     org.json.JSONArray(connection.inputStream.bufferedReader().use {it.readText()})
@@ -533,7 +535,7 @@ private fun liveAmbioRelease(context:Context): JSONObject {
     val release=releases.getJSONObject(i)
     val version=release.optString("tag_name")
     val comparator=echo.music.iad1tya.ui.musicdesign.AmbioVersionComparator
-    if(release.optBoolean("draft")||!comparator.valid(version)||(!comparator.isPrerelease(BuildConfig.VERSION_NAME)&&!context.getSharedPreferences("ambio.music.notices",0).getBoolean("prereleases",false)&&(release.optBoolean("prerelease")||comparator.isPrerelease(version))))return@mapNotNull null
+    if(release.optBoolean("draft")||!comparator.valid(version)||(!comparator.isPrerelease(context.installedAppVersion().name)&&!context.getSharedPreferences("ambio.music.notices",0).getBoolean("prereleases",false)&&(release.optBoolean("prerelease")||comparator.isPrerelease(version))))return@mapNotNull null
     val assets=release.optJSONArray("assets")?:return@mapNotNull null
     val apk=(0 until assets.length()).map {assets.getJSONObject(it)}.firstOrNull {
       it.optString("name").endsWith(".apk",true)&&it.optString("state")=="uploaded"&&it.optLong("size")>0&&it.optString("browser_download_url").startsWith("https://github.com/amsoulness/AMBIO/releases/download/")
@@ -543,4 +545,4 @@ private fun liveAmbioRelease(context:Context): JSONObject {
   }
   return candidates.maxWithOrNull {a,b->echo.music.iad1tya.ui.musicdesign.AmbioVersionComparator.compare(a.getString("versionName"),b.getString("versionName"),a.optLong("versionCode").takeIf {it>0},b.optLong("versionCode").takeIf {it>0})}?:error("No eligible APK release found")
 }
-private fun ambioReleaseComparison(info:JSONObject)=echo.music.iad1tya.ui.musicdesign.AmbioVersionComparator.compare(info.getString("versionName"),BuildConfig.VERSION_NAME,info.optLong("versionCode").takeIf {it>0},BuildConfig.VERSION_CODE.toLong())
+private fun ambioReleaseComparison(info:JSONObject,current:com.music.echo.InstalledAppVersion)=echo.music.iad1tya.ui.musicdesign.AmbioVersionComparator.compare(info.getString("versionName"),current.name,info.optLong("versionCode").takeIf {it>0},current.code.toLong())
