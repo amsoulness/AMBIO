@@ -48,6 +48,8 @@ require(
 require("Watch Together is under construction" in hub_text, "Locked-entry message is missing")
 
 manifest = (root / "AndroidManifest.xml").read_text(encoding="utf-8")
+require('android:versionCode="312"' in manifest and 'android:versionName="5.0.7"' in manifest,
+        "Manifest still installs as the previous build")
 require('android:name="app.SyncplayActivity"' in manifest, "Watch Together activity was removed")
 require('android:name="app.server.SyncplayServerService"' in manifest, "Watch Together service was removed")
 
