@@ -51,3 +51,9 @@ Release build and publication status are recorded in the release metadata.
 - Aligned the app identity and control-config request to version 5.0.6, build 311.
 - Master Control now includes prereleases and falls back to the public updater feed when GitHub API requests are rate-limited.
 
+# AMBIO 5.0.7
+
+- Fixed the release-card comparator still reporting 5.0.6 as newer than installed Build 311.
+- Aligned the Hub comparator, update-screen comparator, telemetry identity, and control-config query to Build 312.
+- Replaced the stale 5.0.5 Settings version label with 5.0.7.
+
