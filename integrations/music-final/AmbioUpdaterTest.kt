@@ -9,6 +9,17 @@ class AmbioUpdaterTest {
  @Test fun prefixes(){assertEquals(0,AmbioVersionComparator.compare("V0.1.0-test.16","v0.1.0-test.16"))}
  @Test fun aheadCopy(){val text=AmbioUpdatePolicy.status("0.1.0-test.16",191,release("0.1.0-test.15"));assertTrue(text.startsWith("Ahead of published release"));assertFalse(text.contains("up to date"))}
  @Test fun equalCopy(){assertEquals("You're up to date (0.1.0-test.16)",AmbioUpdatePolicy.status("0.1.0-test.16",191,release("v0.1.0-test.16")))}
+ @Test fun installedReleaseIsNeverOfferedAgainWhenTagAndBuildMatch(){
+  val installed="5.0.1";val installedCode=306L
+  val published=AmbioRelease("v5.0.1",306,"https://github.com/amsoulness/AMBIO/releases/download/v5.0.1/AMBIO-v5.0.1.apk")
+  assertEquals(0,AmbioVersionComparator.compare(published.version,installed,published.code,installedCode))
+  assertFalse(AmbioVersionComparator.compare(published.version,installed,published.code,installedCode)>0)
+  assertEquals("You're up to date (5.0.1)",AmbioUpdatePolicy.status(installed,installedCode,published))
+ }
+ @Test fun spacedReleaseVersionCodeIsRecognized(){
+  assertEquals(306L,releaseVersionCode("# AMBIO v5.0.1\n\nVersion code: 306\n"))
+  assertEquals(307L,releaseVersionCode("versionCode: 307"))
+ }
  @Test fun skipsDraftAndMissingApk(){assertEquals("0.1.0-test.17",AmbioUpdatePolicy.select(listOf(release("0.1.0-test.18",true),release("0.1.0-test.19",url=""),release("0.1.0-test.17")),true)?.version)}
  @Test fun stablePolicyExcludesTests(){assertNull(AmbioUpdatePolicy.select(listOf(release("0.1.0-test.17")),false))}
  @Test fun errorsNeverClaimCurrent(){for(code in listOf(null,403,500)){val message=AmbioUpdatePolicy.failure(code);assertFalse(message.contains("up to date"));assertTrue(message.contains("retry",true))}}

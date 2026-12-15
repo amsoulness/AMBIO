@@ -33,7 +33,7 @@ object MusicNotices {
    val array=org.json.JSONArray(conn.inputStream.bufferedReader().use {it.readText()})
    val releases=(0 until array.length()).flatMap {i->
     val item=array.getJSONObject(i);val body=item.optString("body")
-    val versionCode=Regex("(?im)^versionCode\\s*:\\s*(\\d+)").find(body)?.groupValues?.get(1)?.toLongOrNull()
+    val versionCode=releaseVersionCode(body)
     val assets=item.optJSONArray("assets")?:org.json.JSONArray()
     (0 until assets.length()).mapNotNull {j->
      val asset=assets.getJSONObject(j)

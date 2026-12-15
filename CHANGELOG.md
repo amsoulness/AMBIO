@@ -1,4 +1,9 @@
 # AMBIO Changelog
+## 5.0.2 (Build 307)
+- Fixed the repeated update offer: the Hub's embedded release comparator retained `1.0.1` / build `301` while the visible app identity was `5.0.1` / build `306`.
+- Added regression coverage for installed-version equality and parsing both `Version code:` and `versionCode:` release-note formats.
+- Hardened APK metadata parsing with a legacy-signature retry while retaining strict package, version, checksum, and signing-certificate checks.
+
 ## 5.0.1 (Build 306)
 
 - Fixed version identity in the updater, in-app version labels, changelog state, and crash report metadata so installs no longer offer the same release repeatedly.
@@ -23,3 +28,4 @@ Release build and publication status are recorded in the release metadata.
 - GitHub sync recognizes v5.0.1 / build 306 and sorts it above older AMBIO releases.
 - Updated the updater feed and release metadata to 5.0.1 / build 306.
 - Updated app source version settings and build output naming for the new release.
+

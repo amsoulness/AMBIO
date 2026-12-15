@@ -149,10 +149,11 @@ class AmbientUpdateActivity : androidx.activity.ComponentActivity() {
           val newer=ambioReleaseComparison(info)>0
           status.text=echo.music.iad1tya.ui.musicdesign.AmbioUpdatePolicy.status(BuildConfig.VERSION_NAME,BuildConfig.VERSION_CODE.toLong(),echo.music.iad1tya.ui.musicdesign.AmbioRelease(info.getString("versionName"),info.optLong("versionCode").takeIf {it>0},info.getString("downloadUrl")))
           download.isEnabled=newer
+          echo.music.iad1tya.ui.musicdesign.AmbioPillFeedback.show(this,if(newer) "Update available" else "Up to date")
           updateProgress()
           if(newer && intent.getBooleanExtra("download_now",false)) { intent.removeExtra("download_now");startDownload() }
         }
-      } catch(e:Exception) { main.post { if(!isDestroyed){release=null;available.text="Check failed · installed ${BuildConfig.VERSION_NAME}";status.text="Could not check updates. ${e.message}. Tap Retry or Download through browser."} } }
+      } catch(e:Exception) { main.post { if(!isDestroyed){release=null;available.text="Check failed · installed ${BuildConfig.VERSION_NAME}";status.text="Could not check updates. ${e.message}. Tap Retry or Download through browser.";echo.music.iad1tya.ui.musicdesign.AmbioPillFeedback.show(this,"Check failed") } } }
     }
   }
   private fun startDownload() {
@@ -233,10 +234,16 @@ class AmbientUpdateActivity : androidx.activity.ComponentActivity() {
         val hash=digest.digest().joinToString(""){"%02x".format(it.toInt() and 255)}
         require(hash.equals(info.getString("sha256"),true)) { "Checksum does not match" }
         val flags=if(Build.VERSION.SDK_INT>=28)PackageManager.GET_SIGNING_CERTIFICATES else PackageManager.GET_SIGNATURES
-        val archive=packageManager.getPackageArchiveInfo(file.absolutePath,flags)?:error("Invalid APK")
+        // Some OEM package-manager implementations fail to return signing details on the
+        // first archive query even though the APK is readable. Retry the metadata parse
+        // without optional flags; signature validation below remains mandatory.
+        val archive=packageManager.getPackageArchiveInfo(file.absolutePath,flags)
+          ?:packageManager.getPackageArchiveInfo(file.absolutePath,PackageManager.GET_SIGNATURES)
+          ?:packageManager.getPackageArchiveInfo(file.absolutePath,0)
+          ?:error("Android could not read the downloaded APK package metadata")
         val own=packageManager.getPackageInfo(packageName,flags)
         @Suppress("DEPRECATION")
-        fun certificates(p:android.content.pm.PackageInfo)=if(Build.VERSION.SDK_INT>=28)p.signingInfo?.apkContentsSigners else p.signatures
+        fun certificates(p:android.content.pm.PackageInfo)=if(Build.VERSION.SDK_INT>=28)(p.signingInfo?.apkContentsSigners ?: p.signatures) else p.signatures
         val archiveCode=if(Build.VERSION.SDK_INT>=28)archive.longVersionCode else archive.versionCode.toLong()
         require(archiveCode>BuildConfig.VERSION_CODE) { "Downloaded APK is not newer than the installed build" }
         if(info.optLong("versionCode",0)>0)require(archiveCode==info.getLong("versionCode")) { "APK version does not match release metadata" }
