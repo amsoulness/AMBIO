@@ -37,6 +37,7 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
         b'Lecho/music/iad1tya/listentogether/ParticipantControlBridge;',
     ):
         assert any(name in data for data in dex), f'Missing class: {name!r}'
+    assert any(b'VideoFrameProgressWatchdog' in data for data in dex), 'Missing native video-frame stall recovery'
     master = (Path(__file__).resolve().parents[2] / 'assets/brand/ambio-logo.png').read_bytes()
     # AAPT optimizes resource filenames; check the actual approved bytes.
     assert any(apk.read(n) == master for n in names if n.startswith('res/') and n.endswith('.png') and apk.getinfo(n).file_size == len(master)), 'Missing Music logo'

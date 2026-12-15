@@ -15,13 +15,38 @@ def replace_once(path: Path, old: str, new: str):
         raise RuntimeError(f'Video stability integration point missing in {path.name}: {old[:90]!r}')
     path.write_text(text.replace(old, new, 1), encoding='utf-8')
 
-replace_once(watchdog,
-    '\n/** True when an embedded player can no longer render useful video for the active track. */',
-    '''
+if 'internal fun shouldRecoverFromEarlyNativeVideoEnd' not in watchdog.read_text(encoding='utf-8'):
+    replace_once(watchdog,
+        '\n/** True when an embedded player can no longer render useful video for the active track. */',
+        '''
 /** A short video end is treated as a broken stream; genuine completion is left alone. */
 internal fun shouldRecoverFromEarlyNativeVideoEnd(positionMs: Long, durationMs: Long): Boolean =
   durationMs > 0L && positionMs < durationMs - 2_000L
 
+/** True when an embedded player can no longer render useful video for the active track. */''')
+
+if 'internal class VideoFrameProgressWatchdog' not in watchdog.read_text(encoding='utf-8'):
+    replace_once(watchdog,
+        '/** True when an embedded player can no longer render useful video for the active track. */',
+        '''/** Detects when audio keeps advancing but the video renderer stops delivering frames. */
+internal class VideoFrameProgressWatchdog(private val timeoutMs: Long = 4_500L) {
+  @Volatile private var lastFrameAtMs = -1L
+
+  fun onFrame(nowMs: Long) { lastFrameAtMs = nowMs }
+
+  fun isStalled(isPlaying: Boolean, nowMs: Long): Boolean {
+    if (!isPlaying) {
+      lastFrameAtMs = nowMs
+      return false
+    }
+    val lastFrame = lastFrameAtMs
+    if (lastFrame < 0L) {
+      lastFrameAtMs = nowMs
+      return false
+    }
+    return nowMs - lastFrame >= timeoutMs
+  }
+}
 /** True when an embedded player can no longer render useful video for the active track. */''')
 
 replace_once(screen,
@@ -92,24 +117,48 @@ if marker in text:
     text = text[:start] + '\n        }\n\n' + text[end:]
     screen.write_text(text, encoding='utf-8')
 
-replace_once(screen,
-    '  // Periodic position updates\n  LaunchedEffect(exoPlayer, isPlaying) {',
-    '''  // Watch the native media clock after the first decoded frame. A stalled READY player
-  // otherwise keeps its TextureView mounted forever while the UI looks like a black video.
+screen_text = screen.read_text(encoding='utf-8')
+periodic_marker = '  // Periodic position updates\n  LaunchedEffect(exoPlayer, isPlaying) {'
+if periodic_marker not in screen_text:
+    raise RuntimeError('Video position update integration point is missing')
+monitor_marker = '  LaunchedEffect(exoPlayer, selectedTrack, sourceResolutionRevision) {'
+monitor_index = screen_text.find(monitor_marker)
+periodic_index = screen_text.index(periodic_marker)
+canonical_monitor = '''  // Watch decoded-frame delivery and the native playback clock. Audio can advance the
+  // merged player timeline even after video frames stop reaching the TextureView.
   LaunchedEffect(exoPlayer, selectedTrack, sourceResolutionRevision) {
     val watchdog = VideoPlaybackWatchdog()
-    while (isActive) {
-      val active = isVideoReady && exoPlayer.playbackState == Player.STATE_READY && exoPlayer.playWhenReady
-      if (watchdog.update(active && exoPlayer.isPlaying, exoPlayer.currentPosition, android.os.SystemClock.elapsedRealtime())) {
-        recoverNativeVideo("Video stopped advancing. Reconnecting to another source…")
-        break
+    val frameWatchdog = VideoFrameProgressWatchdog()
+    val frameListener = androidx.media3.exoplayer.video.VideoFrameMetadataListener { _, _, _, _ ->
+      frameWatchdog.onFrame(android.os.SystemClock.elapsedRealtime())
+    }
+    exoPlayer.setVideoFrameMetadataListener(frameListener)
+    try {
+      while (isActive) {
+        val active = isVideoReady && exoPlayer.playbackState == Player.STATE_READY && exoPlayer.playWhenReady
+        val now = android.os.SystemClock.elapsedRealtime()
+        val activelyPlaying = active && exoPlayer.isPlaying
+        if (frameWatchdog.isStalled(activelyPlaying, now)) {
+          recoverNativeVideo("Video frames stopped while audio continued. Reconnecting to another source…")
+          break
+        }
+        if (watchdog.update(activelyPlaying, exoPlayer.currentPosition, now)) {
+          recoverNativeVideo("Video playback clock stopped. Reconnecting to another source…")
+          break
+        }
+        delay(750)
       }
-      delay(750)
+    } finally {
+      exoPlayer.clearVideoFrameMetadataListener(frameListener)
     }
   }
 
-  // Periodic position updates
-  LaunchedEffect(exoPlayer, isPlaying) {''')
+'''
+if monitor_index >= 0 and monitor_index < periodic_index:
+    monitor_start = screen_text.rfind('\n\n', 0, monitor_index) + 2
+    screen.write_text(screen_text[:monitor_start] + canonical_monitor + screen_text[periodic_index:], encoding='utf-8')
+elif monitor_index < 0:
+    screen.write_text(screen_text.replace(periodic_marker, canonical_monitor + periodic_marker, 1), encoding='utf-8')
 
 tests.parent.mkdir(parents=True, exist_ok=True)
 tests.write_text('''package echo.music.iad1tya.ui.screens.podcast
@@ -129,6 +178,22 @@ class VideoPlaybackRecoveryTest {
 
   @Test fun unknownDurationDoesNotCauseRetryLoop() {
     assertFalse(shouldRecoverFromEarlyNativeVideoEnd(4_000L, 0L))
+  }
+
+  @Test fun frameWatchdogWaitsForFrameTimeout() {
+    val watchdog = VideoFrameProgressWatchdog(4_500L)
+    watchdog.onFrame(1_000L)
+    assertFalse(watchdog.isStalled(true, 5_499L))
+    assertTrue(watchdog.isStalled(true, 5_500L))
+  }
+
+  @Test fun frameWatchdogResetsWhenPausedAndWhenFramesResume() {
+    val watchdog = VideoFrameProgressWatchdog(4_500L)
+    watchdog.onFrame(1_000L)
+    assertFalse(watchdog.isStalled(false, 5_000L))
+    assertFalse(watchdog.isStalled(true, 5_001L))
+    watchdog.onFrame(5_500L)
+    assertFalse(watchdog.isStalled(true, 9_000L))
   }
 }
 ''', encoding='utf-8')
