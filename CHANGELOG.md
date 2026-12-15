@@ -45,3 +45,9 @@ Release build and publication status are recorded in the release metadata.
 
 - Published current version metadata consistently to the updater feed and Master Control release config to prevent a repeated update offer.
 
+# AMBIO 5.0.6
+
+- Fixed the repeated update offer: the Hub updater's installed version code was behind the package build and update screen.
+- Aligned the app identity and control-config request to version 5.0.6, build 311.
+- Master Control now includes prereleases and falls back to the public updater feed when GitHub API requests are rate-limited.
+
