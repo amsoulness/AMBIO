@@ -5,7 +5,7 @@ import org.junit.Test
 
 class ReleaseMetadataTest {
     @Test fun parsesCanonicalAndLegacyReleaseCodeLabels() {
-        assertEquals(306L, releaseVersionCode("Version code: 306"))
+        assertEquals(310L, releaseVersionCode("Version code: 310"))
         assertEquals(307L, releaseVersionCode("versionCode: 307"))
     }
 

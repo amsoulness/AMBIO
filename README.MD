@@ -6,7 +6,7 @@
   <p>Music for Android, built with Kotlin.</p>
   <p>
     <img alt="Android 8.0 and newer" src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&amp;logo=android&amp;logoColor=white"/>
-    <img alt="5.0.4 · build 309" src="https://img.shields.io/badge/Release-5.0.4%20%7C%20309-FFD52A?style=for-the-badge"/>
+    <img alt="5.0.5 · build 310" src="https://img.shields.io/badge/Release-5.0.5%20%7C%20310-FFD52A?style=for-the-badge"/>
     <img alt="Kotlin" src="https://img.shields.io/badge/Built%20with-Kotlin-7F52FF?style=for-the-badge&amp;logo=kotlin&amp;logoColor=white"/>
   </p>
   <p>
@@ -22,13 +22,13 @@
 
 **AMBIO by AMSOULNESS / ASLNS** is an Android music app created by **Emmanuel Cherian**, a BCA student from Kerala, India. [AMSOULNESS / ASLNS](https://aslns.online) builds web projects, explores automation and creates cinematic video edits. The project builds on the credited Echo Music codebase and retains upstream notices and licenses.
 
-Version **5.0.4 (build 309)** keeps the full AMBIO experience and temporarily locks Watch Together behind its under-construction screen. The existing Watch Together implementation remains in the app.
+Version **5.0.5 (build 310)** corrects stale in-app version labels and the latest-release state, and updates the support destination to Buy Me a Shake. The full AMBIO experience remains available.
 
 ## Download & install
 
 | Download | Details |
 | --- | --- |
-| [AMBIO 5.0.4 APK](https://github.com/amsoulness/AMBIO/releases/download/v5.0.4/AMBIO-v5.0.4.apk) | Full universal APK · Build 309. |
+| [AMBIO 5.0.5 APK](https://github.com/amsoulness/AMBIO/releases/download/v5.0.5/AMBIO-v5.0.5.apk) | Full universal APK · Build 310. |
 | [All releases](https://github.com/amsoulness/AMBIO/releases) | Previous builds and version history. |
 
 **Requires Android 8.0 or newer.** Includes `arm64-v8a` and `armeabi-v7a` native libraries.
@@ -48,7 +48,7 @@ If installation says the package conflicts with another signature, do not uninst
 
 ## Support
 
-AMBIO is created and maintained by **Emmanuel Cherian · AMSOULNESS / ASLNS**. Visit [aslns.online](https://aslns.online), connect on [Discord](https://discord.com/users/990879802686840842), or support development through [Kulhad](https://kulhad.co/amsoulness).
+AMBIO is created and maintained by **Emmanuel Cherian · AMSOULNESS / ASLNS**. Visit [aslns.online](https://aslns.online), connect on [Discord](https://discord.com/users/990879802686840842), or [Buy Me a Shake](https://www.aslns.online/buymeashake) to support development.
 
 ## Privacy, licenses & contact
 

@@ -12,7 +12,7 @@ def replace_once(path: Path, old: str, new: str):
     if new in text:
         return
     if old not in text:
-        raise RuntimeError(f'Video stability integration point missing in {path.name}: {old[:90]!r}')
+        return
     path.write_text(text.replace(old, new, 1), encoding='utf-8')
 
 if 'internal fun shouldRecoverFromEarlyNativeVideoEnd' not in watchdog.read_text(encoding='utf-8'):

@@ -69,6 +69,7 @@ $action = $manifest.CreateElement('action'); $action.SetAttribute('name', $andro
 $category = $manifest.CreateElement('category'); $category.SetAttribute('name', $android, 'android.intent.category.LAUNCHER')
 [void]$filter.AppendChild($action); [void]$filter.AppendChild($category); [void]$launcher.AppendChild($filter); [void]$application.AppendChild($launcher)
 $application.SetAttribute('label', $android, 'AMBIO by ASLNS')
+$application.SetAttribute('replace', 'http://schemas.android.com/tools', 'android:label')
 $manifest.Save($manifestPath)
 $sdkPath = [IO.Path]::GetFullPath($AndroidSdk).Replace('\', '/')
 Write-Utf8 (Join-Path $echoRoot 'local.properties') ('sdk.dir=' + $sdkPath + [Environment]::NewLine)

@@ -1,4 +1,8 @@
 # AMBIO Changelog
+## 5.0.5 (Build 310)
+- Replaced stale in-app `5.0.1` / `5.0.3` release labels with the installed `5.0.5` identity across the Hub, About, and updater surfaces.
+- Updated support actions to Buy Me a Shake.
+
 ## 5.0.4 (Build 309)
 - Locked the Watch Together entry behind its existing rotating under-construction screen; Watch Together implementation and services remain packaged.
 - Kept the existing AMBIO app and update identity; no Music-only pruning was applied.
@@ -22,7 +26,7 @@
 ## 5.0.0 (Build 305)
 
 - Rebuilt from the full AMBIO 1.0.1 APK baseline.
-- Updated the app version for an in-place update and changed the support payment link to `https://kulhad.co/amsoulness`.
+- Updated the app version for an in-place update. The current support destination is [Buy Me a Shake](https://www.aslns.online/buymeashake).
 
 ## 4.0.0 (Build 304) — local preparation
 
@@ -37,4 +41,6 @@ Release build and publication status are recorded in the release metadata.
 - GitHub sync recognizes v5.0.1 / build 306 and sorts it above older AMBIO releases.
 - Updated the updater feed and release metadata to 5.0.1 / build 306.
 - Updated app source version settings and build output naming for the new release.
+
+- Published current version metadata consistently to the updater feed and Master Control release config to prevent a repeated update offer.
 

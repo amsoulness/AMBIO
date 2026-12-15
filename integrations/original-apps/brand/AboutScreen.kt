@@ -45,7 +45,7 @@ fun AboutScreen(navController: NavController, scrollBehavior: TopAppBarScrollBeh
       Text("${installed.name} · Build ${installed.code}", style = MaterialTheme.typography.bodySmall)
       Text("Music, lyrics, and listening experiences—together.")
       Button(onClick = { uri.openUri("https://github.com/amsoulness/AMBIO") }, modifier = Modifier.fillMaxWidth()) { Text("AMBIO on GitHub") }
-      Button(onClick = { com.music.echo.BugReporter.coffee(context) }, modifier = Modifier.fillMaxWidth()) { Text("Support AMBIO · Buy Me a Coffee") }
+      Button(onClick = { com.music.echo.BugReporter.shake(context) }, modifier = Modifier.fillMaxWidth()) { Text("Support AMBIO · Buy Me a Shake") }
       OutlinedButton(onClick = { com.music.echo.BugReporter.open(context,"About") }, modifier = Modifier.fillMaxWidth()) { Text("Report a bug") }
       OutlinedButton(onClick = { uri.openUri("https://github.com/amsoulness") }, modifier = Modifier.fillMaxWidth()) { Text("Aslns · GitHub profile") }
       OutlinedButton(onClick = {

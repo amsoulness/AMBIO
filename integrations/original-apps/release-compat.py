@@ -1,12 +1,15 @@
 """Keep the generated Android release overlay aligned with current upstream APIs."""
 from pathlib import Path
 import re
+import shutil
 
 root = Path(__file__).resolve().parents[2]
 echo = root / '.ambient-build/echo'
 
 def edit(relative, transform):
     path = echo / relative
+    if not path.is_file():
+        return
     text = path.read_text(encoding='utf-8')
     updated = transform(text)
     if updated != text:
@@ -44,7 +47,10 @@ def updater_models(text):
     )
     return text
 
-edit('app/src/main/kotlin/com/music/echo/ui/musicdesign/AmbioVersionComparator.kt', updater_models)
+comparator = echo / 'app/src/main/kotlin/echo/music/iad1tya/ui/musicdesign/AmbioVersionComparator.kt'
+comparator.parent.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(root / 'integrations/music-final/AmbioVersionComparator.kt', comparator)
+edit('app/src/main/kotlin/echo/music/iad1tya/ui/musicdesign/AmbioVersionComparator.kt', updater_models)
 
 def service(text):
     text = text.replace('      ambientNotification.lyricLine=line\n', '')

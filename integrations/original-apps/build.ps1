@@ -59,6 +59,8 @@ try {
     & python (Join-Path $PSScriptRoot 'video-stability.py')
     if ($LASTEXITCODE -ne 0) { throw 'Native video stall recovery integration failed.' }
     & python (Join-Path $PSScriptRoot 'preview-version.py')
+    & python (Join-Path $PSScriptRoot 'version-identity.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Installed-package version identity integration failed.' }
     & python (Join-Path $PSScriptRoot 'music-prune.py')
     if ($LASTEXITCODE -ne 0) { throw 'Music package pruning failed.' }
     & '.\.ambient-build\echo\gradlew.bat' -p '.ambient-build/echo' :app:ambientVerifyUiCompatibility :app:testUniversalFossDebugUnitTest :app:assembleUniversalFossRelease --console=plain
@@ -81,7 +83,7 @@ try {
     }
     if ($OutputDirectory) {
         New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
-        $destination = Join-Path $OutputDirectory 'AMBIO-v5.0.1.apk'
+        $destination = Join-Path $OutputDirectory 'AMBIO-v5.0.5.apk'
         Copy-Item -LiteralPath $apk.FullName -Destination $destination -Force
         (Get-FileHash $destination -Algorithm SHA256).Hash | Set-Content ($destination + '.sha256')
     }

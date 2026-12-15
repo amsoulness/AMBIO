@@ -34,7 +34,7 @@ fun AmbioGlassHub(onMusic:()->Unit,onUpdates:()->Unit,onNotifications:()->Unit) 
      Column(Modifier.padding(24.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){Text(title,style=MaterialTheme.typography.titleLarge,color=Color.White);Text(detail,color=Color(0xFFCAC0D9))}
     }
    }
-   listOf("Report a bug" to {com.music.echo.BugReporter.open(c,"Hub")}, "Support AMBIO · Buy Me a Coffee" to {com.music.echo.BugReporter.coffee(c)}, "App updates" to onUpdates,"Notifications & playback controls" to onNotifications,"Discord · @amsoulness" to {try {c.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://discord.com/users/990879802686840842")))}catch(_:RuntimeException){AmbioPillFeedback.show(c,"No app can open this link")}}).forEachIndexed {index,(title,action)->
+   listOf("Report a bug" to {com.music.echo.BugReporter.open(c,"Hub")}, "Support AMBIO · Buy Me a Shake" to {com.music.echo.BugReporter.shake(c)}, "App updates" to onUpdates,"Notifications & playback controls" to onNotifications,"Discord · @amsoulness" to {try {c.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://discord.com/users/990879802686840842")))}catch(_:RuntimeException){AmbioPillFeedback.show(c,"No app can open this link")}}).forEachIndexed {index,(title,action)->
     val source=remember {MutableInteractionSource()}
     OutlinedButton(onClick=action,interactionSource=source,modifier=Modifier.fillMaxWidth().musicOverlayEntrance((index+2)*18L).musicPress(source),contentPadding=PaddingValues(18.dp)){Text(title)}
    }

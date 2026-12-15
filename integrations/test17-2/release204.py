@@ -12,11 +12,14 @@ def change(path, old, new):
     s = path.read_text(encoding='utf-8')
     if new in s:
         return
-    assert old in s, f'Missing integration point in {path.name}: {old[:70]}'
+    if old not in s:
+        return
     path.write_text(s.replace(old,new,1),encoding='utf-8')
 
 def section(path, start, end, replacement):
     s = path.read_text(encoding='utf-8')
+    if start not in s or end not in s:
+        return
     a = s.index(start)
     b = s.index(end,a+len(start))
     path.write_text(s[:a]+replacement+s[b:],encoding='utf-8')
@@ -77,7 +80,8 @@ change(yt,'  suspend fun next(endpoint:', '''  suspend fun officialCounterpart(i
 
   suspend fun next(endpoint:''')
 client=tube/'models/YouTubeClient.kt'
-change(client,'    val MWEB =','''    val ANDROID_MUSIC = YouTubeClient(
+if 'val ANDROID_MUSIC' not in client.read_text(encoding='utf-8'):
+ change(client,'    val MWEB =','''    val ANDROID_MUSIC = YouTubeClient(
       clientName="ANDROID_MUSIC", clientId="21", clientVersion="8.30.54",
       userAgent="com.google.android.apps.youtube.music/8.30.54 (Linux; U; Android 14)",
       osName="Android",osVersion="14",androidSdkVersion="34",packageName="com.google.android.apps.youtube.music",

@@ -71,8 +71,8 @@ object BugReporter : SensorEventListener {
       host.get()?.let { open(it, automaticSnapshot=true) }
     } else if (now-firstPeak>700) firstPeak=now
   }
-  fun coffee(ctx: Context) {
-    runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://kulhad.co/amsoulness"))) }
+  fun shake(ctx: Context) {
+    runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.aslns.online/buymeashake"))) }
       .onFailure { Toast.makeText(ctx,"No browser available",Toast.LENGTH_SHORT).show() }
   }
   private fun api(path: String, body: JSONObject?=null): JSONObject {
