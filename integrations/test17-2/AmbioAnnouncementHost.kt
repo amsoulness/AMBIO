@@ -52,6 +52,8 @@ fun AmbioAnnouncementHost() {
     }
   }
   val required = config?.optInt("minimumVersionCode", 0) ?: 0
+  val targetApplicationId = config?.optString("targetApplicationId").orEmpty()
+  val freshInstallRequired = requiresFreshInstall(context.packageName, targetApplicationId)
   val recommended = config?.optInt("recommendedVersionCode", 0) ?: 0
   val maintenanceTargets = config?.optJSONArray("maintenanceVersionCodes")
   val maintenance = config?.optBoolean("maintenance") == true &&
@@ -62,7 +64,7 @@ fun AmbioAnnouncementHost() {
   }.orEmpty()
   val blocked = installed.code in blockedVersions
   val retired = requiresUpdateLock(installed.code, required, blockedVersions)
-  val hardBlock = retired && (blocked || forceMode == "hard")
+  val hardBlock = freshInstallRequired || (retired && (blocked || forceMode == "hard"))
   val lockScreen = maintenance || hardBlock
   val playerConnection = LocalPlayerConnection.current
   BackHandler(enabled = lockScreen) { }
@@ -70,11 +72,12 @@ fun AmbioAnnouncementHost() {
   val updateUrl = config?.optString("updateUrl")?.takeIf { it.startsWith("https://") }
     ?: "https://github.com/amsoulness/AMBIO/releases"
   val item = when {
-    retired -> JSONObject().put("id", "required-update-$required-${installed.code}")
+    freshInstallRequired || retired -> JSONObject().put("id", "required-update-$required-${installed.code}")
       .put("title", "Update Required · അപ്‌ഡേറ്റ് ആവശ്യമാണ്")
       .put("body", config?.optString("shutdownMessage")?.takeIf { it.isNotBlank() }
-        ?: "This version of AMBIO is no longer supported. Please update to the latest build to continue using the app.\nAMBIO-യുടെ ഈ പതിപ്പ് ഇപ്പോൾ പിന്തുണയ്ക്കുന്നില്ല. ആപ്പ് തുടർന്നും ഉപയോഗിക്കാൻ പുതിയ അപ്‌ഡേറ്റ് ഇൻസ്റ്റാൾ ചെയ്യുക.")
-      .put("severity", "Update").put("url", updateUrl).put("actionLabel", "Update AMBIO")
+        ?: "This version of AMBIO is no longer supported. Install the new AMBIO Music app to continue.\nAMBIO-യുടെ ഈ പതിപ്പ് പിന്തുണയ്ക്കുന്നില്ല. തുടരാൻ പുതിയ AMBIO Music ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക.")
+      .put("severity", if (freshInstallRequired) "Critical" else "Update").put("url", updateUrl)
+      .put("actionLabel", if (freshInstallRequired) "Get AMBIO Music" else "Update AMBIO")
       .put("version", config?.optString("targetVersion", "").orEmpty()).put("dismissible", !hardBlock)
     maintenance -> JSONObject().put("id", "remote-maintenance-${config?.optInt("revision", 0)}")
       .put("title", config?.optString("maintenanceHeadline")?.takeIf { it.isNotBlank() } ?: "Under Maintenance · അറ്റകുറ്റപ്പണി നടക്കുന്നു")
@@ -173,3 +176,6 @@ fun AmbioAnnouncementHost() {
     }
   }
 }
+
+internal fun requiresFreshInstall(currentApplicationId: String, targetApplicationId: String): Boolean =
+  targetApplicationId.isNotBlank() && currentApplicationId != targetApplicationId

@@ -12,6 +12,14 @@ class OriginalityTest {
     SongItem(id,title,listOf(Artist(artist,null)),duration=time,thumbnail=id,
       musicVideoType=if(video) "MUSIC_VIDEO_TYPE_OMV" else "MUSIC_VIDEO_TYPE_ATV"), "Catalog")
 
+  @Test fun movieCreditIsRemovedFromSearchNameButNotFromVisibleTrackMetadata() {
+    assertEquals("Gehra Hua", Originality.cleanTitle("Gehra Hua (From \"Dhurandhar\")"))
+    val official = song("official", "Gehra Hua", "Shashwat Sachdev", 231, true)
+    val ranked = Originality.rank(Originality.cleanTitle("Gehra Hua (From \"Dhurandhar\")"),
+      "Shashwat Sachdev", 231, true, listOf(official))
+    assertTrue(ranked.single().verified)
+  }
+
   @Test fun originalsKeepTheirIdentityAcrossSearchProviders() {
     for ((title,artist) in listOf("Jhol" to "Maanu", "Finding Her" to "Kushagra", "Superman (feat. Dina Rae)" to "Eminem")) {
       for(video in listOf(true,false)) {

@@ -520,29 +520,6 @@ class AmbientInstallResultReceiver:BroadcastReceiver() {
   }
 }
 
-// Proposed updater-only helper. Requires explicit approval to unlock this file.
-private fun liveAmbioRelease(context:Context): JSONObject {
-  val connection=URL("https://api.github.com/repos/amsoulness/AMBIO/releases?per_page=20").openConnection() as HttpURLConnection
-  connection.connectTimeout=15000;connection.readTimeout=20000;connection.useCaches=false
-  connection.setRequestProperty("Cache-Control","no-cache")
-  connection.setRequestProperty("Accept","application/vnd.github+json")
-  connection.setRequestProperty("User-Agent","AMBIO/${context.installedAppVersion().name}")
-  val releases=try {
-    check(connection.responseCode==200) { "GitHub HTTP ${connection.responseCode}; retry or open GitHub Releases" }
-    org.json.JSONArray(connection.inputStream.bufferedReader().use {it.readText()})
-  } finally {connection.disconnect()}
-  val candidates=(0 until releases.length()).mapNotNull {i->
-    val release=releases.getJSONObject(i)
-    val version=release.optString("tag_name")
-    val comparator=echo.music.iad1tya.ui.musicdesign.AmbioVersionComparator
-    if(release.optBoolean("draft")||!comparator.valid(version)||(!comparator.isPrerelease(context.installedAppVersion().name)&&!context.getSharedPreferences("ambio.music.notices",0).getBoolean("prereleases",false)&&(release.optBoolean("prerelease")||comparator.isPrerelease(version))))return@mapNotNull null
-    val assets=release.optJSONArray("assets")?:return@mapNotNull null
-    val apk=(0 until assets.length()).map {assets.getJSONObject(it)}.firstOrNull {
-      it.optString("name").endsWith(".apk",true)&&it.optString("state")=="uploaded"&&it.optLong("size")>0&&it.optString("browser_download_url").startsWith("https://github.com/amsoulness/AMBIO/releases/download/")
-    }?:return@mapNotNull null
-    val code=Regex("""(?im)^versionCode\s*:\s*(\d+)""").find(release.optString("body"))?.groupValues?.get(1)?.toLongOrNull()
-    JSONObject().put("versionName",version.removePrefix("v").removePrefix("V")).put("versionCode",code?:0).put("downloadUrl",apk.getString("browser_download_url")).put("size",apk.getLong("size")).put("sha256",apk.optString("digest").removePrefix("sha256:")).put("changelog",release.optString("body"))
-  }
-  return candidates.maxWithOrNull {a,b->echo.music.iad1tya.ui.musicdesign.AmbioVersionComparator.compare(a.getString("versionName"),b.getString("versionName"),a.optLong("versionCode").takeIf {it>0},b.optLong("versionCode").takeIf {it>0})}?:error("No eligible APK release found")
-}
+private fun liveAmbioRelease(context:Context): JSONObject =
+  echo.music.iad1tya.ui.musicdesign.AmbioReleaseSource.latest(context)
 private fun ambioReleaseComparison(info:JSONObject,current:com.music.echo.InstalledAppVersion)=echo.music.iad1tya.ui.musicdesign.AmbioVersionComparator.compare(info.getString("versionName"),current.name,info.optLong("versionCode").takeIf {it>0},current.code.toLong())

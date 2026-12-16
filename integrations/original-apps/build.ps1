@@ -1,12 +1,30 @@
-param([string]$AndroidSdk = $env:ANDROID_HOME, [string]$OutputDirectory)
+param(
+    [string]$AndroidSdk = $env:ANDROID_HOME,
+    [string]$OutputDirectory,
+    [string]$MasterApiUrl = 'https://ambio-master-control-v1.vercel.app',
+    [string]$ApplicationId = 'com.aslns.ambio.music',
+    [string]$VersionName = '1.0.0',
+    [int]$VersionCode = 1,
+    [string]$SigningKeyStore = $env:AMBIO_SIGNING_KEYSTORE
+)
 $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 if (-not $AndroidSdk) { throw 'Set ANDROID_HOME or pass -AndroidSdk.' }
 $env:ANDROID_HOME = [IO.Path]::GetFullPath($AndroidSdk)
-& (Join-Path $PSScriptRoot 'prepare.ps1') -AndroidSdk $env:ANDROID_HOME
+& (Join-Path $PSScriptRoot 'prepare.ps1') -AndroidSdk $env:ANDROID_HOME -ApplicationId $ApplicationId -VersionName $VersionName -VersionCode $VersionCode
 if ($LASTEXITCODE -ne 0) { throw 'Source preparation failed.' }
 Push-Location $root
 try {
+    $env:AMBIO_VERSION_NAME = $VersionName
+    $env:AMBIO_VERSION_CODE = "$VersionCode"
+    $env:AMBIO_APPLICATION_ID = $ApplicationId
+    if ($SigningKeyStore) {
+        if (-not (Test-Path -LiteralPath $SigningKeyStore -PathType Leaf)) { throw 'The configured AMBIO signing keystore does not exist.' }
+        Copy-Item -LiteralPath $SigningKeyStore -Destination '.ambient-build/echo/keystore.jks' -Force
+        foreach ($name in @('STORE_PASSWORD','KEY_ALIAS','KEY_PASSWORD')) {
+            if (-not [Environment]::GetEnvironmentVariable($name)) { throw "Set $name in the current process before building a fresh-signed release." }
+        }
+    }
     & python (Join-Path $PSScriptRoot 'branding.py')
     if ($LASTEXITCODE -ne 0) { throw 'Ambient branding failed.' }
     & python (Join-Path $PSScriptRoot 'align-ui.py')
@@ -56,14 +74,29 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Release compatibility integration failed.' }
     & python (Join-Path $root 'integrations/test17-2/release204.py')
     if ($LASTEXITCODE -ne 0) { throw 'Music video recovery integration failed.' }
+    & python (Join-Path $root 'integrations/music-ui/apply.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Music UI integration failed.' }
+    & python (Join-Path $root 'integrations/music-final/apply.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Music feature integration failed.' }
+    foreach ($name in @('ManualSourcePicker.kt','ManualSourcePickerTest.kt')) {
+        $destination = if ($name.EndsWith('Test.kt')) { '.ambient-build/echo/app/src/test/kotlin/echo/music/iad1tya/ui/musicdesign' } else { '.ambient-build/echo/app/src/main/kotlin/echo/music/iad1tya/ui/musicdesign' }
+        New-Item -ItemType Directory -Path $destination -Force | Out-Null
+        Copy-Item -LiteralPath (Join-Path $root ('integrations/test17-2/' + $name)) -Destination $destination -Force
+    }
+    $serverTest = '.ambient-build/echo/app/src/test/kotlin/echo/music/iad1tya/listentogether/ListenTogetherServersTest.kt'
+    $serverTestText = [IO.File]::ReadAllText($serverTest)
+    $serverTestText = $serverTestText.Replace('"wss://metroserverx.meowery.eu/ws"', 'ListenTogetherServers.FALLBACK_SERVERS.first().url')
+    [IO.File]::WriteAllText($serverTest, $serverTestText, [Text.UTF8Encoding]::new($false))
     & python (Join-Path $PSScriptRoot 'video-stability.py')
     if ($LASTEXITCODE -ne 0) { throw 'Native video stall recovery integration failed.' }
     & python (Join-Path $PSScriptRoot 'preview-version.py')
     & python (Join-Path $PSScriptRoot 'version-identity.py')
     if ($LASTEXITCODE -ne 0) { throw 'Installed-package version identity integration failed.' }
+    Remove-Item -LiteralPath '.ambient-build/echo/app/src/main/kotlin/com/music/echo/ui/screens/settings/AboutScreen.kt' -Force -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath '.ambient-build/echo/app/src/main/kotlin/com/music/echo/ui/musicdesign' -Recurse -Force -ErrorAction SilentlyContinue
     & python (Join-Path $PSScriptRoot 'music-prune.py')
     if ($LASTEXITCODE -ne 0) { throw 'Music package pruning failed.' }
-    & '.\.ambient-build\echo\gradlew.bat' -p '.ambient-build/echo' :app:ambientVerifyUiCompatibility :app:testUniversalFossDebugUnitTest :app:assembleUniversalFossRelease --console=plain
+    & '.\.ambient-build\echo\gradlew.bat' -p '.ambient-build/echo' "-PAMBIO_MASTER_API_URL=$MasterApiUrl" :app:ambientVerifyUiCompatibility :app:testUniversalFossDebugUnitTest :app:assembleUniversalFossRelease --console=plain
     if ($LASTEXITCODE -ne 0) { throw 'Combined Android build failed.' }
     $apk = Get-ChildItem '.ambient-build/echo/app/build/outputs/apk' -Filter '*.apk' -Recurse |
         Where-Object FullName -Match 'universal.*foss.*release' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
@@ -83,9 +116,11 @@ try {
     }
     if ($OutputDirectory) {
         New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
-        $destination = Join-Path $OutputDirectory 'AMBIO-v5.0.5.apk'
+        $versionMatch = [regex]::Match([IO.File]::ReadAllText((Join-Path $root '.ambient-build/echo/app/build.gradle.kts')), 'versionName\s*=\s*"([^"]+)"')
+        if (-not $versionMatch.Success) { throw 'Could not read the configured AMBIO version name.' }
+        $destination = Join-Path $OutputDirectory ('AMBIO-v' + $versionMatch.Groups[1].Value + '.apk')
         Copy-Item -LiteralPath $apk.FullName -Destination $destination -Force
         (Get-FileHash $destination -Algorithm SHA256).Hash | Set-Content ($destination + '.sha256')
     }
-    Write-Output "Built AMBIO Music-only APK: $($apk.FullName)"
+    Write-Output "Built AMBIO APK: $($apk.FullName)"
 } finally { Pop-Location }

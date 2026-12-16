@@ -27,7 +27,7 @@ fun AmbioGlassHub(onMusic:()->Unit,onUpdates:()->Unit,onNotifications:()->Unit) 
    Text("AMBIO",style=MaterialTheme.typography.displayMedium,color=Color.White)
    Text("by Aslns",color=Color(0xFFE6C78A))
    Text("Make the moment yours.",style=MaterialTheme.typography.headlineSmall,color=Color.White)
-   Text("Your music. Your people. One place.",color=Color(0xFFCAC0D9))
+   Text("Your music. Your way.",color=Color(0xFFCAC0D9))
    listOf(Triple("Music","Find your sound. Keep it playing.",onMusic)).forEachIndexed {index,(title,detail,action)->
     val source=remember {MutableInteractionSource()}
     Surface(onClick=action,interactionSource=source,modifier=Modifier.fillMaxWidth().musicOverlayEntrance(index*18L).musicPress(source),shape=RoundedCornerShape(28.dp),color=Color.White.copy(alpha=.055f),border=BorderStroke(1.dp,Color.White.copy(alpha=.14f))) {

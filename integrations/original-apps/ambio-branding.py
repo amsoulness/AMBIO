@@ -26,16 +26,14 @@ user_id=contact.get('discordUserId')
 if user_id:
  assert re.fullmatch(r"\d{17,20}",user_id), 'Discord profile requires a numeric user ID'
  url='https://discord.com/users/'+user_id
- p=echo/'app/src/main/kotlin/com/music/echo/ui/screens/settings/AboutScreen.kt'
- s=p.read_text(encoding='utf-8')
- if url not in s:
-  anchor='      OutlinedButton(onClick = { uri.openUri("https://github.com/amsoulness/AMBIO/releases") }'
-  assert anchor in s
-  s=s.replace(anchor,'      OutlinedButton(onClick = { uri.openUri("'+url+'") }, modifier = Modifier.fillMaxWidth()) { Text("Discord · @amsoulness") }\n'+anchor)
- p.write_text(s,encoding='utf-8')
- p=echo/'app/src/main/kotlin/com/music/echo/ui/screens/WelcomeDialog.kt'
- s=p.read_text(encoding='utf-8').replace('Text("Discord: @amsoulness", style = MaterialTheme.typography.bodyMedium)', 'TextButton(onClick = { uri.openUri("'+url+'") }) { Text("Discord · @amsoulness") }')
- p.write_text(s,encoding='utf-8')
+ p=echo/'app/src/main/kotlin/echo/music/iad1tya/ui/screens/settings/AboutScreen.kt'
+ if p.exists():
+  s=p.read_text(encoding='utf-8')
+  if url not in s:
+   anchor='      Button(onClick = { uri.openUri("https://github.com/amsoulness/AMBIO/releases") }'
+   if anchor in s:
+    s=s.replace(anchor,'      OutlinedButton(onClick = { uri.openUri("'+url+'") }, modifier = Modifier.fillMaxWidth()) { Text("Discord · @amsoulness") }\n'+anchor)
+    p.write_text(s,encoding='utf-8')
  p=echo/'app/src/main/kotlin/com/aslns/ambientnoise/CombinedLauncherActivity.kt'
  s=p.read_text(encoding='utf-8')
  if url not in s:
@@ -43,4 +41,4 @@ if user_id:
   if anchor in s:
    s=s.replace(anchor,'        utility("Discord · @amsoulness") { startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("'+url+'"))) }\n'+anchor)
    p.write_text(s,encoding='utf-8')
- print('Discord profile linked in the Music welcome/About and Hub screens.')
+ print('Discord profile linked in the Music About and Hub screens.')

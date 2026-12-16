@@ -20,4 +20,10 @@ class InstalledAppVersionTest {
     assertTrue(requiresUpdateLock(301,306,setOf(301,302,305)))
     assertTrue(requiresUpdateLock(310,306,setOf(310)))
   }
+
+  @Test fun newPackageRequiresFreshInstallInsteadOfInPlaceUpdate() {
+    assertTrue(requiresFreshInstall("com.aslns.ambientnoise", "com.aslns.ambio.music"))
+    assertFalse(requiresFreshInstall("com.aslns.ambio.music", "com.aslns.ambio.music"))
+    assertFalse(requiresFreshInstall("com.aslns.ambientnoise", ""))
+  }
 }

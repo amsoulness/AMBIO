@@ -36,4 +36,8 @@ class ManualSourcePickerTest {
     assertEquals("Cover / Alt", manualSourceBadge(candidate("MUSIC_VIDEO_TYPE_UGC")))
     assertEquals("YouTube Music", manualSourceBadge(candidate(null)))
   }
+
+  @Test fun searchNameDropsFilmCreditAndKeepsTheSongTitle() {
+    assertEquals("Gehra Hua", echo.music.iad1tya.podcast.Originality.cleanTitle("Gehra Hua (From \"Dhurandhar\")"))
+  }
 }

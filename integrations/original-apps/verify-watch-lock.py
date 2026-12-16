@@ -19,10 +19,10 @@ hub = root / "smali_classes2/com/google/common/base/Suppliers.smali"
 require(head_office.is_file() and hub.is_file(), "Expected AMBIO lock classes were not found")
 
 publisher = head_office.read_text(encoding="utf-8")
-require('"/api/control-config?versionCode=312&versionName=5.0.7"' in publisher,
+require('"/api/control-config?versionCode=313&versionName=5.0.8"' in publisher,
         "Control-config request still reports a stale installed build")
-require('const-string v5, "5.0.7"' in publisher and "0x138" in publisher,
-        "Telemetry identity is not 5.0.7 / build 312")
+require('const-string v5, "5.0.8"' in publisher and "0x139" in publisher,
+        "Telemetry identity is not 5.0.8 / build 313")
 key = 'const-string/jumbo v2, "watchTogetherEnabled"'
 start = publisher.find(key)
 end = publisher.find("SharedPreferences$Editor;->putBoolean", start)
@@ -48,23 +48,23 @@ require(
 require("Watch Together is under construction" in hub_text, "Locked-entry message is missing")
 
 manifest = (root / "AndroidManifest.xml").read_text(encoding="utf-8")
-require('android:versionCode="312"' in manifest and 'android:versionName="5.0.7"' in manifest,
+require('android:versionCode="313"' in manifest and 'android:versionName="5.0.8"' in manifest,
         "Manifest still installs as the previous build")
 require('android:name="app.SyncplayActivity"' in manifest, "Watch Together activity was removed")
 require('android:name="app.server.SyncplayServerService"' in manifest, "Watch Together service was removed")
 
 metadata = (root / "apktool.yml").read_text(encoding="utf-8")
-require("versionCode: 312" in metadata and "versionName: 5.0.7" in metadata, "Release identity is incorrect")
+require("versionCode: 313" in metadata and "versionName: 5.0.8" in metadata, "Release identity is incorrect")
 
 updater = (root / "smali/com/aslns/ambientnoise/AmbientUpdateActivity.smali").read_text(encoding="utf-8")
-require(r'"You\'re up to date (5.0.7)"' in updater, "Updater status still carries a stale version label")
-require('"5.0.7"' in updater, "Updater does not use the current app version")
-require('"5.0.7 \\u00b7 Build 312"' in updater, "Updater build label is stale")
+require(r'"You\'re up to date (5.0.8)"' in updater, "Updater status still carries a stale version label")
+require('"5.0.8"' in updater, "Updater does not use the current app version")
+require('"5.0.8 \\u00b7 Build 313"' in updater, "Updater build label is stale")
 require("5.0.3" not in updater and "5.0.1" not in updater, "Old version labels remain in updater bytecode")
 hub_updater = (root / "smali_classes2/dagger/internal/Preconditions.smali").read_text(encoding="utf-8")
-require('const-wide/16 v1, 0x138' in hub_updater, "Hub update comparator still uses an older build code")
+require('const-wide/16 v1, 0x139' in hub_updater, "Hub update comparator still uses an older build code")
 release_comparator = (root / "smali_classes2/com/music/innertube/models/YTItemKt.smali").read_text(encoding="utf-8")
-require('const-wide/16 v1, 0x138' in release_comparator, "Update card still compares against an older build code")
+require('const-wide/16 v1, 0x139' in release_comparator, "Update card still compares against an older build code")
 
 reporter = (root / "smali/com/music/echo/BugReporter.smali").read_text(encoding="utf-8")
 settings = (root / "smali_classes2/com/google/common/primitives/Longs.smali").read_text(encoding="utf-8")
@@ -73,4 +73,4 @@ require("https://www.aslns.online/buymeashake" in reporter and "kulhad.co" not i
 require("Buy Me a Shake" in settings and "Buy Me a Coffee" not in settings,
         "Settings still display the old support label")
 
-print("Build 312 identity, live updater request, persisted/live Watch Together gates, updater labels, and support destination verified.")
+print("Build 313 identity, live updater request, persisted/live Watch Together gates, updater labels, and support destination verified.")

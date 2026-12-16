@@ -144,7 +144,7 @@ internal object MusicSources {
     ))
 
   internal val clients = with(com.music.innertube.models.YouTubeClient) {
-    listOf(WEB_REMIX,ANDROID_VR_NO_AUTH,ANDROID_MUSIC,IOS,TVHTML5_SIMPLY_EMBEDDED_PLAYER,MWEB)
+    listOf(WEB_REMIX,ANDROID_VR_NO_AUTH,ANDROID_MUSIC,IOS,TVHTML5_SIMPLY_EMBEDDED_PLAYER)
   }
 
   private suspend fun directAudio(id:String,maxKbps:Int):InnerTubeXResolver.Extracted? {

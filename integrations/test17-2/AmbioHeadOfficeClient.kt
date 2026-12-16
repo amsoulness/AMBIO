@@ -145,7 +145,7 @@ object AmbioHeadOfficeClient : Application.ActivityLifecycleCallbacks {
     if (baseUrl().isBlank()) return
     runCatching {
       val installed = context.installedAppVersion()
-      val json = request("/api/control-config?versionCode=${installed.code}&versionName=${java.net.URLEncoder.encode(installed.name, "UTF-8")}")
+      val json = request("/api/control-config?applicationId=${java.net.URLEncoder.encode(context.packageName, "UTF-8")}&versionCode=${installed.code}&versionName=${java.net.URLEncoder.encode(installed.name, "UTF-8")}")
       JSONObject(json).let { value ->
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("public_config", value.toString()).apply()
         _remoteConfig.value = value

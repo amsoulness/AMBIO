@@ -176,10 +176,9 @@ if 'mochyQualityLabel' not in s:
 
  p.write_text(s,encoding='utf-8')
 
-p=echo/'app/src/main/kotlin/com/music/echo/ui/screens/settings/AboutScreen.kt';s=p.read_text(encoding='utf-8')
-
-if 'Lyrics ranking adapted from Mochy' not in s:
-
- s=s.replace('      HorizontalDivider()', '      Text("Lyrics ranking adapted from Mochy Music by realidkroo (GPL-3.0).", style = MaterialTheme.typography.bodySmall)\n      TextButton(onClick = { uri.openUri("https://github.com/realidkroo/Mochy-Music") }) { Text("Mochy Music · source credits") }\n      HorizontalDivider()')
-
- p.write_text(s,encoding='utf-8')
+p=echo/'app/src/main/kotlin/echo/music/iad1tya/ui/screens/settings/AboutScreen.kt'
+if p.exists():
+ s=p.read_text(encoding='utf-8')
+ if 'Lyrics ranking adapted from Mochy' not in s:
+  s=s.replace('      HorizontalDivider()', '      Text("Lyrics ranking adapted from Mochy Music by realidkroo (GPL-3.0).", style = MaterialTheme.typography.bodySmall)\n      TextButton(onClick = { uri.openUri("https://github.com/realidkroo/Mochy-Music") }) { Text("Mochy Music · source credits") }\n      HorizontalDivider()')
+  p.write_text(s,encoding='utf-8')

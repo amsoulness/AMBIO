@@ -26,8 +26,6 @@ def copy(source, target):
         shutil.copyfile(source, target)
 
 screens = echo / 'app/src/main/kotlin/com/music/echo/ui/screens'
-copy(brand / 'WelcomeDialog.kt', screens / 'WelcomeDialog.kt')
-copy(brand / 'AboutScreen.kt', screens / 'settings/AboutScreen.kt')
 copy(brand / 'UpdateSettings.kt', screens / 'settings/UpdateSettings.kt')
 copy(brand / 'AppIconSettingsScreen.kt', screens / 'settings/AppIconSettingsScreen.kt')
 copy(brand / 'CrashActivity.kt', screens / 'CrashActivity.kt')

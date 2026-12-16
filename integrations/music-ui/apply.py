@@ -2,8 +2,9 @@ from pathlib import Path
 import shutil
 root=Path(__file__).resolve().parents[2]
 base=root/'.ambient-build/echo/app/src/main/kotlin/com/music/echo'
+design=root/'.ambient-build/echo/app/src/main/kotlin/echo/music/iad1tya/ui/musicdesign'
 here=Path(__file__).parent
-out=base/'ui/musicdesign';out.mkdir(parents=True,exist_ok=True)
+out=design;out.mkdir(parents=True,exist_ok=True)
 for source in here.glob('Ambio*.kt'):shutil.copyfile(source,out/source.name)
 p=base/'ui/component/Dialog.kt';s=p.read_text(encoding='utf-8')
 if 'import echo.music.iad1tya.ui.musicdesign.musicOverlayEntrance' not in s:

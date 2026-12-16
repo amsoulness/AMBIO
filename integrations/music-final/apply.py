@@ -1,10 +1,16 @@
 from pathlib import Path
 import shutil,re
-root=Path(__file__).resolve().parents[2];here=Path(__file__).parent;echo=root/'.ambient-build/echo';base=echo/'app/src/main/kotlin/com/music/echo';design=base/'ui/musicdesign'
+root=Path(__file__).resolve().parents[2];here=Path(__file__).parent;echo=root/'.ambient-build/echo';base=echo/'app/src/main/kotlin/com/music/echo';design=echo/'app/src/main/kotlin/echo/music/iad1tya/ui/musicdesign'
+design.mkdir(parents=True,exist_ok=True)
 def edit(p,fn):
+ if not p.exists(): return
  s=p.read_text(encoding='utf-8');p.write_text(fn(s),encoding='utf-8')
-for name in ['MusicProviderManager','MusicAnime','MusicTransitions','MusicNotices','SafeVolumeRamp','AmbioVersionComparator','ListenGlass','AmbioAnimatedAnimeArt','AnimeMotionPolicy','AmbioGlassHub','ObsidianGlass','MusicMiniProgress']:
+for name in ['MusicProviderManager','MusicAnime','MusicTransitions','MusicNotices','SafeVolumeRamp','AmbioVersionComparator','AmbioReleaseSource','ListenGlass','AmbioAnimatedAnimeArt','AnimeMotionPolicy','AmbioGlassHub','ObsidianGlass','MusicMiniProgress']:
  shutil.copyfile(here/(name+'.kt'),design/(name+'.kt'))
+for name in ['AmbioCreatorHub','AmbioPillFeedback','ReleaseMetadata']:
+    source=here/(name+'.kt')
+    if source.exists(): shutil.copyfile(source,design/(name+'.kt'))
+edit(design/'ListenGlass.kt',lambda s:s.replace('StableMusicArtwork(artwork,title,false,Modifier.size(64.dp))','coil3.compose.AsyncImage(model=artwork,contentDescription=title,modifier=Modifier.size(64.dp),contentScale=androidx.compose.ui.layout.ContentScale.Crop)'))
 lyrics=echo/'lyrics/src/main/kotlin/echo/music/iad1tya/lyrics'
 for name in ['ProviderPolicy','MusicProviderPrefs','AlignedTranslation','GoogleTranslateEngine']:
  shutil.copyfile(here/(name+'.kt'),lyrics/(name+'.kt'))
@@ -189,8 +195,8 @@ p=base/'ui/screens/settings/PlayerSettings.kt'
 edit(p,lambda s:s.replace('rememberPreference(CrossfadeManualSkipKey, defaultValue = false)','rememberPreference(CrossfadeManualSkipKey, defaultValue = false)').replace('                      valueRange = 1f..15f,\n                      steps = 14,','                      valueRange = 1f..12f,\n                      steps = 10,'))
 # Real code copied to JVM regression tests, without changing any shared dependencies.
 tests=echo/'core/src/test/kotlin/echo/music/iad1tya/musicupgrade';tests.mkdir(parents=True,exist_ok=True)
-for source in [here/'AnimeMotionPolicy.kt',here/'AnimeMotionPolicyTest.kt',here/'AmbioVersionComparator.kt',here/'AmbioUpdaterTest.kt',here/'ProviderPolicy.kt',here/'AlignedTranslation.kt',here/'LyricSelectionCache.kt',here/'SafeVolumeRamp.kt',here/'MusicUpgradeRegressionTest.kt',root/'integrations/music-overlays/ArtworkRetention.kt']:
- shutil.copyfile(source,tests/source.name)
+for source in [here/'AnimeMotionPolicy.kt',here/'AnimeMotionPolicyTest.kt',here/'AmbioVersionComparator.kt',here/'AmbioUpdaterTest.kt',here/'AmbioReleaseSourceTest.kt',here/'ProviderPolicy.kt',here/'AlignedTranslation.kt',here/'LyricSelectionCache.kt',here/'SafeVolumeRamp.kt',here/'MusicUpgradeRegressionTest.kt',root/'integrations/music-overlays/ArtworkRetention.kt']:
+ if source.exists(): shutil.copyfile(source,tests/source.name)
 
 # Keep lyric translation rows at a fixed height between loading and the final fade.
 p=base/'ui/player/LyricsGlowLine.kt'

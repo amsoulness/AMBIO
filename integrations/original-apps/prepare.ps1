@@ -1,4 +1,9 @@
-param([string]$AndroidSdk = $env:ANDROID_HOME)
+param(
+    [string]$AndroidSdk = $env:ANDROID_HOME,
+    [string]$ApplicationId = 'com.aslns.ambio.music',
+    [string]$VersionName = '1.0.0',
+    [int]$VersionCode = 1
+)
 $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 if (-not $AndroidSdk) { throw 'Set ANDROID_HOME or pass -AndroidSdk.' }
@@ -8,29 +13,54 @@ $utf8 = [Text.UTF8Encoding]::new($false)
 function Write-Utf8([string]$path, [string]$content) { [IO.File]::WriteAllText($path, $content, $utf8) }
 function Replace-Exactly([string]$path, [string]$before, [string]$after) {
     $content = [IO.File]::ReadAllText($path).Replace("`r`n", "`n")
-    if ($content.Contains($after)) { return }
+    if ($content.Contains($after) -and -not $content.Contains($before)) { return }
     if ($before.StartsWith('val hasGoogleServicesConfig') -and $content.Contains('val hasGoogleServicesConfig = false')) { return }
     if (-not $content.Contains($before)) { throw "Integration patch no longer matches: $path" }
     Write-Utf8 $path ($content.Replace($before, $after))
 }
 New-Item -ItemType Directory -Path $generated -Force | Out-Null
 $source = Join-Path $repoRoot 'upstream/echo-android'
-if (-not (Test-Path (Join-Path $echoRoot '.ambient-exported'))) {
-    New-Item -ItemType Directory -Path $echoRoot -Force | Out-Null
-    $archive = Join-Path $generated 'echo.zip'
-    git -C $source archive --format=zip -o $archive HEAD
-    if ($LASTEXITCODE -ne 0) { throw "Could not export $source" }
-    [IO.Compression.ZipFile]::ExtractToDirectory($archive, $echoRoot, $true)
-    Write-Utf8 (Join-Path $echoRoot '.ambient-exported') (git -C $source rev-parse HEAD)
-}
+New-Item -ItemType Directory -Path $echoRoot -Force | Out-Null
+$archive = Join-Path $generated 'echo.zip'
+git -C $source archive --format=zip -o $archive HEAD
+if ($LASTEXITCODE -ne 0) { throw "Could not export $source" }
+[IO.Compression.ZipFile]::ExtractToDirectory($archive, $echoRoot, $true)
+Write-Utf8 (Join-Path $echoRoot '.ambient-exported') (git -C $source rev-parse HEAD)
+$gradleProperties = Join-Path $echoRoot 'gradle.properties'
+$gradlePropertiesText = [IO.File]::ReadAllText($gradleProperties)
+$gradlePropertiesText = [regex]::Replace($gradlePropertiesText, '(?m)^kotlin\.daemon\.jvmargs=.*$', 'kotlin.daemon.jvmargs=-Xmx7g')
+Write-Utf8 $gradleProperties $gradlePropertiesText
 $catalog = Join-Path $echoRoot 'gradle/libs.versions.toml'
 Replace-Exactly $catalog 'kotlin = "2.3.10"' 'kotlin = "2.5.0"'
 Replace-Exactly $catalog 'androidGradlePlugin = "9.0.0"' 'androidGradlePlugin = "9.5.3"'
 $appBuild = Join-Path $echoRoot 'app/build.gradle.kts'
-Replace-Exactly $appBuild 'applicationId = vivoIslandPackage ?: "echo.music.iad1tya"' 'applicationId = "com.aslns.ambientnoise"'
+Replace-Exactly $appBuild 'applicationId = vivoIslandPackage ?: "echo.music.iad1tya"' "applicationId = `"$ApplicationId`""
 Replace-Exactly $appBuild 'applicationIdSuffix = if (vivoIslandPackage == null) ".debug" else null' 'applicationIdSuffix = null'
 Replace-Exactly $appBuild 'val hasGoogleServicesConfig = file("google-services.json").exists() && vivoIslandPackage == null' 'val hasGoogleServicesConfig = false // AMBIO uses a Play Services-free build.'
 Replace-Exactly $appBuild '  compileSdk = 37' ('  compileSdk = 37' + [Environment]::NewLine + '  compileSdkMinor = 2')
+$appBuildText = [IO.File]::ReadAllText($appBuild)
+$appBuildText = [regex]::Replace($appBuildText, '(?m)^(?:\s*compileSdkMinor\s*=\s*2\s*\r?\n)+', '  compileSdkMinor = 2' + [Environment]::NewLine)
+$masterApiField = @'
+    val ambioMasterApiUrl = project.findProperty("AMBIO_MASTER_API_URL")?.toString()
+      ?: localProperties.getProperty("AMBIO_MASTER_API_URL")
+      ?: System.getenv("AMBIO_MASTER_API_URL")
+      ?: ""
+    buildConfigField("String", "AMBIO_MASTER_API_URL", "\"${ambioMasterApiUrl.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
+
+'@
+$masterApiAnchor = '    buildConfigField("String", "LASTFM_API_KEY",'
+if (-not $appBuildText.Contains('buildConfigField("String", "AMBIO_MASTER_API_URL"')) {
+    if (-not $appBuildText.Contains($masterApiAnchor)) { throw 'Could not find the app BuildConfig insertion point for AMBIO_MASTER_API_URL.' }
+    $appBuildText = $appBuildText.Replace($masterApiAnchor, $masterApiField + $masterApiAnchor)
+}
+Write-Utf8 $appBuild $appBuildText
+$appBuildText = [IO.File]::ReadAllText($appBuild)
+$appBuildText = [regex]::Replace($appBuildText, '(?m)^\s*versionCode\s*=\s*\d+\s*$', "    versionCode = $VersionCode")
+$appBuildText = [regex]::Replace($appBuildText, '(?m)^\s*versionName\s*=\s*"[^"]+"\s*$', "    versionName = `"$VersionName`"")
+if ($appBuildText.Contains('val keystoreFile = rootProject.file("keystore.jks")') -and -not $appBuildText.Contains('storeType = "PKCS12"')) {
+    $appBuildText = $appBuildText.Replace('storeFile = keystoreFile', 'storeFile = keystoreFile' + [Environment]::NewLine + '        storeType = "PKCS12"')
+}
+Write-Utf8 $appBuild $appBuildText
 $compatibility = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'compatibility.gradle.kts'))
 $currentBuild = [IO.File]::ReadAllText($appBuild)
 if (-not $currentBuild.Contains('ambientVerifyUiCompatibility')) {
@@ -73,5 +103,5 @@ $application.SetAttribute('replace', 'http://schemas.android.com/tools', 'androi
 $manifest.Save($manifestPath)
 $sdkPath = [IO.Path]::GetFullPath($AndroidSdk).Replace('\', '/')
 Write-Utf8 (Join-Path $echoRoot 'local.properties') ('sdk.dir=' + $sdkPath + [Environment]::NewLine)
-Write-Output "Prepared the Music-only AMBIO checkout at $echoRoot."
+Write-Output "Prepared the AMBIO checkout at $echoRoot."
 $global:LASTEXITCODE = 0

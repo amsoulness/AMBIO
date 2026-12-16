@@ -27,7 +27,8 @@ object PodcastVideoProvider {
     val linked = try { if(includeLinked) YouTube.officialCounterpart(id) else null }
       catch (e: CancellationException) { throw e } catch (_: Exception) { null }
     if (linked != null) return listOf(linked)
-    return Originality.rank(title,artist,duration,true,MusicSources.search("$title $artist",true))
+    val searchTitle = Originality.cleanTitle(title)
+    return Originality.rank(searchTitle,artist,duration,true,MusicSources.search(searchTitle,true))
       .filter { it.verified }.map { it.hit.song.id }
   }
 

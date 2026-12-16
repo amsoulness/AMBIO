@@ -5,7 +5,10 @@ for name,anchor,modifier in [
  ('settings/AboutScreen.kt','  val context = LocalContext.current','Column(Modifier.fillMaxSize()'),
  ('WelcomeDialog.kt','  val uri = LocalUriHandler.current','  AlertDialog('),
 ]:
- p=base/name;s=p.read_text(encoding='utf-8')
+ p=base/name
+ if not p.exists():
+  continue
+ s=p.read_text(encoding='utf-8')
  if 'ambientInfoEntrance' not in s:
   s=s.replace('import androidx.compose.runtime.Composable','import androidx.compose.runtime.Composable\nimport androidx.compose.ui.graphics.graphicsLayer')
   s=s.replace(anchor,anchor+'''

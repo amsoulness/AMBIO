@@ -81,13 +81,19 @@ change(yt,'  suspend fun next(endpoint:', '''  suspend fun officialCounterpart(i
   suspend fun next(endpoint:''')
 client=tube/'models/YouTubeClient.kt'
 if 'val ANDROID_MUSIC' not in client.read_text(encoding='utf-8'):
- change(client,'    val MWEB =','''    val ANDROID_MUSIC = YouTubeClient(
-      clientName="ANDROID_MUSIC", clientId="21", clientVersion="8.30.54",
-      userAgent="com.google.android.apps.youtube.music/8.30.54 (Linux; U; Android 14)",
-      osName="Android",osVersion="14",androidSdkVersion="34",packageName="com.google.android.apps.youtube.music",
-    )
+	change(client,'    val MOBILE =','''    val ANDROID_MUSIC =
+      YouTubeClient(
+        clientName = "ANDROID_MUSIC",
+        clientVersion = "8.30.54",
+        clientId = "21",
+        userAgent = "com.google.android.apps.youtube.music/8.30.54 (Linux; U; Android 14)",
+        osName = "Android",
+        osVersion = "14",
+        androidSdkVersion = "34",
+        packageName = "com.google.android.apps.youtube.music",
+      )
 
-    val MWEB =''')
+    val MOBILE =''')
 shutil.copyfile(overlay/'PodcastVideoProvider.kt', app/'podcast/PodcastVideoProvider.kt')
 screen=app/'ui/screens/podcast/PodcastVideoScreen.kt'
 section(screen,'    isLoadingTracks = true\n    tracks = emptyList()', '    tracks = resolved','''    isLoadingTracks = true
@@ -99,14 +105,15 @@ section(screen,'    isLoadingTracks = true\n    tracks = emptyList()', '    trac
     videoRecoveryMessage = null
     embedFailed = false
     val canonicalTrackId = videoId
-    val manual = readManualSource(context,canonicalTrackId,true)
+    val manual = echo.music.iad1tya.ui.musicdesign.readManualSource(context,canonicalTrackId,true)
     val ids = when {
       manual != null -> listOf(manual)
       isEpisode || mediaMetadata?.musicVideoType == "MUSIC_VIDEO_TYPE_OMV" -> listOf(canonicalTrackId)
       else -> {
-        val match = echo.music.iad1tya.podcast.OfficialMediaResolver.find(context, title, mediaMetadata?.artists?.joinToString { it.name } ?: author, true)
+        val searchTitle = echo.music.iad1tya.podcast.Originality.cleanTitle(title)
+        val match = echo.music.iad1tya.podcast.OfficialMediaResolver.find(context, searchTitle, mediaMetadata?.artists?.joinToString { it.name } ?: author, true)
         if (match != null) listOf(match.selectedId)
-        else PodcastVideoProvider.findOfficialCandidates(title, author, mediaMetadata?.duration ?: 0, canonicalTrackId)
+        else PodcastVideoProvider.findOfficialCandidates(searchTitle, author, mediaMetadata?.duration ?: 0, canonicalTrackId)
       }
     }
     fallbackVideoId = ids.firstOrNull { it.matches(Regex("[a-zA-Z0-9_-]{11}")) }\n    var resolved = emptyList<VideoTrackOption>()
@@ -115,14 +122,40 @@ section(screen,'    isLoadingTracks = true\n    tracks = emptyList()', '    trac
       if (resolved.isNotEmpty()) { fallbackVideoId=id;break }
     }
     if (resolved.isEmpty() && ids.size == 1 && manual == null && !isEpisode) {
-      for (id in PodcastVideoProvider.findOfficialCandidates(title,author,mediaMetadata?.duration ?: 0,videoId,false).filterNot { it in ids }) {
+      for (id in PodcastVideoProvider.findOfficialCandidates(echo.music.iad1tya.podcast.Originality.cleanTitle(title),author,mediaMetadata?.duration ?: 0,videoId,false).filterNot { it in ids }) {
         resolved = PodcastVideoProvider.resolveVideoTracks(id)
         if (resolved.isNotEmpty()) { fallbackVideoId=id;break }
       }
     }
 ''')
+# Replace the upstream loose title search with canonical-first official counterpart
+# resolution. Anchor this to the whole effect so it remains stable across upstream edits.
+section(screen, '  LaunchedEffect(videoId) {', '  val embeddedControls =', '''  LaunchedEffect(videoId,sourceResolutionRevision) {
+    isLoadingTracks=true;isVideoReady=false;embedFailed=false;videoRecoveryMessage=null
+    exoPlayer.stop();exoPlayer.clearMediaItems();selectedTrack=null;tracks=emptyList()
+    val canonicalTrackId=videoId
+    val manual=echo.music.iad1tya.ui.musicdesign.readManualSource(context,canonicalTrackId,true)
+    val ids:List<String> = when {
+      manual!=null -> listOf(manual)
+      isEpisode || mediaMetadata?.musicVideoType=="MUSIC_VIDEO_TYPE_OMV" -> listOf(canonicalTrackId)
+      else -> {
+        val official=runCatching { com.music.innertube.YouTube.officialCounterpart(canonicalTrackId) }.getOrNull()
+        if(official!=null) listOf(official) else PodcastVideoProvider.findOfficialCandidates(
+          echo.music.iad1tya.podcast.Originality.cleanTitle(title),author,mediaMetadata?.duration ?: 0,canonicalTrackId)
+      }
+    }
+    fallbackVideoId=ids.firstOrNull()
+    var resolved:List<VideoTrackOption> = emptyList()
+    for(id in ids){resolved=PodcastVideoProvider.resolveVideoTracks(id);if(resolved.isNotEmpty()){fallbackVideoId=id;break}}
+    tracks=resolved;isLoadingTracks=false
+    val chosen=resolved.firstOrNull { it.height==720 } ?: resolved.firstOrNull {it.height==1080} ?: resolved.firstOrNull()
+    selectedTrack=chosen
+    if(chosen!=null){exoPlayer.setMediaSource(buildMediaSource(context,chosen,okHttpClient));exoPlayer.prepare();exoPlayer.seekTo(playerConnection.player.currentPosition.coerceAtLeast(0L));exoPlayer.play()}
+  }
+
+''')
 section(screen,'  if (showSourcePicker) {','  val videoAlpha by','''  if (showSourcePicker) {
-    ManualSourcePicker(title,author,videoId,videoSources=true,duration=mediaMetadata?.duration ?: 0,
+    echo.music.iad1tya.ui.musicdesign.ManualSourcePicker(title,author,videoId,videoSources=true,duration=mediaMetadata?.duration ?: 0,
       onSelect={_,_->showSourcePicker=false;sourceResolutionRevision++},
       onReset={showSourcePicker=false;sourceResolutionRevision++},onDismiss={showSourcePicker=false})
   }
@@ -148,7 +181,7 @@ change(conn,'  fun startRadioSeamlessly()', '''  fun reloadSource(canonicalId: S
   fun startRadioSeamlessly()''')
 menu=app/'ui/menu/PlayerMenu.kt'
 section(menu,'  if (showManualSourcePicker) {','  if (showSongDnaDialog)', '''  if (showManualSourcePicker) {
-    ManualSourcePicker(mediaMetadata.title,mediaMetadata.artists.joinToString { it.name },mediaMetadata.id,duration=mediaMetadata.duration,
+    echo.music.iad1tya.ui.musicdesign.ManualSourcePicker(mediaMetadata.title,mediaMetadata.artists.joinToString { it.name },mediaMetadata.id,duration=mediaMetadata.duration,
       onSelect={_,_->showManualSourcePicker=false;playerConnection.reloadSource(mediaMetadata.id)},
       onReset={showManualSourcePicker=false;playerConnection.reloadSource(mediaMetadata.id)},onDismiss={showManualSourcePicker=false})
   }
@@ -171,9 +204,9 @@ sourceBinding = """      val manual = runBlocking { echo.music.iad1tya.ui.musicd
         val source = runBlocking(Dispatchers.IO) {
           YTPlayerUtils.playerResponseForPlayback(preferredId,audioQuality=youtubeQualityFor(getEffectiveAudioQuality()),connectivityManager=connectivityManager)
         }
-        if (source.isSuccess || manual != null) {
+        if (source.isSuccess) {
           val spec = dataSpec.buildUpon().setKey(preferredId).build()
-          return@Factory ResolvedStream.from(source.getOrThrow(),ownerMediaId=preferredId).resolve(spec)
+          return@Factory ResolvedStream.from(source.getOrThrow()).resolve(spec)
         }
       }
 
@@ -214,7 +247,9 @@ change(view,'            YouTube.search(query, filter)','''            YouTube.s
               com.music.innertube.pages.SearchResult(hits.map { it.song })
             }''')
 
-shutil.copyfile(overlay/'OriginalityTest.kt',echo/'app/src/test/kotlin/com/music/echo/podcast/OriginalityTest.kt')
+originality_tests=echo/'app/src/test/kotlin/com/music/echo/podcast'
+originality_tests.mkdir(parents=True,exist_ok=True)
+shutil.copyfile(overlay/'OriginalityTest.kt',originality_tests/'OriginalityTest.kt')
 
 # Home has a second rotating promo carousel apart from its branded banner.
 hs=home.read_text(encoding='utf8')
@@ -239,6 +274,60 @@ premature='''            if (!isVideoReady) {
             }'''
 scr=scr.replace(premature,'')
 screen.write_text(scr,encoding='utf8')
+
+# Keep this last: subsequent UI callbacks edit a snapshot and would otherwise
+# restore the upstream resolver after an earlier section replacement.
+section(screen, '  LaunchedEffect(videoId) {', '  val embeddedControls =', '''  LaunchedEffect(videoId,sourceResolutionRevision) {
+    isLoadingTracks=true;isVideoReady=false;embedFailed=false;videoRecoveryMessage=null
+    exoPlayer.stop();exoPlayer.clearMediaItems();selectedTrack=null;tracks=emptyList()
+    val canonicalTrackId=videoId
+    val manual=echo.music.iad1tya.ui.musicdesign.readManualSource(context,canonicalTrackId,true)
+    val ids:List<String> = when {
+      manual!=null -> listOf(manual)
+      isEpisode || mediaMetadata?.musicVideoType=="MUSIC_VIDEO_TYPE_OMV" -> listOf(canonicalTrackId)
+      else -> {
+        val official=runCatching { com.music.innertube.YouTube.officialCounterpart(canonicalTrackId) }.getOrNull()
+        if(official!=null) listOf(official) else PodcastVideoProvider.findOfficialCandidates(
+          echo.music.iad1tya.podcast.Originality.cleanTitle(title),author,mediaMetadata?.duration ?: 0,canonicalTrackId)
+      }
+    }
+    fallbackVideoId=ids.firstOrNull()
+    var resolved:List<VideoTrackOption> = emptyList()
+    for(id in ids){resolved=PodcastVideoProvider.resolveVideoTracks(id);if(resolved.isNotEmpty()){fallbackVideoId=id;break}}
+    tracks=resolved;isLoadingTracks=false
+    val chosen=resolved.firstOrNull { it.height==720 } ?: resolved.firstOrNull {it.height==1080} ?: resolved.firstOrNull()
+    selectedTrack=chosen
+    if(chosen!=null){exoPlayer.setMediaSource(buildMediaSource(context,chosen,okHttpClient));exoPlayer.prepare();exoPlayer.seekTo(playerConnection.player.currentPosition.coerceAtLeast(0L));exoPlayer.play()}
+  }
+
+''')
+
+# The previous compatibility edits above operate on a snapshot of the original
+# screen, so apply the canonical resolver after that snapshot is written.
+section(screen, '  LaunchedEffect(videoId) {', '  val embeddedControls =', '''  LaunchedEffect(videoId,sourceResolutionRevision) {
+    isLoadingTracks=true;isVideoReady=false;embedFailed=false;videoRecoveryMessage=null
+    exoPlayer.stop();exoPlayer.clearMediaItems();selectedTrack=null;tracks=emptyList()
+    val canonicalTrackId=videoId
+    val manual=echo.music.iad1tya.ui.musicdesign.readManualSource(context,canonicalTrackId,true)
+    val ids:List<String> = when {
+      manual!=null -> listOf(manual)
+      isEpisode || mediaMetadata?.musicVideoType=="MUSIC_VIDEO_TYPE_OMV" -> listOf(canonicalTrackId)
+      else -> {
+        val official=runCatching { com.music.innertube.YouTube.officialCounterpart(canonicalTrackId) }.getOrNull()
+        if(official!=null) listOf(official) else PodcastVideoProvider.findOfficialCandidates(
+          echo.music.iad1tya.podcast.Originality.cleanTitle(title),author,mediaMetadata?.duration ?: 0,canonicalTrackId)
+      }
+    }
+    fallbackVideoId=ids.firstOrNull()
+    var resolved:List<VideoTrackOption> = emptyList()
+    for(id in ids){resolved=PodcastVideoProvider.resolveVideoTracks(id);if(resolved.isNotEmpty()){fallbackVideoId=id;break}}
+    tracks=resolved;isLoadingTracks=false
+    val chosen=resolved.firstOrNull { it.height==720 } ?: resolved.firstOrNull {it.height==1080} ?: resolved.firstOrNull()
+    selectedTrack=chosen
+    if(chosen!=null){exoPlayer.setMediaSource(buildMediaSource(context,chosen,okHttpClient));exoPlayer.prepare();exoPlayer.seekTo(playerConnection.player.currentPosition.coerceAtLeast(0L));exoPlayer.play()}
+  }
+
+''')
 
 # Show a retry action over the artwork when all video stream qualities fail.
 change(screen, '''        Text(
@@ -315,49 +404,59 @@ shutil.copyfile(overlay/'VideoPlaybackWatchdogTest.kt',watchdog_tests/'VideoPlay
 layout = echo / 'app/src/main/res/layout/ambio_video_texture.xml'
 layout.parent.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(overlay/layout.name, layout)
-change(screen, '''(android.view.LayoutInflater.from(viewContext)
-          .inflate(R.layout.ambio_video_texture, null) as PlayerView).apply {
-          setKeepContentOnPlayerReset(true)
-          layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)
-          useController = false
-          player = exoPlayer
-          setShutterBackgroundColor(android.graphics.Color.TRANSPARENT)
-          resizeMode =
-            if (resizeZoom) AspectRatioFrameLayout.RESIZE_MODE_ZOOM
-            else AspectRatioFrameLayout.RESIZE_MODE_FIT
-          setBackgroundColor(android.graphics.Color.TRANSPARENT)
-        }''', '''android.view.TextureView(viewContext).apply {
-          layoutParams = ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT)
-          exoPlayer.setVideoTextureView(this)
-        }''')
-change(screen, 'update = { playerView ->\n        playerView.player = exoPlayer\n        playerView.resizeMode =\n          if (resizeZoom) AspectRatioFrameLayout.RESIZE_MODE_ZOOM\n          else AspectRatioFrameLayout.RESIZE_MODE_FIT\n      },\n      onRelease = { it.player = null },', '''update = { textureView ->
+change(screen, 'PlayerView(viewContext).apply {', '''(android.view.LayoutInflater.from(viewContext)
+          .inflate(R.layout.ambio_video_texture, android.widget.FrameLayout(viewContext), false) as PlayerView).apply {''')
+change(screen, '''update = { textureView ->
         exoPlayer.setVideoTextureView(textureView)
         textureView.scaleX = if(resizeZoom) 1.12f else 1f
         textureView.scaleY = if(resizeZoom) 1.12f else 1f
       },
-      onRelease = { exoPlayer.clearVideoTextureView(it) },''')
-if 'modifier = Modifier.fillMaxSize().alpha(videoAlpha),' in screen.read_text(encoding='utf8'): change(screen, 'modifier = Modifier.fillMaxSize().alpha(videoAlpha),', '''onRelease = { it.player = null },
-      modifier = Modifier.fillMaxSize(),''')
+      onRelease = { exoPlayer.clearVideoTextureView(it) },''', '''update = { playerView ->
+        (playerView.videoSurfaceView as? android.view.TextureView)?.let { surface ->
+          surface.scaleX = if(resizeZoom) 1.12f else 1f
+          surface.scaleY = if(resizeZoom) 1.12f else 1f
+        }
+      },
+      onRelease = { playerView ->
+        exoPlayer.clearVideoTextureView(playerView.videoSurfaceView as? android.view.TextureView)
+        playerView.player = null
+      },''')
+change(screen, '''update = { playerView ->
+        playerView.player = exoPlayer
+        playerView.resizeMode =
+          if (resizeZoom) AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+          else AspectRatioFrameLayout.RESIZE_MODE_FIT
+      },
+      modifier = Modifier.fillMaxSize().alpha(videoAlpha),''', '''update = { playerView ->
+        playerView.player = exoPlayer
+        playerView.resizeMode =
+          if (resizeZoom) AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+          else AspectRatioFrameLayout.RESIZE_MODE_FIT
+      },
+      onRelease = { playerView ->
+        exoPlayer.clearVideoTextureView(playerView.videoSurfaceView as? android.view.TextureView)
+        playerView.player = null
+      },
+      modifier = Modifier.fillMaxSize().alpha(videoAlpha),''')
 if 'OfficialVideoPlayer(embeddedId' not in screen.read_text(encoding='utf8'): change(screen, '    // 3. Center buffering', '''    if (!isVideoReady) {
       AsyncImage(model = mediaMetadata?.thumbnailUrl, contentDescription = null,
         contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().background(Color.Black))
     }
     // 3. Center buffering''')
 change(screen, 'visible = controlsVisible,', 'visible = controlsVisible || !isVideoReady,')
+change(screen, 'targetValue = if (isVideoReady) 1f else 0f,', 'targetValue = if (isVideoReady && !isBuffering) 1f else 0f,')
 
 shutil.copyfile(overlay/'BugReporter.kt', app/'BugReporter.kt')
 shutil.copyfile(overlay.parents[0]/'original-apps/brand/AboutScreen.kt',app/'ui/screens/settings/AboutScreen.kt')
 settings_screen=app/'ui/screens/settings/SettingsScreen.kt'
-change(settings_screen,'    echo.music.iad1tya.ui.musicdesign.MusicProviderManager()',"""    androidx.compose.material3.Button(onClick={com.music.echo.BugReporter.coffee(context)},modifier=Modifier.fillMaxWidth()) { Text("Support AMBIO Â· Buy Me a Coffee") }
-    androidx.compose.material3.OutlinedButton(onClick={com.music.echo.BugReporter.open(context,"Settings")},modifier=Modifier.fillMaxWidth()) { Text("Report a bug & replies") }
-    echo.music.iad1tya.ui.musicdesign.MusicProviderManager()""")
 change(app/'ui/player/PlaybackError.kt','    Button(\n      onClick = retry,','    val reportContext=androidx.compose.ui.platform.LocalContext.current\n    androidx.compose.material3.TextButton(onClick={com.music.echo.BugReporter.open(reportContext,"Player error")}) { Text("Report a bug") }\n    Button(\n      onClick = retry,')
 scr=screen.read_text(encoding='utf8')
-if 'var fallbackVideoId by' not in scr:
-    scr=scr.replace('  val videoScope = rememberCoroutineScope()', """  var fallbackVideoId by remember(videoId, sourceResolutionRevision) { mutableStateOf<String?>(null) }
+if 'var sourceResolutionRevision by' not in scr:
+    scr=scr.replace('  var isVideoReady by remember { mutableStateOf(false) }', '''  var isVideoReady by remember { mutableStateOf(false) }
+  var sourceResolutionRevision by remember(videoId) { mutableStateOf(0) }
+  var fallbackVideoId by remember(videoId, sourceResolutionRevision) { mutableStateOf<String?>(null) }
   var embedFailed by remember(videoId, sourceResolutionRevision) { mutableStateOf(false) }
-  var videoRecoveryMessage by remember(videoId, sourceResolutionRevision) { mutableStateOf<String?>(null) }
-  val videoScope = rememberCoroutineScope()""")
+  var videoRecoveryMessage by remember(videoId) { mutableStateOf<String?>(null) }''')
 if 'val embeddedControls =' not in scr:
     scr=scr.replace('  val videoAlpha by', """  val embeddedControls = remember(videoId,sourceResolutionRevision) { EmbeddedControls() }
   val embeddedId = fallbackVideoId?.takeIf { !isLoadingTracks && tracks.isEmpty() && !embedFailed }
@@ -395,3 +494,29 @@ scr=scr.replace('val remaining = tracks.filterNot { it == selectedTrack }',"""va
 if 'import androidx.compose.runtime.key\n' not in scr:
     scr=''.join(line+'import androidx.compose.runtime.key\n' if line.startswith('import androidx.compose.runtime.Composable\n') else line for line in scr.splitlines(True))
 screen.write_text(scr,encoding='utf8')
+
+# Re-apply after all screen snapshot edits above.
+section(screen, '  LaunchedEffect(videoId) {', '  val embeddedControls =', '''  LaunchedEffect(videoId,sourceResolutionRevision) {
+    isLoadingTracks=true;isVideoReady=false;embedFailed=false;videoRecoveryMessage=null
+    exoPlayer.stop();exoPlayer.clearMediaItems();selectedTrack=null;tracks=emptyList()
+    val canonicalTrackId=videoId
+    val manual=echo.music.iad1tya.ui.musicdesign.readManualSource(context,canonicalTrackId,true)
+    val ids:List<String> = when {
+      manual!=null -> listOf(manual)
+      isEpisode || mediaMetadata?.musicVideoType=="MUSIC_VIDEO_TYPE_OMV" -> listOf(canonicalTrackId)
+      else -> {
+        val official=runCatching { com.music.innertube.YouTube.officialCounterpart(canonicalTrackId) }.getOrNull()
+        if(official!=null) listOf(official) else PodcastVideoProvider.findOfficialCandidates(
+          echo.music.iad1tya.podcast.Originality.cleanTitle(title),author,mediaMetadata?.duration ?: 0,canonicalTrackId)
+      }
+    }
+    fallbackVideoId=ids.firstOrNull()
+    var resolved:List<VideoTrackOption> = emptyList()
+    for(id in ids){resolved=PodcastVideoProvider.resolveVideoTracks(id);if(resolved.isNotEmpty()){fallbackVideoId=id;break}}
+    tracks=resolved;isLoadingTracks=false
+    val chosen=resolved.firstOrNull { it.height==720 } ?: resolved.firstOrNull {it.height==1080} ?: resolved.firstOrNull()
+    selectedTrack=chosen
+    if(chosen!=null){exoPlayer.setMediaSource(buildMediaSource(context,chosen,okHttpClient));exoPlayer.prepare();exoPlayer.seekTo(playerConnection.player.currentPosition.coerceAtLeast(0L));exoPlayer.play()}
+  }
+
+''')

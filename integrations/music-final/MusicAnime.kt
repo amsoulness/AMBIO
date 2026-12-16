@@ -103,3 +103,10 @@ fun AnimePeekHandle() {
   Box(Modifier.align(androidx.compose.ui.Alignment.BottomCenter)){AmbioMusicHandle()}
  }
 }
+
+@Composable
+fun AmbioMusicHandle() {
+ Box(Modifier.fillMaxWidth().height(24.dp),contentAlignment=androidx.compose.ui.Alignment.Center) {
+  Box(Modifier.width(36.dp).height(4.dp).background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha=.45f),RoundedCornerShape(50)))
+ }
+}

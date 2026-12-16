@@ -27,16 +27,17 @@ internal object OfficialMediaResolver {
   data class Result(val selectedId: String, val rows: List<RankedSource>)
 
   suspend fun find(context: Context, title: String, artist: String, video: Boolean): Result? = withContext(Dispatchers.IO) {
-    if (title.isBlank()) return@withContext null
+    val cleanTitle = Originality.cleanTitle(title)
+    if (cleanTitle.isBlank()) return@withContext null
     val mode = if (video) "video" else "audio"
-    val key = stringPreferencesKey(listOf(mode, Originality.normalize(title), Originality.normalize(artist)).joinToString("|"))
+    val key = stringPreferencesKey(listOf("v301", mode, Originality.normalize(cleanTitle), Originality.normalize(artist)).joinToString("|"))
     val now = System.currentTimeMillis()
     val store = context.applicationContext.mediaDiscovery
     try {
       val cached = store.data.first()[key]?.let(::JSONObject)
       val json = if (cached != null && now < cached.optLong("until")) cached else {
         val endpoint = BuildConfig.AMBIO_MASTER_API_URL.toHttpUrlOrNull()?.newBuilder()
-          ?.addPathSegments("api/resolve-media")?.addQueryParameter("title", title)
+          ?.addPathSegments("api/resolve-media")?.addQueryParameter("title", cleanTitle)
           ?.addQueryParameter("artist", artist)?.addQueryParameter("mode", mode)?.build() ?: return@withContext null
         val response = suspendCancellableCoroutine<String?> { continuation ->
           val call = http.newCall(Request.Builder().url(endpoint).build())
@@ -63,9 +64,9 @@ internal object OfficialMediaResolver {
         val row = list.getJSONObject(i)
         val id = row.optString("videoId").takeIf(ids::matches) ?: return@mapNotNull null
         val provider = when (json.optString("source")) {
-          "google_ai" -> "Google AI Verified"
+          "google_ai" -> "Google AI match"
           "google_rank" -> "Google Search"
-          else -> "Catalog search"
+          else -> "YouTube catalog"
         }
         RankedSource(SourceHit(SongItem(id,row.getString("title"),listOf(Artist(row.optString("channel"),null)),
           duration=row.optInt("duration").takeIf { it>0 }, thumbnail="https://i.ytimg.com/vi/$id/mqdefault.jpg"),

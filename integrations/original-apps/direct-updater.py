@@ -3,7 +3,7 @@ import shutil,re
 root=Path(__file__).resolve().parents[2];echo=root/'.ambient-build/echo';here=Path(__file__).parent
 owned=echo/'app/src/main/kotlin/com/aslns/ambientnoise';shutil.copyfile(here/'brand/AmbientUpdateActivity.kt',owned/'AmbientUpdateActivity.kt')
 p=echo/'app/src/main/kotlin/com/music/echo/ui/screens/settings/UpdateSettings.kt';s=p.read_text(encoding='utf-8-sig')
-if 'LocalContext.current' not in s:s=s.replace('  val uri = LocalUriHandler.current','  val uri = LocalUriHandler.current\n  val context = androidx.compose.ui.platform.LocalContext.current')
+if 'val context = androidx.compose.ui.platform.LocalContext.current' not in s:s=s.replace('  val uri = LocalUriHandler.current','  val uri = LocalUriHandler.current\n  val context = androidx.compose.ui.platform.LocalContext.current')
 anchor='      Button(onClick = { uri.openUri('
 if 'AmbientUpdateActivity::class.java' not in s:s=s.replace(anchor,'      Button(onClick = { context.startActivity(android.content.Intent(context,com.aslns.ambientnoise.AmbientUpdateActivity::class.java)) }) { Text("Check and download updates") }\n'+anchor,1)
 p.write_text(s,encoding='utf-8')

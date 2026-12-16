@@ -10,9 +10,12 @@ internal data class RankedSource(val hit: SourceHit, val confidence: Int, val ve
 
 internal object Originality {
   private val feature = Regex("""(?i)\s*[(\[]\s*(?:feat(?:uring)?|ft)\.?\s+[^)\]]+[)\]]""")
+  private val sourceContext = Regex("""(?i)\s*[\[(]\s*(?:from\s+[\"'][^\"']+[\"']|from\s+[^)\]]+|movie\s*:\s*[^)\]]+)[)\]]\s*""")
   private val noise = Regex("""(?i)\b(?:official(?: music)?(?: video| audio)?|music video|topic|vevo|(?:\d{4}\s+)?remaster(?:ed)?|hd|4k)\b""")
   private val editions = Regex("""\b(?:rock version|cover|remix|slowed|reverb|sped up|lo ?fi|8d|nightcore|karaoke|instrumental|ringtone|status|live|unplugged|acoustic|reprise|mashup|lyrics?|lyrical|bootleg|fan edit|female version|male version)\b""")
-  fun normalize(s: String): String = Normalizer.normalize(s.replace(feature, " "), Normalizer.Form.NFD)
+  fun cleanTitle(s: String): String = s.replace(sourceContext, " ").replace(feature, " ")
+    .replace(Regex("\\s+"), " ").trim().ifEmpty { s.trim() }
+  fun normalize(s: String): String = Normalizer.normalize(cleanTitle(s), Normalizer.Form.NFD)
     .replace(Regex("""\p{M}+"""), "").lowercase(Locale.ROOT).replace(noise, " ")
     .replace(Regex("""[^\p{L}\p{N}]+"""), " ").trim()
   private fun tokens(s: String) = s.split(' ').filter(String::isNotEmpty).toSet()

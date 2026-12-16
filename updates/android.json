@@ -1,14 +1,16 @@
 {
-  "versionName": "5.0.7",
-  "versionCode": 312,
-  "size": 168772751,
-  "sha256": "1b1e3b2a42fb9a126069d807484b2e6f2827c28c0e80885f57e036a5b6283387",
-  "notesUrl": "https://github.com/amsoulness/AMBIO/releases/tag/v5.0.7",
-  "downloadUrl": "https://github.com/amsoulness/AMBIO/releases/download/v5.0.7/AMBIO-v5.0.7.apk",
+  "versionName": "5.0.8",
+  "versionCode": 313,
+  "size": 195212553,
+  "sha256": "8b1d25e1a9b70fae8f9c23d57a822f39cdb8c64a466a2ff02e1d08598919b159",
+  "notesUrl": "https://github.com/amsoulness/AMBIO/releases/tag/v5.0.8",
+  "downloadUrl": "https://github.com/amsoulness/AMBIO/releases/download/v5.0.8/AMBIO-v5.0.8.apk",
   "mandatory": true,
   "forceUpdate": false,
   "required": false,
   "minVersionCode": 300,
   "minSupportedVersionCode": 300,
-  "blocking": false
+  "blocking": false,
+  "applicationId": "com.aslns.ambientnoise",
+  "prerelease": false
 }
