@@ -1,9 +1,9 @@
 # AMBIO v1.0.0 — Official release
 
-**Version:** 1.0.0 · **Build:** 1  
-**Application ID:** `com.aslns.ambio.music`  
-**APK:** `AMBIO-v1.0.0.apk`  
-**APK size:** 195,212,553 bytes  
+**Version:** 1.0.0 · **Build:** 1
+**Application ID:** `com.aslns.ambio.music`
+**APK:** `AMBIO-v1.0.0.apk`
+**APK size:** 195,212,553 bytes
 **SHA-256:** `f6db4018888aec9340c47116c589042c7d821f1099ff133bc02b05dc42b2a029`
 
 ## What's new
@@ -17,3 +17,4 @@
 ## Install
 
 Download from [aslns.online/ambio](https://www.aslns.online/ambio) or the [GitHub release](https://github.com/amsoulness/AMBIO/releases/tag/v1.0.0). Android installs this as a separate app; data from the former package is not transferred.
+
