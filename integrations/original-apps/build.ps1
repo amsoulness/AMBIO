@@ -92,6 +92,8 @@ try {
     & python (Join-Path $PSScriptRoot 'preview-version.py')
     & python (Join-Path $PSScriptRoot 'version-identity.py')
     if ($LASTEXITCODE -ne 0) { throw 'Installed-package version identity integration failed.' }
+    & python (Join-Path $PSScriptRoot 'head-office-startup.py')
+    if ($LASTEXITCODE -ne 0) { throw 'Master Control public config startup integration failed.' }
     Remove-Item -LiteralPath '.ambient-build/echo/app/src/main/kotlin/com/music/echo/ui/screens/settings/AboutScreen.kt' -Force -ErrorAction SilentlyContinue
     Remove-Item -LiteralPath '.ambient-build/echo/app/src/main/kotlin/com/music/echo/ui/musicdesign' -Recurse -Force -ErrorAction SilentlyContinue
     & python (Join-Path $PSScriptRoot 'music-prune.py')
